@@ -15,11 +15,14 @@ An open, reproducible comparison project commissioned by the FTPDX developer and
 - [GitHub Actions](https://github.com/salessystem-inc/ftpdx-benchmark/actions)
 - [Published evidence releases](https://github.com/salessystem-inc/ftpdx-benchmark/releases)
 
-## Automated work
+## Official comparison policy
 
-The engineering pilot builds the pinned FTPDX Core source, acquires lftp, starts a temporary loopback-only FTP fixture, measures transfers, checks every file and generates a bilingual evidence report. It is an engineering comparison of a Core adapter and a CLI, not a desktop product ranking. The separate desktop preflight builds FTPDX's actual GUI and tests window launch for the supported competitor packages. A launched window is not proof of successful transfer.
+Actual desktop GUI vs actual desktop GUI, source-built, same OS and same GitHub-hosted runner. CLI vs CLI is deferred until the public FTPDX CLI exists. Core adapter vs CLI measurements are historical engineering diagnostics and excluded from product comparisons and marketing.
 
-The official desktop benchmark has not yet been completed. Check the Actions logs and releases for actual execution outcomes, rather than assuming the workflows succeeded. GUI transfer automation, encrypted protocol and WAN cohorts remain to be validated. No invented timing results or universal speed claims.
+- [Strict GUI benchmark method](docs/gui-benchmark.md)
+- [Windows source-built GUI transfer benchmark workflow](https://github.com/salessystem-inc/ftpdx-benchmark/actions/workflows/gui-source-windows.yml): first validate GUI upload/download and full SHA-256 equality, then perform five scored repetitions per product/direction only if GUI terminal markers are confirmed. Release publishing is gated on eligible scored results.
+- [Linux GUI source build workflow](https://github.com/salessystem-inc/ftpdx-benchmark/actions/workflows/gui-source-linux.yml): builds FTPDX and FileZilla from public source, then verifies application launch. GUI transfer validation remains separate.
+- [Results](results/README.md): no eligible official GUI results yet. Failed setup/automation is not product failure.
 
 ## Local tools
 

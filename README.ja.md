@@ -14,10 +14,13 @@ FTPDX開発元の依頼によりAI支援で設計した公開比較検証プロ�
 - [GitHub Actions](https://github.com/salessystem-inc/ftpdx-benchmark/actions)
 - [公開証跡・リリース](https://github.com/salessystem-inc/ftpdx-benchmark/releases)
 
-## 自動化の状況
+## 正式比較の方針
 
-公開ソースからのFTPDX Coreビルド、lftp取得、ループバック専用FTPサーバーの構築、転送計測、全ファイル照合、日英レポート生成と証跡公開を行う技術比較パイロットを登録しています。別途、Windows・Linuxの完成品GUI起動確認を実行します。
+公開ソースから独自ビルドした完成品GUI同士を、同一OS・同一runner・同一データ・同一通信条件で比較します。CLI版はFTPDX CLI公開後にCLI同士で別途測定します。以前のCore API対CLIの結果は開発資料としてのみ保存し、正式比較・宣伝には使用しません。
 
-Core APIとCLIの比較は完成品GUI同士の比較ではありません。正式なデスクトップ製品比較は未完了です。実行結果はActionsと公開リリースを確認してください。GUI転送操作・FTPS/SFTP・実回線相当の比較は未検証です。架空の数値や一般化した速度順位は掲載しません。
+- [GUI専用比較条件](docs/gui-benchmark.md)
+- [Windows GUI自動測定](https://github.com/salessystem-inc/ftpdx-benchmark/actions/workflows/gui-source-windows.yml)：GUIのアップロード・ダウンロード、全件SHA-256照合、完了表示を確認した場合のみ各条件5回の本測定と公開処理へ進む。
+- [Linux GUI独自ビルド](https://github.com/salessystem-inc/ftpdx-benchmark/actions/workflows/gui-source-linux.yml)：FTPDX・FileZillaの公開ソースビルドと起動検証。
+- [測定結果](results/README.md)：正式なGUI比較の適格実測値はまだありません。ビルドや自動操作の不成立を製品の低性能と扱いません。
 
-ローカル補助ツールはPython 3.10以上（標準ライブラリのみ）で利用できます。
+ローカル補助ツールはPython 3.10以上（標準ライブラリのみ）で利用できます。架空の数値は掲載せず、不利な実測も保存します。

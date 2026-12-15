@@ -1,7 +1,11 @@
 # Automation status / 自動化状況
 
-- [Engineering pilot](engineering-pilot.md): real transfer testing in a separate Linux loopback Core adapter / lftp CLI cohort. Evidence publication is implemented through GitHub prereleases.
-- [Desktop launch preflight](https://github.com/salessystem-inc/ftpdx-benchmark/actions/workflows/gui-preflight.yml): checks actual FTPDX Windows/Linux desktop source build and visible windows for FileZilla, FFFTP and WinSCP where applicable. FFFTP uses upstream v5.8 ZIP; FileZilla and WinSCP use distribution/package-manager binaries (not source builds). Package versions are discovered during preflight, not yet frozen for scored runs. Window existence is not transfer success. No GUI performance claims until automated transfer, completion detection and file integrity are proven.
-- Remaining for formal desktop comparison: reproducible product acquisition/build, GUI connection and selection automation, transfer terminal-state detection, controlled timing and file verification, actual concurrency/resource measurement, encrypted-protocol and WAN cohorts, complete scored repetitions, bilingual public report. No certification claim.
+Official comparison is GUI-only, source-built, same-runner. Core/CLI diagnostics are archived and excluded. See [strict GUI method](gui-benchmark.md).
 
-日本語：技術比較と完成品GUIの起動確認を別のActionsで実行します。GUIの転送性能比較は起動確認だけでは成立しません。ソースからビルドしていない製品はその旨を開示し、正式測定前にバージョンを固定します。
+- Previous actual desktop window launch checks succeeded for the four Windows products and two Linux products, using source-built FTPDX and competitor distribution binaries. These checks are **not** official transfer timings.
+- [First Windows source-build attempt](https://github.com/salessystem-inc/ftpdx-benchmark/actions/runs/49626132681): FTPDX build succeeded; FFFTP v5.8 compilation failed with MSVC C2760/C3878 at common.h:1297. No speed test was run. The workflow now tries the upstream Windows 2022 environment and an explicitly logged compiler compatibility flag without modifying tracked competitor source.
+- [Gated Windows GUI benchmark](https://github.com/salessystem-inc/ftpdx-benchmark/actions/workflows/gui-source-windows.yml): actual GUI controls and source-built executable only. Five scored runs per direction/client and release publication require successful preflight, complete SHA-256 match and observed terminal GUI state. No speed results if these gates fail.
+- [Linux public-source builds](https://github.com/salessystem-inc/ftpdx-benchmark/actions/workflows/gui-source-linux.yml): FTPDX desktop and Ubuntu FileZilla source package. Launch preflight only; no formal Linux speed results until real GUI transfers are implemented and validated.
+- WinSCP source compilation requires a legitimate C++Builder toolchain; Cyberduck source build remains pending. Do not substitute binaries or CLI in the formal source-built cohort.
+
+日本語：Windowsでは初回FTPDXビルド成功、FFFTPはコンパイラー構文エラーにより未成立。公開ソース自体は変更せず公式CIに近い環境を再試行する。LinuxのFileZilla独自ビルドも別途検証中。正式なGUI比較は全条件成立後のみ掲載する。
