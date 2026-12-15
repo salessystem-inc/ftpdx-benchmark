@@ -9,3 +9,10 @@ Official comparison is GUI-only, source-built, same-runner. Core/CLI diagnostics
 - WinSCP source compilation requires a legitimate C++Builder toolchain; Cyberduck source build remains pending. Do not substitute binaries or CLI in the formal source-built cohort.
 
 日本語：Windowsでは初回FTPDXビルド成功、FFFTPはコンパイラー構文エラーにより未成立。公開ソース自体は変更せず公式CIに近い環境を再試行する。LinuxのFileZilla独自ビルドも別途検証中。正式なGUI比較は全条件成立後のみ掲載する。
+
+## Subsequent verified progress
+
+- [Current source-build and GUI validation report](../results/gui-validation/README.md)
+- Windows: source build succeeded for both products; FFFTP real GUI transfer preflight verified both directions, FTPDX GUI selector automation corrected after preflight failure.
+- Linux: both source builds and GUI launches succeeded. Actual GUI-transfer workflow is now registered separately with evidence-gated reports.
+- HTML report and independent manifest validation are implemented; no GUI speed ranking without all eligibility conditions.

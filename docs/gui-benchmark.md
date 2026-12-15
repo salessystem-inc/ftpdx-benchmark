@@ -8,8 +8,8 @@
 
 ## Build provenance
 - FTPDX: public v1.7.11, b909200b199aaf571b9f6c3cc36029317c54b458, .NET 10 desktop project.
-- FFFTP: public v5.8, pinned tag source and submodules, upstream MSBuild x64 Release recipe (application project, not installer).
-- FileZilla: Ubuntu 24.04 public source package, exact source version and package provenance recorded. Linux GUI cohort separate from Windows. Windows upstream source build not yet established.
+- FFFTP: v5.8 failed on current MSVC. Pinned upstream post-v5.8 commit c0347d1d6cdeccc4a58d7b0600488a456bacb4d3 and submodules built with MSBuild x64 Release and explicitly disclosed /permissive compiler compatibility flag. No tracked source edits. Actual GUI upload and download preflight verified.
+- FileZilla: Ubuntu 24.04 public source package 3.66.5-2build2 successfully built and launched on the same runner as FTPDX. Exact source and binary hashes recorded. Linux GUI cohort separate from Windows. Windows upstream source build not yet established.
 - WinSCP: upstream README requires Embarcadero C++Builder 11 Professional (Community Edition lacks some required includes). Standard GitHub runner availability not established; source-built comparison blocked until legitimate toolchain is available. No license bypass.
 - Cyberduck: separate macOS/Windows source build and GUI validation not yet implemented.
 

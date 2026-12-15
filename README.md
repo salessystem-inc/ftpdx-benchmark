@@ -6,6 +6,8 @@ An open, reproducible comparison project commissioned by the FTPDX developer and
 
 ## Resources
 
+- [GUI validation status / GUI検証結果](results/gui-validation/README.md)
+
 - [Benchmark methodology](docs/methodology.md)
 - [Reproduction guide](docs/reproduction.md)
 - [Synthetic datasets](datasets/cases.json)

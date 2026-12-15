@@ -1,0 +1,26 @@
+# Desktop GUI validation / 完成品GUI検証
+
+This is a **validation status report, not a speed benchmark**. No comparison timing is published until both actual GUI applications pass upload and download preflights and five verified scored trials for each direction in the same runner.
+
+## Confirmed source builds
+
+| Product | Source | Environment | Verified observation |
+|---|---|---|---|
+| FTPDX | v1.7.11, b909200b199aaf571b9f6c3cc36029317c54b458 | Ubuntu 24.04 | Source build and GUI window launch |
+| FileZilla | Ubuntu source package 3.66.5-2build2 | Same Ubuntu runner | Independent dpkg-buildpackage build, installation and GUI launch |
+| FTPDX | v1.7.11, b909200b199aaf571b9f6c3cc36029317c54b458 | Windows 2022 | Source build and GUI launch |
+| FFFTP | upstream c0347d1d6cdeccc4a58d7b0600488a456bacb4d3 (post-v5.8 source) | Same Windows runner | Source build with MSVC /permissive compatibility flag; actual GUI upload and download, full 525-file SHA-256 manifest match |
+
+- [Linux build and launch evidence, run 49626132663](https://github.com/salessystem-inc/ftpdx-benchmark/actions/runs/49626132663)
+- [Windows source-build and transfer preflight, run 49627892110](https://github.com/salessystem-inc/ftpdx-benchmark/actions/runs/49627892110)
+- [Windows original evidence archive](https://github.com/salessystem-inc/ftpdx-benchmark/actions/runs/49627892110/artifacts/16922037497)
+
+The initial Windows source build of FFFTP v5.8 failed due to compiler compatibility. The current upstream commit contains fixes to standard-library argument use; the remaining compilation issue was resolved using /permissive, without changing tracked FFFTP source. The actual FFFTP GUI preflight passed both directions. FTPDX's GUI selector automation failed before transfer; this is a harness issue, not a product performance result. The selector and Windows UTF-8 reporting were corrected, and new trials were dispatched.
+
+## Formal results
+
+Not qualified yet. All speed fields are N/A; no ranking. See the new gated workflows:
+- [Windows GUI](https://github.com/salessystem-inc/ftpdx-benchmark/actions/workflows/gui-source-windows.yml)
+- [Linux GUI](https://github.com/salessystem-inc/ftpdx-benchmark/actions/workflows/gui-source-linux.yml)
+
+日本語：Linuxでは両製品のソースビルド・起動を確認。WindowsではFTPDX・FFFTPの独自ビルドに成功し、FFFTPは実際のGUIでアップロード・ダウンロードの全件照合に成功しました。FTPDXは自動操作側のプルダウン選択処理で転送開始前に停止。修正後の事前検証・本測定の全条件成立まで比較速度は掲載しません。以前のCore/CLI測定は正式比較から除外します。

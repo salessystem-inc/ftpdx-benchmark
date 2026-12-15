@@ -5,6 +5,8 @@
 FTPDX開発元の依頼によりAI支援で設計した公開比較検証プロジェクトです。第三者機関の認証やOpenAIによる推奨ではありません。
 
 ## 検証資料
+
+- [GUI validation status / GUI検証結果](results/gui-validation/README.md)
 - [比較基準](docs/methodology.md)
 - [再現手順](docs/reproduction.md)
 - [データセット定義](datasets/cases.json)
