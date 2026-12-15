@@ -10,7 +10,9 @@ openbox > evidence-gui/window-manager.log 2>&1 &
 wm=$!
 trap 'kill "$wm" "$xvfb_pid" 2>/dev/null || true' EXIT
 export LANG=C.UTF-8
-filezilla --version > evidence-gui/filezilla-version.txt 2>&1
+filezilla --version > evidence-gui/filezilla-version.txt 2>&1 || true
+# Some distribution builds return 255 after successfully printing the version.
+grep -q "FileZilla [0-9]" evidence-gui/filezilla-version.txt
 sha256sum "$(command -v filezilla)" > evidence-gui/filezilla.sha256
 sha256sum upstream/src/FTPDX.Desktop/bin/Release/net10.0/FTPDX.dll > evidence-gui/ftpdx.sha256
 printf 'client,window_observed\n' > evidence-gui/launch.csv
