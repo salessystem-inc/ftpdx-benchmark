@@ -23,7 +23,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           repository: ffftp/ffftp
-          ref: v5.8
+          ref: c0347d1d6cdeccc4a58d7b0600488a456bacb4d3
           path: upstream-ffftp
           submodules: recursive
           persist-credentials: false
