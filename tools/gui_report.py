@@ -5,6 +5,7 @@ import html
 import json
 import math
 import statistics
+import sys
 from pathlib import Path
 
 def read_json(p):
@@ -72,6 +73,8 @@ def report(root, clients):
     detail=html.escape(json.dumps(doc,ensure_ascii=False,indent=2))
     page=f"""<!doctype html><html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>FTPDX GUI Benchmark</title><style>body{{font:16px/1.65 system-ui,sans-serif;max-width:1080px;margin:40px auto;padding:0 20px;color:#17243a}}h1{{font-size:32px}}table{{border-collapse:collapse;width:100%}}td,th{{padding:12px;border-bottom:1px solid #dbe3ed;text-align:left}}pre{{white-space:pre-wrap;overflow-wrap:anywhere;background:#f4f6fa;padding:18px}}a{{color:#174fa2}}.status{{font-weight:700}}</style><h1>FTPDX GUI Benchmark</h1><p class="status">{esc(status)}</p><p>{esc(note)}</p><p>正式比較不成立時には速度数値・順位を表示しません。</p><p><a href="{esc(run_url)}">GitHub Actions evidence</a></p><table><thead><tr><th>Client</th><th>Direction</th><th>Verified</th><th>Median (s)</th><th>Min</th><th>Max</th></tr></thead><tbody>{table}</tbody></table><h2>Verification / 証跡</h2><pre>{detail}</pre></html>"""
     (root/"index.html").write_text(page,encoding="utf-8")
+    if hasattr(sys.stdout,"reconfigure"):
+        sys.stdout.reconfigure(encoding="utf-8",errors="backslashreplace")
     print("\n".join(lines))
     return eligible
 

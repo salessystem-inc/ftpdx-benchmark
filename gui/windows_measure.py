@@ -92,7 +92,10 @@ def ftpdx_prepare(proc, local, direction, password, port, log, actions):
     try: w.maximize()
     except Exception: pass
     combo = one(w, "暗号化:", "ComboBox")
-    combo.select(1)  # explicit plain FTP; no encrypted-protocol fallback
+    native_combo=Desktop(backend="win32").window(handle=combo.handle).wrapper_object()
+    native_combo.select(1)  # native GUI ComboBox selection, explicit plain FTP
+    if native_combo.selected_index()!=1:
+        raise RuntimeError("Plain FTP GUI selection not confirmed")
     for label, value in (("Host:", "127.0.0.1"), ("Port:", port), ("User:", "bench"), ("Pass:", password)):
         one(w, label, "Edit").set_edit_text(str(value))
     one(w, "接続", "Button").click_input()
@@ -103,14 +106,12 @@ def ftpdx_prepare(proc, local, direction, password, port, log, actions):
                       if x.window_text()=="全選択" and x.is_visible()],key=lambda x:x.rectangle().left)
     if len(buttons)!=2:
         raise RuntimeError("Expected two pane Select All controls")
-    left = buttons[0].rectangle()
-    mid = (w.rectangle().left+w.rectangle().right)//2
-    edits = [x for x in w.descendants(control_type="Edit") if x.is_visible()
-             and x.rectangle().right<=mid
-             and left.top-100<x.rectangle().top<left.top-10
-             and x.rectangle().width()>100]
-    if len(edits)!=1:
-        raise RuntimeError("Local path selector ambiguous")
+    browse=one(w,"参照...","Button").rectangle()
+    edits=[x for x in w.descendants(control_type="Edit") if x.is_visible()
+           and x.rectangle().right<=browse.left+3
+           and abs((x.rectangle().top+x.rectangle().bottom)-(browse.top+browse.bottom))<20
+           and x.rectangle().width()>100]
+    if len(edits)!=1: raise RuntimeError("Local path selector ambiguous")
     enter_edit(edits[0], local)
     time.sleep(.7)
     buttons[0 if direction=="upload" else 1].click_input()

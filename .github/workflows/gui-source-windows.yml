@@ -4,6 +4,8 @@ on:
   push:
     branches: [main]
     paths: ['gui/windows_measure.py', '.github/workflows/gui-source-windows.yml']
+env:
+  PYTHONUTF8: '1'
 permissions:
   contents: read
 jobs:
