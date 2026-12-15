@@ -35,3 +35,19 @@ The revised native protocol selector passed, but the harness could not identify 
 - [Source-built Linux GUI transfer run 49628871941](https://github.com/salessystem-inc/ftpdx-benchmark/actions/runs/49628871941)
 
 日本語：前処理でHost欄の特定に失敗したため正式測定は0件。実際のMarkdown・HTMLレポートは生成済みで、比較速度はN/A。入力欄の識別を修正した新しい試験を登録しています。製品性能の優劣はまだ判定しません。
+
+## Run 49629889001 and Linux run 49628871941
+
+Windows: both actual desktop builds succeeded. FTPDX successfully connected and selected the source pane. Upload stopped at its ordinary confirmation dialog; download reached actual RETR operations but the measurement harness attempted to stat a temporary file just as FTPDX renamed it. FFFTP again completed both preflights. No scored comparison occurred. These are harness failures, not speed or integrity conclusions about the products.
+
+Linux: FTPDX login succeeded, but the native transfer controls were not triggered correctly; FileZilla paused at the explicit plain-FTP connection prompt for the isolated fixture. The captured GUI screenshots and fixture logs are retained. No scored comparison occurred.
+
+Corrected Windows native confirmation handling and transient file observation in commit 2dd6ec1f771eb8233d884b330ccae6cce58802f8. Corrected Linux control geometry and fixture-only connection dialog handling in 98ab2c9bbd4a9a127e5024c5de0cfb6845ded495.
+
+- [Windows failed preflight evidence](https://github.com/salessystem-inc/ftpdx-benchmark/actions/runs/49629889001/artifacts/16921599084)
+- [Linux failed preflight evidence](https://github.com/salessystem-inc/ftpdx-benchmark/actions/runs/49628871941/artifacts/16922881460)
+- [Windows corrected run](https://github.com/salessystem-inc/ftpdx-benchmark/actions/runs/49631477435)
+- [Linux corrected run](https://github.com/salessystem-inc/ftpdx-benchmark/actions/runs/49631627211)
+- [Verified graph reports](../gui/README.md)
+
+日本語：Windowsのアップロード確認画面とダウンロード中の一時ファイルの読み取り競合、LinuxのGUI操作と隔離環境の接続確認を修正。旧試行は正式比較対象外。正式な速度グラフは全条件成立時のみ公開します。
