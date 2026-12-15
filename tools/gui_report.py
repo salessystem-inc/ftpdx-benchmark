@@ -65,6 +65,15 @@ def report(root, clients):
     lines += ["","## Preflight / 事前検証",""]
     for r in pre:
         lines.append(f"- {r.get('client')} {r.get('direction')}: {r.get('status')}; {r.get('reason','')}")
+    lines += ["","## Environment and source provenance / 測定環境・ソース証跡","",
+              "OS: "+str(env.get("os","unrecorded")),
+              "","Run: "+str(env.get("run","unrecorded")),
+              "","Harness commit: "+str(env.get("commit","unrecorded")),
+              "","Mode: "+str(env.get("mode","unrecorded")),"",
+              "The measured interval includes native GUI initiation and confirmation, when present, through observed completion. Connection and initial selection are outside timing. No Internet-speed or universal ranking claim.",""]
+    for name,value in sorted(provenance.items()):
+        # Source hashes and compiler evidence only; no profile or credential data.
+        lines += ["**"+name+"**","", "    "+value.replace("\n","\n    "),""]
     lines += ["","Setup or automation failures are not product performance failures. All attempts are retained. See summary.json, results.json, source/build evidence and per-run manifests."]
     (root/"REPORT.md").write_text("\n".join(lines)+"\n",encoding="utf-8")
     esc=lambda x: html.escape(str(x))
