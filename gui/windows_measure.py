@@ -196,7 +196,7 @@ def run_one(client, exe, direction, source, expected, n, scored):
     if client=="FTPDX":
         appdata=Path(os.environ["APPDATA"])/"FTPDX"
         if appdata.exists():
-            appdata.rename(folder/"previous-ftpdx-profile")
+            shutil.move(str(appdata),str(folder/"previous-ftpdx-profile"))
     with socket.socket() as s:
         s.bind(("127.0.0.1",0))
         port=s.getsockname()[1]
@@ -307,6 +307,7 @@ def main():
     for direction in ("upload","download"):
         for client,exe in products.items():
             results.append(run_one(client,exe,direction,source,expected,0,False))
+            (OUT/"results.json").write_text(json.dumps(results,ensure_ascii=False,indent=2),encoding="utf-8")
     preflight_ok=all(r["status"]=="verified_gui" for r in results)
     if preflight_ok:
         for direction in ("upload","download"):
@@ -315,6 +316,7 @@ def main():
                 if n%2==0: order.reverse()
                 for client in order:
                     results.append(run_one(client,products[client],direction,source,expected,n,True))
+                    (OUT/"results.json").write_text(json.dumps(results,ensure_ascii=False,indent=2),encoding="utf-8")
     (OUT/"results.json").write_text(json.dumps(results,ensure_ascii=False,indent=2),encoding="utf-8")
     import statistics
     scores=[r for r in results if r["phase"]=="scored"]
