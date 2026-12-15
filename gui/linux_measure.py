@@ -109,9 +109,9 @@ def prepare_ftpdx(w,local,port,password,log,direction):
     click(w,991,98)
     wait_log(log,"logged in")
     time.sleep(.8)
-    field(w,210,260,str(local),True)
+    field(w,210,284,str(local),True)
     time.sleep(.6)
-    click(w,518 if direction=="upload" else 1153,294)
+    click(w,518 if direction=="upload" else 1153,320)
     def trigger():
         click(w,98 if direction=="upload" else 282,144)
     return trigger
@@ -130,6 +130,12 @@ def prepare_filezilla(w,local,log,direction):
     for dialog in search("^Welcome to FileZilla$"):
         width,height=geometry(dialog)
         click(dialog,width-60,height-24)
+    # The preconfigured connection is explicitly plain FTP to the isolated
+    # loopback-only test server. Confirm only this known warning and never persist.
+    for dialog in search("^Insecure FTP connection$"):
+        width,height=geometry(dialog)
+        if 350<=width<=550 and 160<=height<=300:
+            click(dialog,width-60,height-24)
     wait_log(log,"logged in")
     time.sleep(1)
     xd("windowactivate","--sync",w)
@@ -152,7 +158,10 @@ def prepare_filezilla(w,local,log,direction):
     return trigger
 
 def sizes(root):
-    return {p.relative_to(root).as_posix():p.stat().st_size for p in root.rglob("*") if p.is_file()}
+    try:
+        return {p.relative_to(root).as_posix():p.stat().st_size for p in root.rglob("*") if p.is_file()}
+    except (FileNotFoundError,PermissionError):
+        return None
 
 def marker(client,w,direction,ev):
     if client=="FTPDX":
