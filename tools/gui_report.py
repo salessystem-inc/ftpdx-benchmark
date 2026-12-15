@@ -87,6 +87,38 @@ def report(root, clients):
     else:
         charts.append('<section class="chart"><h2>比較グラフ / Comparison charts</h2><p>正式測定の条件未成立。速度グラフは表示しません。 / No qualified measurements; no speed bars are displayed.</p></section>')
     chart_html="".join(charts)
+    # Standalone SVGs render directly inside the GitHub README. Remove any old
+    # graph if an evidence set fails validation, rather than showing stale bars.
+    for direction,caption in (("upload","Upload / アップロード"),("download","Download / ダウンロード")):
+        svg_path=root/(direction+".svg")
+        if not eligible:
+            svg_path.unlink(missing_ok=True)
+            continue
+        group=[x for x in summary if x["direction"]==direction]
+        scale=max(x["max_seconds"] for x in group)
+        height=112+len(group)*64
+        elements=[f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 {height}" role="img" aria-label="{esc(caption)}: median seconds, lower is better">',
+            f'<rect width="840" height="{height}" rx="8" fill="white"/>',
+            f'<text x="20" y="28" font-family="sans-serif" font-size="19" font-weight="bold" fill="#17243a">{esc(caption)}</text>',
+            '<text x="20" y="48" font-family="sans-serif" font-size="13" fill="#526175">Median seconds · thin line: min–max · shorter is better</text>',
+            '<text x="160" y="70" font-family="sans-serif" font-size="12" fill="#526175">0</text>',
+            f'<text x="700" y="70" text-anchor="end" font-family="sans-serif" font-size="12" fill="#526175">{scale:.3f} s</text>']
+        for i,row in enumerate(group):
+            y=82+i*64
+            w=540*row["median_seconds"]/scale
+            lo=160+540*row["min_seconds"]/scale
+            hi=160+540*row["max_seconds"]/scale
+            elements += [
+                f'<text x="20" y="{y+19}" font-family="sans-serif" font-size="14" fill="#17243a">{esc(row["client"])}</text>',
+                f'<rect x="160" y="{y}" width="540" height="28" rx="3" fill="#edf1f6"/>',
+                f'<rect x="160" y="{y}" width="{w:.5f}" height="28" rx="3" fill="#376ba6"/>',
+                f'<path d="M {lo:.5f} {y+14} H {hi:.5f} M {lo:.5f} {y+7} v 14 M {hi:.5f} {y+7} v 14" stroke="#17243a" stroke-width="2" fill="none"/>',
+                f'<text x="715" y="{y+19}" font-family="sans-serif" font-size="14" fill="#17243a">{row["median_seconds"]:.3f} s</text>']
+        elements.append("</svg>")
+        svg_path.write_text("".join(elements),encoding="utf-8")
+    if eligible:
+        md=(root/"REPORT.md").read_text(encoding="utf-8")
+        (root/"REPORT.md").write_text(md+"\n## Comparison charts / 比較グラフ\n\n![Upload median and range](upload.svg)\n\n![Download median and range](download.svg)\n",encoding="utf-8")
     detail=html.escape(json.dumps(doc,ensure_ascii=False,indent=2))
     page=f"""<!doctype html><html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>FTPDX GUI Benchmark</title><style>body{{font:16px/1.65 system-ui,sans-serif;max-width:1080px;margin:40px auto;padding:0 20px;color:#17243a}}h1{{font-size:32px}}table{{border-collapse:collapse;width:100%}}td,th{{padding:12px;border-bottom:1px solid #dbe3ed;text-align:left}}pre{{white-space:pre-wrap;overflow-wrap:anywhere;background:#f4f6fa;padding:18px}}a{{color:#174fa2}}.status{{font-weight:700}}.chart{{margin:24px 0;padding:16px 0;border-top:1px solid #dbe3ed}}.barrow{{display:grid;grid-template-columns:minmax(84px,140px) 1fr 85px;gap:12px;align-items:center;margin:14px 0}}.track{{position:relative;height:26px;background:#edf1f6}}.bar{{height:100%;background:#376ba6}}.range{{position:absolute;top:12px;border-top:2px solid #17243a}}.axis{{display:flex;justify-content:space-between;margin-left:152px;margin-right:97px;font-size:12px}}.small{{font-size:13px;color:#526175}}@media(max-width:560px){{.barrow{{grid-template-columns:80px 1fr 75px;gap:6px}}.axis{{margin-left:86px;margin-right:81px}}}}</style><h1>FTPDX GUI Benchmark</h1><p class="status">{esc(status)}</p><p>{esc(note)}</p><p>正式比較不成立時には速度数値・順位を表示しません。</p><p><a href="{esc(run_url)}">GitHub Actions evidence</a></p>{chart_html}<table><thead><tr><th>Client</th><th>Direction</th><th>Verified</th><th>Median (s)</th><th>Min</th><th>Max</th></tr></thead><tbody>{table}</tbody></table><h2>Verification / 証跡</h2><pre>{detail}</pre></html>"""
     (root/"index.html").write_text(page,encoding="utf-8")

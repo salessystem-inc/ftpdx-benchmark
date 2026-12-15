@@ -1,0 +1,135 @@
+name: Publish verified GUI chart reports
+on:
+  workflow_run:
+    workflows:
+      - GUI source-built Windows transfer benchmark (gated)
+      - Source-built Linux GUI transfer benchmark (gated)
+    types: [completed]
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      run_id:
+        description: Completed GUI benchmark run ID
+        required: true
+        type: string
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: gui-chart-publication
+  cancel-in-progress: false
+jobs:
+  render:
+    if: github.event_name == 'workflow_dispatch' || github.event.workflow_run.head_repository.full_name == github.repository
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    outputs:
+      eligible: ${{ steps.render.outputs.eligible }}
+      report_key: ${{ steps.inspect.outputs.key }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          persist-credentials: false
+      - name: Validate source run and benchmark job
+        id: inspect
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RUN_ID: ${{ github.event.workflow_run.id || inputs.run_id }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          [[ "$RUN_ID" =~ ^[0-9]+$ ]]
+          gh api "repos/$GH_REPO/actions/runs/$RUN_ID" > source-run.json
+          python3 - <<'PY'
+          import json,os
+          r=json.load(open("source-run.json"))
+          assert r["head_repository"]["full_name"]==os.environ["GH_REPO"]
+          assert r["head_branch"]=="main" and r["event"] in ("push","workflow_dispatch")
+          assert r["status"]=="completed"
+          names={
+            "GUI source-built Windows transfer benchmark (gated)":("windows","source-built-windows-gui-evidence"),
+            "Source-built Linux GUI transfer benchmark (gated)":("linux","source-built-linux-gui-evidence")
+          }
+          system,artifact=names[r["name"]]
+          with open(os.environ["GITHUB_OUTPUT"],"a") as f:
+              for k,v in {"id":r["id"],"sha":r["head_sha"],"system":system,"artifact":artifact,"key":f"{system}-{r['id']}-{r['run_attempt']}"}.items():
+                  print(f"{k}={v}",file=f)
+          PY
+      - uses: actions/download-artifact@v4
+        with:
+          name: ${{ steps.inspect.outputs.artifact }}
+          run-id: ${{ steps.inspect.outputs.id }}
+          github-token: ${{ github.token }}
+          path: downloaded
+      - name: Independently validate recorded measurements and generate graphs
+        id: render
+        env:
+          RUN_ID: ${{ steps.inspect.outputs.id }}
+          RUN_SHA: ${{ steps.inspect.outputs.sha }}
+          SYSTEM: ${{ steps.inspect.outputs.system }}
+        run: |
+          set -euo pipefail
+          root=downloaded
+          if [[ "$SYSTEM" == linux ]]; then root=downloaded/evidence-linux-gui; clients=(FTPDX FileZilla); else clients=(FTPDX FFFTP); fi
+          test -d "$root"
+          if python3 tools/gui_report.py "$root" "${clients[@]}" > render.log; then
+            python3 - "$root" <<'PY'
+          import json,sys,os
+          from pathlib import Path
+          env=json.loads((Path(sys.argv[1])/"environment.json").read_text())
+          assert str(env["run"])==os.environ["RUN_ID"] and env["commit"]==os.environ["RUN_SHA"]
+          PY
+            echo "eligible=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "eligible=false" >> "$GITHUB_OUTPUT"
+          fi
+          cat "$root/REPORT.md" >> "$GITHUB_STEP_SUMMARY"
+          mkdir rendered
+          for f in REPORT.md summary.json eligibility.json index.html upload.svg download.svg results.json environment.json manifest.json; do
+            if [[ -f "$root/$f" ]]; then cp "$root/$f" rendered/; fi
+          done
+      - uses: actions/upload-artifact@v4
+        with:
+          name: rendered-gui-chart-report
+          path: rendered/
+  publish:
+    needs: render
+    if: needs.render.outputs.eligible == 'true'
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/download-artifact@v4
+        with:
+          name: rendered-gui-chart-report
+          path: rendered
+      - name: Publish graph report in GitHub repository
+        env:
+          REPORT_KEY: ${{ needs.render.outputs.report_key }}
+        run: |
+          set -euo pipefail
+          [[ "$REPORT_KEY" =~ ^(windows|linux)-[0-9]+-[0-9]+$ ]]
+          python3 -c 'import json; assert json.load(open("rendered/eligibility.json"))["eligible"] is True'
+          target="results/gui/$REPORT_KEY"
+          test ! -e "$target" || exit 0
+          mkdir -p "$target"
+          for f in REPORT.md summary.json eligibility.json index.html upload.svg download.svg results.json environment.json manifest.json; do cp "rendered/$f" "$target/$f"; done
+          mv "$target/REPORT.md" "$target/README.md"
+          python3 - <<'PY'
+          from pathlib import Path
+          p=Path("results/gui/README.md")
+          lines=["# Verified GUI comparisons / 正式GUI比較","","Every report is a separate OS, runner and fixed condition. Only verified trials qualify. No cross-OS ranking.",""]
+          for d in sorted(p.parent.iterdir(),reverse=True):
+              if d.is_dir() and (d/"README.md").exists():
+                  lines.append(f"- [{d.name}]({d.name}/README.md)")
+          p.write_text("\n".join(lines)+"\n",encoding="utf-8")
+          PY
+          git config user.name github-actions[bot]
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add results/gui
+          git commit -m "Publish verified GUI charts: $REPORT_KEY"
+          git push origin HEAD:main

@@ -2,6 +2,8 @@
 
 ## Official GUI benchmark / 正式GUI比較
 
+[Verified GUI chart reports / グラフ付き正式比較](gui/README.md)
+
 [Source-build and real GUI validation status / 独自ビルド・GUI検証結果](gui-validation/README.md)
 
 No eligible GUI-vs-GUI scored results have been published yet. Only real GUI actions on source-built desktop products, on the same runner and matching conditions, qualify. Failed setup or automation attempts are not client performance failures.
