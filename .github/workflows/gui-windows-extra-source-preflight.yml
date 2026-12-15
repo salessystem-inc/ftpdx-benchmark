@@ -1,0 +1,117 @@
+name: Windows additional GUI source builds (not scored)
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/gui-windows-extra-source-preflight.yml']
+permissions:
+  contents: read
+  packages: read
+jobs:
+  filezilla:
+    runs-on: windows-2022
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: msys2/MINGW-packages
+          ref: ceb852ffd3e39cbc8f335e75913a721d6a9844be
+          path: upstream-msys2
+          sparse-checkout: mingw-w64-filezilla
+          persist-credentials: false
+      - uses: msys2/setup-msys2@v2
+        with:
+          msystem: UCRT64
+          update: true
+          install: git base-devel
+      - name: Build source with pinned MSYS2 recipe
+        shell: msys2 {0}
+        run: |
+          set -euo pipefail
+          mkdir -p evidence-extra
+          git -C upstream-msys2 rev-parse HEAD > evidence-extra/filezilla-recipe-source.txt
+          cp -r upstream-msys2/mingw-w64-filezilla evidence-extra/recipe
+          cd upstream-msys2/mingw-w64-filezilla
+          makepkg-mingw -s --noconfirm 2>&1 | tee ../../evidence-extra/filezilla-build.log
+          packages=(mingw-w64-ucrt-x86_64-filezilla-*.pkg.tar.zst)
+          test -f "${packages[0]}"
+          sha256sum "${packages[@]}" > ../../evidence-extra/filezilla-packages.sha256
+          pacman -U --noconfirm "${packages[@]}"
+          pacman -Q > ../../evidence-extra/dependencies.txt
+          sha256sum "$(command -v filezilla)" > ../../evidence-extra/filezilla-binary.sha256
+          cygpath -w "$(command -v filezilla)" > ../../evidence-extra/filezilla-executable.txt
+      - name: Confirm native Windows GUI
+        shell: pwsh
+        run: |
+          $exe = (Get-Content evidence-extra/filezilla-executable.txt).Trim()
+          $env:PATH = (Split-Path $exe) + ';' + $env:PATH
+          $p=Start-Process -FilePath $exe -PassThru
+          try {
+            for ($i=0;$i -lt 40;$i++) {
+              Start-Sleep -Seconds 1
+              $p.Refresh()
+              if ($p.HasExited) { throw 'FileZilla exited' }
+              if ($p.MainWindowHandle -ne 0) { $p.MainWindowTitle | Out-File evidence-extra/window.txt; break }
+            }
+            if ($p.MainWindowHandle -eq 0) { throw 'Window not observed' }
+          } finally { if (!$p.HasExited) { Stop-Process -Id $p.Id } }
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: windows-filezilla-source-preflight
+          path: evidence-extra/
+  cyberduck:
+    runs-on: windows-2022
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          repository: iterate-ch/cyberduck
+          ref: 7ca434ece1b7502faec04c9f9c1b2bebbf4e5d35
+          path: upstream-cyberduck
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '25'
+      - uses: microsoft/setup-msbuild@v2
+        with:
+          msbuild-architecture: x64
+      - name: Build actual Cyberduck with official unsigned build mode
+        shell: pwsh
+        env:
+          SKIP_SIGN: 'true'
+          NuGetPackageSourceCredentials_gh-ikvmnet: Username=${{ github.actor }};Password=${{ github.token }}
+          NuGetPackageSourceCredentials_gh-iterate-ch: Username=${{ github.actor }};Password=${{ github.token }}
+        run: |
+          New-Item -ItemType Directory evidence-extra | Out-Null
+          git -C upstream-cyberduck rev-parse HEAD | Out-File evidence-extra/cyberduck-source.txt
+          Push-Location upstream-cyberduck
+          if (Test-Path 'setup/wix/Bonjour64.msi') {
+            $installer=Start-Process msiexec.exe -ArgumentList '/i','setup\wix\Bonjour64.msi','/quiet','/norestart' -Wait -PassThru
+            if ($installer.ExitCode -notin 0,3010) { throw 'Bonjour setup failed' }
+          }
+          mvn --no-transfer-progress --batch-mode verify '-DskipTests' '-P=no-testcontainers' 2>&1 | Tee-Object ../evidence-extra/cyberduck-build.log
+          if ($LASTEXITCODE -ne 0) { throw 'Cyberduck build failed; packages or toolchain may require authorization' }
+          Pop-Location
+          $exe=(Resolve-Path upstream-cyberduck/windows/target/Cyberduck.exe).Path
+          Get-FileHash $exe | Format-List | Out-File evidence-extra/cyberduck-binary.sha256.txt
+          $p=Start-Process $exe -PassThru
+          try {
+            for ($i=0;$i -lt 40;$i++) {
+              Start-Sleep -Seconds 1
+              $p.Refresh()
+              if ($p.HasExited) { throw 'Cyberduck exited' }
+              if ($p.MainWindowHandle -ne 0) { $p.MainWindowTitle | Out-File evidence-extra/window.txt; break }
+            }
+            if ($p.MainWindowHandle -eq 0) { throw 'Window not observed' }
+          } finally { if (!$p.HasExited) { Stop-Process -Id $p.Id } }
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: windows-cyberduck-source-preflight
+          path: evidence-extra/

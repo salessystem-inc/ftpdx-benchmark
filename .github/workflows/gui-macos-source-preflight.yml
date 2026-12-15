@@ -1,0 +1,93 @@
+name: macOS source-built GUI preparation (not scored)
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/gui-macos-source-preflight.yml','gui/probe-macos.swift','gui/launch-macos.sh']
+permissions:
+  contents: read
+jobs:
+  prepare:
+    runs-on: macos-15
+    timeout-minutes: 150
+    strategy:
+      fail-fast: false
+      matrix:
+        competitor: [Cyberduck, FileZilla]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: salessystem-inc/ftpdx
+          ref: b909200b199aaf571b9f6c3cc36029317c54b458
+          path: upstream
+          persist-credentials: false
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '10.0.x'
+      - name: Build actual FTPDX macOS application
+        run: |
+          set -euo pipefail
+          mkdir -p evidence-macos FTPDX.app/Contents/MacOS
+          sw_vers > evidence-macos/os.txt
+          uname -m >> evidence-macos/os.txt
+          xcodebuild -version > evidence-macos/compiler.txt
+          dotnet --info > evidence-macos/dotnet.txt
+          git -C upstream rev-parse HEAD > evidence-macos/ftpdx-source.txt
+          case "$(uname -m)" in arm64) rid=osx-arm64;; x86_64) rid=osx-x64;; *) exit 1;; esac
+          dotnet publish upstream/src/FTPDX.Desktop/FTPDX.Desktop.csproj -c Release -r "$rid" --self-contained true -o FTPDX.app/Contents/MacOS 2>&1 | tee evidence-macos/ftpdx-build.log
+          cp upstream/packaging/macos/Info.plist FTPDX.app/Contents/Info.plist
+          bash gui/launch-macos.sh FTPDX.app FTPDX evidence-macos
+      - uses: actions/checkout@v4
+        if: matrix.competitor == 'Cyberduck'
+        with:
+          repository: iterate-ch/cyberduck
+          ref: 7ca434ece1b7502faec04c9f9c1b2bebbf4e5d35
+          path: upstream-cyberduck
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-java@v4
+        if: matrix.competitor == 'Cyberduck'
+        with:
+          distribution: temurin
+          java-version: '25'
+      - name: Build actual Cyberduck macOS GUI from official source
+        if: matrix.competitor == 'Cyberduck'
+        env:
+          SKIP_SIGN: 'true'
+        run: |
+          set -euo pipefail
+          git -C upstream-cyberduck rev-parse HEAD > evidence-macos/cyberduck-source.txt
+          java -version 2> evidence-macos/java.txt
+          mvn -version > evidence-macos/maven.txt
+          cd upstream-cyberduck
+          mvn --no-transfer-progress --batch-mode verify -DskipTests -P=no-testcontainers 2>&1 | tee ../evidence-macos/cyberduck-build.log
+          cd ..
+          test -d upstream-cyberduck/osx/target/Cyberduck.app
+          bash gui/launch-macos.sh upstream-cyberduck/osx/target/Cyberduck.app Cyberduck evidence-macos
+      - name: Build FileZilla using public MacPorts source recipe
+        if: matrix.competitor == 'FileZilla'
+        run: |
+          set -euo pipefail
+          curl --fail --location --retry 3 'https://github.com/macports/macports-base/releases/download/v2.12.7/MacPorts-2.12.7-15-Sequoia.pkg' -o "$RUNNER_TEMP/macports.pkg"
+          echo '87b2e87ed7adc4aca947b42eb7ff991614cc0edfccb486237f2bbc75f28aae63  '"$RUNNER_TEMP/macports.pkg" | shasum -a 256 -c
+          sudo installer -pkg "$RUNNER_TEMP/macports.pkg" -target /
+          sudo /opt/local/bin/port -N selfupdate
+          /opt/local/bin/port cat FileZilla > evidence-macos/filezilla-Portfile.txt
+          /opt/local/bin/port info FileZilla > evidence-macos/filezilla-source-version.txt
+          portdir="$(/opt/local/bin/port dir FileZilla)"
+          cp -R "$portdir" evidence-macos/filezilla-recipe
+          # Force actual source build, not a downloaded FileZilla binary.
+          sudo /opt/local/bin/port -N -s install FileZilla 2>&1 | tee evidence-macos/filezilla-build.log
+          /opt/local/bin/port installed > evidence-macos/macports-dependencies.txt
+          app="$(find /Applications/MacPorts -name FileZilla.app -type d -print -quit)"
+          test -n "$app"
+          bash gui/launch-macos.sh "$app" FileZilla evidence-macos
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: macos-source-preflight-${{ matrix.competitor }}
+          path: evidence-macos/
+          retention-days: 90
