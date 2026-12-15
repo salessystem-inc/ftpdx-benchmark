@@ -8,7 +8,7 @@ permissions:
   contents: read
 jobs:
   same-runner:
-    runs-on: windows-2025
+    runs-on: windows-2022
     timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
@@ -44,7 +44,17 @@ jobs:
           dotnet build upstream/FTPDX.csproj -c Release 2>&1 | Tee-Object evidence-windows-gui/ftpdx-build.log
           if ($LASTEXITCODE -ne 0) { throw 'FTPDX build failed' }
           msbuild upstream-ffftp/ffftp.vcxproj /p:Configuration=Release /p:Platform=x64 /m 2>&1 | Tee-Object evidence-windows-gui/ffftp-build.log
-          if ($LASTEXITCODE -ne 0) { throw 'FFFTP build failed' }
+          if ($LASTEXITCODE -ne 0) {
+            # Retry the unchanged public source with MSVC's compatibility mode.
+            # Preserve both logs and the exact compiler flag; no source edits.
+            $env:_CL_ = '/permissive'
+            '/permissive (FFFTP compatibility retry)' | Out-File evidence-windows-gui/ffftp-compiler-mode.txt
+            msbuild upstream-ffftp/ffftp.vcxproj /t:Rebuild /p:Configuration=Release /p:Platform=x64 /p:ConformanceMode=false /m 2>&1 | Tee-Object evidence-windows-gui/ffftp-compat-build.log
+            if ($LASTEXITCODE -ne 0) { throw 'FFFTP build failed in both compiler modes' }
+            Remove-Item Env:_CL_
+          }
+          git -C upstream-ffftp diff --exit-code
+          if ($LASTEXITCODE -ne 0) { throw 'FFFTP tracked source changed' }
           Get-FileHash upstream/bin/Release/net10.0-windows/FTPDX.exe, upstream-ffftp/Release/x64/ffftp.exe | Format-List | Out-File evidence-windows-gui/binaries.sha256.txt
       - name: Install isolated fixture and GUI automation
         run: python -m pip install pyftpdlib==2.0.1 pywinauto==0.6.9 pillow==11.3.0
