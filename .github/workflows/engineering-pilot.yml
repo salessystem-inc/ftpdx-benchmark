@@ -1,0 +1,68 @@
+name: Engineering pilot (loopback, not GUI ranking)
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['pilot/**', '.github/workflows/engineering-pilot.yml']
+permissions:
+  contents: read
+jobs:
+  measure:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          repository: salessystem-inc/ftpdx
+          ref: b909200b199aaf571b9f6c3cc36029317c54b458
+          path: upstream
+          persist-credentials: false
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '10.0.x'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install test tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y lftp
+          python -m pip install pyftpdlib==2.0.1
+      - name: Build public FTPDX source and adapter
+        run: |
+          mkdir -p evidence
+          git -C upstream rev-parse HEAD | tee evidence/ftpdx-commit.txt
+          set -o pipefail
+          dotnet build pilot/FTPDXProbe.csproj -c Release 2>&1 | tee evidence/build.log
+          dotnet --info > evidence/dotnet-info.txt
+          sha256sum pilot/bin/Release/net10.0/FTPDX.Core.dll > evidence/ftpdx-binary.sha256
+          sha256sum "$(command -v lftp)" > evidence/lftp-binary.sha256
+      - name: Measure both directions and verify all files
+        run: python pilot/run.py
+      - name: Report
+        run: python pilot/report.py | tee -a "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: engineering-pilot-evidence
+          path: evidence/
+          retention-days: 90
+  publish:
+    needs: measure
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: engineering-pilot-evidence
+          path: evidence
+      - name: Publish pilot evidence as prerelease
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          test -s evidence/REPORT.md
+          tar -czf engineering-pilot-evidence.tar.gz -C evidence .
+          gh release create "pilot-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}" --target "$GITHUB_SHA" --prerelease --title "Engineering pilot ${GITHUB_RUN_ID} (not desktop ranking)" --notes-file evidence/REPORT.md engineering-pilot-evidence.tar.gz evidence/runs.csv evidence/summary.json evidence/environment.json evidence/REPORT.md
