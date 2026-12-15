@@ -45,7 +45,7 @@ def main_window(pid, pattern, backend="uia"):
         if re.search(pattern, w.window_text(), re.I) and w.rectangle().width() > 400), None))
 
 def one(w, title, kind):
-    xs = [x for x in w.descendants(control_type=kind) if x.window_text() == title and x.is_visible()]
+    xs = [x for x in w.descendants(control_type=kind) if x.is_visible() and (x.element_info.name == title or x.window_text() == title)]
     if len(xs) != 1:
         raise RuntimeError("Expected unique GUI control: " + title)
     return xs[0]
@@ -58,8 +58,9 @@ def screenshot(path):
 
 def enter_edit(edit, value):
     edit.set_focus()
-    edit.set_edit_text(str(value))
-    edit.type_keys("{ENTER}", set_foreground=True)
+    native=Desktop(backend="win32").window(handle=edit.handle).wrapper_object()
+    native.set_edit_text(str(value))
+    native.type_keys("{ENTER}", set_foreground=True)
 
 def fixture_ready(proc, port):
     if proc.poll() is not None:
@@ -96,8 +97,18 @@ def ftpdx_prepare(proc, local, direction, password, port, log, actions):
     native_combo.select(1)  # native GUI ComboBox selection, explicit plain FTP
     if native_combo.selected_index()!=1:
         raise RuntimeError("Plain FTP GUI selection not confirmed")
-    for label, value in (("Host:", "127.0.0.1"), ("Port:", port), ("User:", "bench"), ("Pass:", password)):
-        one(w, label, "Edit").set_edit_text(str(value))
+    for label,value in (("Host:","127.0.0.1"),("Port:",port),("User:","bench"),("Pass:",password)):
+        label_control=one(w,label,"Text")
+        lr=label_control.rectangle()
+        edits=[x for x in w.descendants(control_type="Edit") if x.is_visible()
+               and x.rectangle().left>=lr.right-4 and abs((x.rectangle().top+x.rectangle().bottom)-(lr.top+lr.bottom))<28]
+        if not edits: raise RuntimeError("Input field not observed beside "+label)
+        field=min(edits,key=lambda x:x.rectangle().left)
+        if field.rectangle().left-lr.right>40: raise RuntimeError("Input field geometry mismatch: "+label)
+        native=Desktop(backend="win32").window(handle=field.handle).wrapper_object()
+        native.set_edit_text(str(value))
+        if label!="Pass:" and native.window_text()!=str(value):
+            raise RuntimeError("GUI input value not confirmed: "+label)
     one(w, "接続", "Button").click_input()
     wait_for(lambda: logged_in(log))
     wait_for(lambda: one(w,"切断","Button").is_enabled())
@@ -247,6 +258,18 @@ def run_one(client, exe, direction, source, expected, n, scored):
         except Exception as e:
             reason=str(e).replace(password,"[redacted]")
             screenshot(ev/"error.png")
+            if proc is not None and proc.poll() is None:
+                try:
+                    evidence=[]
+                    for win in windows(proc.pid):
+                        for x in win.descendants():
+                            rect=x.rectangle()
+                            evidence.append({"name":str(x.element_info.name).replace(password,"[redacted]"),
+                                "type":x.element_info.control_type,"class":x.element_info.class_name,
+                                "visible":x.is_visible(),"enabled":x.is_enabled(),
+                                "rect":[rect.left,rect.top,rect.right,rect.bottom]})
+                    (ev/"gui-control-inventory.json").write_text(json.dumps(evidence,ensure_ascii=False,indent=2),encoding="utf-8")
+                except Exception: pass
         finally:
             if proc and proc.poll() is None:
                 proc.terminate()
