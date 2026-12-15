@@ -51,3 +51,15 @@ Corrected Windows native confirmation handling and transient file observation in
 - [Verified graph reports](../gui/README.md)
 
 日本語：Windowsのアップロード確認画面とダウンロード中の一時ファイルの読み取り競合、LinuxのGUI操作と隔離環境の接続確認を修正。旧試行は正式比較対象外。正式な速度グラフは全条件成立時のみ公開します。
+
+## Run 49631477435 — both Windows GUI upload preflights passed
+
+Both source-built products performed native GUI uploads to the same local fixture. The recorded actual manifests were independently compared with the expected manifest: 525 files, 18,000,000 bytes, exact path/size/SHA-256 equality for FTPDX and FFFTP. Both GUI completion markers were observed. The next preflight was interrupted by a harness-only cross-volume profile move error (C: to D:), before download measurement. These single preflights are not scored results.
+
+The harness now uses cross-volume-safe profile rotation and persists each trial immediately (commit 4681fa4a5c471814ceefdd50d42ba5d38b766131).
+
+- [Executed upload preflight](https://github.com/salessystem-inc/ftpdx-benchmark/actions/runs/49631477435)
+- [Original manifests and screenshots](https://github.com/salessystem-inc/ftpdx-benchmark/actions/runs/49631477435/artifacts/16924165671)
+- [Corrected full Windows run](https://github.com/salessystem-inc/ftpdx-benchmark/actions/runs/49632399840)
+
+日本語：同一Windows runner上で両製品の実GUIアップロードと525件全件SHA-256照合が成立。次の設定フォルダの移動がドライブをまたぐため失敗し、正式測定には進めませんでした。測定基盤を修正しました。単発の事前検証は正式グラフに使用しません。
