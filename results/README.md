@@ -1,9 +1,15 @@
 # Results / 測定結果
 
-- [Pilot 49623327701 attempt 1: verified upload observations, download comparison excluded](pilot-49623327701-attempt1/README.md)
-- [Known harness issues and invalid first pilot](known-issues.md)
+## Official GUI benchmark / 正式GUI比較
+
+No eligible GUI-vs-GUI scored results have been published yet. Only real GUI actions on source-built desktop products, on the same runner and matching conditions, qualify. Failed setup or automation attempts are not client performance failures.
+
+## Historical diagnostics (excluded) / 開発資料（正式比較対象外）
+
+- [Core/CLI diagnostic, run 49623327701](pilot-49623327701-attempt1/README.md)
+- [Known harness issues](known-issues.md)
 - [Actions logs and artifacts](https://github.com/salessystem-inc/ftpdx-benchmark/actions)
 
-The engineering pilot is not the formal desktop GUI benchmark. Header-only runs.csv remains a template. All scored attempts are retained. A verified run requires external timing and full manifest equality. Do not use the incomplete download cohort for ranking. No universal product claims.
+The earlier Core API adapter vs lftp CLI trials are **excluded from product comparisons**, even where file verification passed. No speed ratio from these trials belongs in official GUI or future CLI rankings. Preserve them as historical evidence; do not delete unfavorable or failed data.
 
-技術比較の実測記録を公開しています。正式なGUI製品比較は未完了です。初回の無効な試験、測定不成立、FTPDXに不利な結果も削除せず保存します。
+正式比較はGUI同士のみ。以前のCore対CLI結果は開発資料として保存し、正式比較・宣伝には使用しない。FTPDX CLI版が公開された後にCLI同士を別途比較する。

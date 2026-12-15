@@ -1,9 +1,6 @@
-name: Engineering pilot (loopback, not GUI ranking)
+name: Archived Core/CLI diagnostic (manual only, excluded from benchmarks)
 on:
   workflow_dispatch:
-  push:
-    branches: [main]
-    paths: ['pilot/**', '.github/workflows/engineering-pilot.yml']
 permissions:
   contents: read
 jobs:

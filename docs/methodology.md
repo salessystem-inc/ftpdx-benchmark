@@ -4,6 +4,12 @@
 Commissioned by the FTPDX developer, AI-assisted methodology. Not independent certification. Publish every attempted run, including failures and unfavorable results. No claimed winner before actual measurements.
 FTPDX開発元の依頼によるAI支援設計。第三者認証ではない。失敗や不利な結果も全件公開する。
 
+## Mandatory comparison separation / 比較対象の厳格な分離
+
+Only actual desktop GUI vs actual desktop GUI may enter the official GUI benchmark. No Core API adapter, CLI, scripting engine or headless transfer substituted for a GUI. Source-built products are the requested formal cohort; official binaries are diagnostic only until source-build equivalence is established. No mixed GUI/CLI, OS, runner, protocol, timing boundary, dataset or settings cohort. CLI benchmarks are deferred until a public FTPDX CLI exists; then CLI vs CLI only. Earlier Core/lftp pilots are historical engineering diagnostics, not comparative product results. Do not quote their ratios in rankings or marketing.
+
+正式比較は完成品GUI同士、同一OS・同一runner・同一データ・同一条件のみ。公開ソースからの独自ビルドを正式比較の条件とし、配布済みバイナリは起動検証に限る。FTPDX CLI公開後にCLI同士を別枠で比較する。以前のCore/CLI測定は開発資料であって製品比較に採用しない。
+
 ## Products / 対象
 Windows: FTPDX, FileZilla, WinSCP, FFFTP. Additional platform cohorts: Cyberduck and lftp where supported. Obtain official versions, record exact version, source URL, SHA-256 of installer/binary, source commit and build commands if built. Never substitute a library or different client for the named product. Unsupported cells are N/A, not zero.
 Windowsを初期対象とし、他OSは別集計。非対応はN/A。各製品の公式配布元、版、ハッシュ、ビルド条件を記録。
