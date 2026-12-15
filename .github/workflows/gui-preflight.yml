@@ -3,7 +3,7 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths: ['gui/**', '.github/workflows/gui-preflight.yml']
+    paths: ['gui/preflight-*', 'gui/inventory-windows.ps1', '.github/workflows/gui-preflight.yml']
 permissions:
   contents: read
 jobs:

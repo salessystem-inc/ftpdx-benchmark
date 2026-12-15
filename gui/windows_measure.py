@@ -106,14 +106,9 @@ def ftpdx_prepare(proc, local, direction, password, port, log, actions):
     left = buttons[0].rectangle()
     mid = (w.rectangle().left+w.rectangle().right)//2
     edits = [x for x in w.descendants(control_type="Edit") if x.is_visible()
-             and not x.window_text() and x.rectangle().right<=mid
-             and x.rectangle().top<left.top and x.rectangle().top>left.top-100
+             and x.rectangle().right<=mid
+             and left.top-100<x.rectangle().top<left.top-10
              and x.rectangle().width()>100]
-    if not edits:
-        # UIA Edit Name can equal its label; the actual path is still distinguished by geometry.
-        edits = [x for x in w.descendants(control_type="Edit") if x.is_visible()
-                 and x.rectangle().right<=mid and left.top-100<x.rectangle().top<left.top
-                 and x.rectangle().width()>100]
     if len(edits)!=1:
         raise RuntimeError("Local path selector ambiguous")
     enter_edit(edits[0], local)
@@ -131,8 +126,9 @@ def ffftp_prepare(proc, local, direction, log, actions):
     try: w.maximize()
     except Exception: pass
     # Native list controls and accelerators from upstream v5.8 GUI resource file.
-    combo = w.child_window(control_id=40007, class_name="ComboBox").wrapper_object()
-    edit = combo.child_window(class_name="Edit").wrapper_object() if hasattr(combo,"child_window") else next(x for x in combo.children() if x.class_name()=="Edit")
+    combos = [x for x in w.descendants() if x.class_name()=="ComboBox" and x.control_id()==40007]
+    if len(combos)!=1: raise RuntimeError("Expected local path combo")
+    edit = next(x for x in combos[0].children() if x.class_name()=="Edit")
     edit.set_edit_text(str(local))
     edit.type_keys("{ENTER}",set_foreground=True)
     time.sleep(.7)
@@ -144,6 +140,28 @@ def ffftp_prepare(proc, local, direction, log, actions):
     send_keys("^a")
     actions.append("Actual FFFTP desktop, binary mode, native Ctrl+A and Ctrl+U/Ctrl+D")
     return w, lambda: send_keys("^u" if direction=="upload" else "^d")
+
+def terminal_marker(client,w,direction,expected_count):
+    if client=="FTPDX":
+        label="アップロード" if direction=="upload" else "ダウンロード"
+        expected=f"{label}完了: 成功 {expected_count:,} / スキップ 0 / 失敗 0"
+        try:
+            if one(w,"■ 中断","Button").is_enabled(): return None
+            for t in w.descendants(control_type="Text"):
+                if expected in t.window_text():
+                    return t.window_text()
+        except Exception:
+            return None
+        return None
+    try:
+        bars=[x for x in w.descendants() if x.class_name()=="msctls_statusbar32"]
+        if len(bars)!=1: return None
+        msg=bars[0].get_part_text(4)
+        if msg.strip() in ("Files in queue: 0","転送待ちファイル: 0個"):
+            return msg
+    except Exception:
+        return None
+    return None
 
 def paths_and_sizes(root):
     return {p.relative_to(root).as_posix(): p.stat().st_size for p in root.rglob("*") if p.is_file()}
@@ -171,6 +189,8 @@ def run_one(client, exe, direction, source, expected, n, scored):
         port=s.getsockname()[1]
     proc=server=None
     elapsed=None
+    terminal_elapsed=None
+    marker=None
     status="automation_error"
     actions=[]
     reason=""
@@ -200,8 +220,12 @@ def run_one(client, exe, direction, source, expected, n, scored):
                 if client=="FTPDX" and direction=="upload":
                     approve_upload(proc.pid,w.handle,actions)
                 if paths_and_sizes(destination)==before_sizes:
-                    elapsed=time.perf_counter()-start
-                    break
+                    if elapsed is None:
+                        elapsed=time.perf_counter()-start
+                    marker=terminal_marker(client,w,direction,len(expected))
+                    if marker:
+                        terminal_elapsed=time.perf_counter()-start
+                        break
                 time.sleep(POLL)
             if elapsed is None:
                 raise RuntimeError("Expected destination layout not observed")
@@ -211,7 +235,7 @@ def run_one(client, exe, direction, source, expected, n, scored):
             if actual!=expected:
                 status="mismatch"
             else:
-                status="verified_data_ready"
+                status="verified_gui" if marker is not None else "verified_data_ready"
             screenshot(ev/"after.png")
             # Terminal GUI state is separately collected. It is NOT silently inferred from file sizes.
             try:
@@ -232,8 +256,10 @@ def run_one(client, exe, direction, source, expected, n, scored):
     # Do not publish credentials or previous profile directories.
     server_path.write_text(server_path.read_text(errors="replace").replace(password,"[redacted]"),encoding="utf-8")
     row={"run_id":tag,"client":client,"direction":direction,"phase":"scored" if scored else "preflight",
-         "seconds_data_ready":elapsed,"status":status,"reason":reason,"actions":actions,
-         "terminal_state_validated":False,"ranking_eligible":False}
+         "seconds_data_ready":elapsed,"seconds_gui_complete":terminal_elapsed,
+         "status":status,"reason":reason,"actions":actions,
+         "terminal_marker":marker,"terminal_state_validated":marker is not None,
+         "ranking_eligible":scored and status=="verified_gui"}
     (ev/"result.json").write_text(json.dumps(row,ensure_ascii=False,indent=2),encoding="utf-8")
     print(json.dumps(row,ensure_ascii=True),flush=True)
     return row
@@ -251,15 +277,42 @@ def main():
     (OUT/"environment.json").write_text(json.dumps({"os":platform.platform(),"cpu":platform.processor(),
         "logical_cpus":os.cpu_count(),"run":os.environ.get("GITHUB_RUN_ID"),"commit":os.environ.get("GITHUB_SHA"),
         "poll_seconds":POLL,"mode":"factory defaults except explicit isolated FTP and binary transfer",
-        "scope":"real GUI data-ready preflight; GUI terminal state must be validated before scored comparison"},indent=2))
+        "scope":"real GUI transfer; external timer from native command to full layout and terminal UI marker"},indent=2))
     results=[]
     for direction in ("upload","download"):
         for client,exe in products.items():
             results.append(run_one(client,exe,direction,source,expected,0,False))
-    # Deliberate gate: do not produce a formal comparison until both GUIs' terminal state has been validated.
+    preflight_ok=all(r["status"]=="verified_gui" for r in results)
+    if preflight_ok:
+        for direction in ("upload","download"):
+            for n in range(1,6):
+                order=list(products)
+                if n%2==0: order.reverse()
+                for client in order:
+                    results.append(run_one(client,products[client],direction,source,expected,n,True))
     (OUT/"results.json").write_text(json.dumps(results,ensure_ascii=False,indent=2),encoding="utf-8")
-    print("No formal scored comparison: preflight evidence only.")
-    return 0 if all(r["status"]=="verified_data_ready" for r in results) else 1
+    import statistics
+    scores=[r for r in results if r["phase"]=="scored"]
+    eligible=preflight_ok and len(scores)==20 and all(r["ranking_eligible"] for r in scores)
+    report=["# Windows GUI comparison / Windows GUI比較", "",
+        "Developer-commissioned, AI-authored automation executed on GitHub Actions. Not independent certification.",
+        "Actual source-built desktop executables only; no Core API or CLI transfers. FTP loopback, dataset A, fresh profile and destination, default concurrency. External GUI-command-to-completion timing, with full SHA-256 verification after timing.",
+        "実際のGUI操作のみ。全件照合とGUI完了表示の両方を確認。", "",
+        "Formal scored comparison eligible: "+("YES" if eligible else "NO"), "",
+        "| Client | Direction | Verified / attempted scored | Median seconds |",
+        "|---|---|---:|---:|"]
+    for client in products:
+        for direction in ("upload","download"):
+            group=[r for r in scores if r["client"]==client and r["direction"]==direction]
+            valid=[r["seconds_gui_complete"] for r in group if r["ranking_eligible"]]
+            median=f"{statistics.median(valid):.3f}" if eligible else "N/A"
+            report.append(f"| {client} | {direction} | {len(valid)}/{len(group)} | {median} |")
+    report += ["", "Unsuccessful automation is not a product failure. All attempted results and screenshots are retained in the artifact.",
+        "操作不成立は製品不具合・低性能とみなさない。条件不成立時は順位・比較速度を公表しない。"]
+    (OUT/"REPORT.md").write_text("\n".join(report)+"\n",encoding="utf-8")
+    (OUT/"eligibility.json").write_text(json.dumps({"eligible":eligible,"preflight_ok":preflight_ok,"scored_attempts":len(scores)},indent=2),encoding="utf-8")
+    print("\n".join(report),flush=True)
+    return 0 if eligible else 1
 
 if __name__=="__main__":
     raise SystemExit(main())

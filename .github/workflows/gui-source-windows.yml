@@ -1,4 +1,4 @@
-name: GUI source-built Windows transfer preflight
+name: GUI source-built Windows transfer benchmark (gated)
 on:
   workflow_dispatch:
   push:
@@ -9,7 +9,7 @@ permissions:
 jobs:
   same-runner:
     runs-on: windows-2025
-    timeout-minutes: 30
+    timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
         with:
@@ -48,7 +48,7 @@ jobs:
           Get-FileHash upstream/bin/Release/net10.0-windows/FTPDX.exe, upstream-ffftp/Release/x64/ffftp.exe | Format-List | Out-File evidence-windows-gui/binaries.sha256.txt
       - name: Install isolated fixture and GUI automation
         run: python -m pip install pyftpdlib==2.0.1 pywinauto==0.6.9 pillow==11.3.0
-      - name: Actual GUI upload and download preflight
+      - name: Actual GUI preflight and gated scored transfers
         run: python gui/windows_measure.py upstream/bin/Release/net10.0-windows/FTPDX.exe upstream-ffftp/Release/x64/ffftp.exe
       - uses: actions/upload-artifact@v4
         if: always()
@@ -56,3 +56,23 @@ jobs:
           name: source-built-windows-gui-evidence
           path: evidence-windows-gui/
           retention-days: 90
+
+  publish:
+    needs: same-runner
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: source-built-windows-gui-evidence
+          path: evidence
+      - name: Publish only validated GUI comparison
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          python -c 'import json; assert json.load(open("evidence/eligibility.json"))["eligible"] is True'
+          tar -czf windows-gui-evidence.tar.gz -C evidence .
+          gh release create "gui-windows-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}" --target "$GITHUB_SHA" --title "Windows GUI benchmark ${GITHUB_RUN_ID}" --notes-file evidence/REPORT.md windows-gui-evidence.tar.gz evidence/results.json evidence/REPORT.md evidence/environment.json
