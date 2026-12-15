@@ -75,17 +75,15 @@ def logged_in(log):
     return log.exists() and "logged in" in log.read_text(errors="replace")
 
 def approve_upload(pid, main_handle, evidence):
-    # Only the known upload-confirmation dialog, never trust/certificate prompts.
-    for w in windows(pid):
-        if w.handle == main_handle:
+    # Only this exact known application dialog, on the isolated test fixture.
+    for w in windows(pid,"win32"):
+        if w.handle==main_handle or w.window_text() not in ("FTPDX - アップロード確認","FTPDX - Upload Confirmation"):
             continue
-        text = " ".join([w.window_text()] + [x.window_text() for x in w.descendants(control_type="Text")])
-        if ("アップロード" in text or "Upload" in text) and ("確認" in text or "confirm" in text.lower()):
-            for b in w.descendants(control_type="Button"):
-                if b.window_text() in ("はい(&Y)", "はい", "Yes", "&Yes", "OK"):
-                    evidence.append("Confirmed explicit upload to isolated fixture")
-                    b.click_input()
-                    return
+        buttons=[b for b in w.descendants() if b.class_name()=="Button" and b.window_text()=="OK" and b.is_enabled()]
+        if len(buttons)==1:
+            buttons[0].click_input()
+            evidence.append("Confirmed explicit upload to isolated fixture")
+            return
 
 def ftpdx_prepare(proc, local, direction, password, port, log, actions):
     w = main_window(proc.pid, r"FTPDX v")
@@ -176,7 +174,10 @@ def terminal_marker(client,w,direction,expected_count):
     return None
 
 def paths_and_sizes(root):
-    return {p.relative_to(root).as_posix(): p.stat().st_size for p in root.rglob("*") if p.is_file()}
+    try:
+        return {p.relative_to(root).as_posix(): p.stat().st_size for p in root.rglob("*") if p.is_file()}
+    except (FileNotFoundError, PermissionError):
+        return None
 
 def run_one(client, exe, direction, source, expected, n, scored):
     tag=f"{'score' if scored else 'preflight'}-{direction}-{n}-{client}"
