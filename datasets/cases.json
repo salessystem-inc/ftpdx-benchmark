@@ -1,0 +1,49 @@
+{
+  "schema": 1,
+  "unit": "bytes (decimal MB/GB)",
+  "cases": {
+    "A": {
+      "files": 525,
+      "bytes": 18000000,
+      "folders": 83,
+      "kind": "mixed"
+    },
+    "B": {
+      "files": 5000,
+      "bytes": 180000000,
+      "folders": 500,
+      "kind": "mixed"
+    },
+    "C": {
+      "files": 100,
+      "bytes": 1000000000,
+      "folders": 10,
+      "kind": "random"
+    },
+    "D": {
+      "files": 1,
+      "bytes": 1000000000,
+      "folders": 1,
+      "kind": "random"
+    },
+    "E": {
+      "files": 10000,
+      "bytes": 1000000000,
+      "folders": 1000,
+      "kind": "mixed"
+    },
+    "F": {
+      "files": 100,
+      "bytes": 100000000,
+      "folders": 10,
+      "kind": "text"
+    },
+    "G": {
+      "files": 100,
+      "bytes": 100000000,
+      "folders": 10,
+      "kind": "random"
+    }
+  },
+  "notes": "Synthetic deterministic bytes, not real JPEG/ZIP. A is comparable in scale, not identical to the developer's prior test."
+}
