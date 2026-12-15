@@ -1,0 +1,32 @@
+name: Annotate invalid first pilot evidence
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/annotate-invalid-pilot.yml']
+permissions:
+  contents: write
+jobs:
+  annotate:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 3
+    steps:
+      - name: Preserve original report and add correction
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          tag=pilot-49622466004-1
+          gh release view "$tag" --json body --jq .body > original.md
+          if grep -q '^## INVALID CROSS-CLIENT COMPARISON' original.md; then exit 0; fi
+          cat > corrected.md <<'EOF'
+          ## INVALID CROSS-CLIENT COMPARISON / 他社比較として無効
+
+          The AI-authored test harness used an unsupported lftp option (`ftp:use-type-i`). All lftp attempts stopped before transfer. This is a harness error, not a client failure. FTPDX-only verified observations are not comparative evidence. Do not infer any product ranking. Original results are preserved below.
+
+          検証スクリプトの設定ミスでlftpは転送開始前に停止しました。lftpの不具合や性能差を示すものではありません。初回データを他社比較には使用しません。
+
+          EOF
+          cat original.md >> corrected.md
+          gh release edit "$tag" --title "INVALID comparison — engineering pilot 49622466004 (harness error)" --notes-file corrected.md --prerelease
