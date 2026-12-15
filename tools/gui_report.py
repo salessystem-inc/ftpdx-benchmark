@@ -1,0 +1,82 @@
+"""Render only validated same-runner GUI measurements; otherwise show status."""
+import argparse
+import hashlib
+import html
+import json
+import math
+import statistics
+from pathlib import Path
+
+def read_json(p):
+    return json.loads(p.read_text(encoding="utf-8-sig"))
+
+def report(root, clients):
+    rows = read_json(root / "results.json") if (root / "results.json").exists() else []
+    expected = read_json(root / "manifest.json") if (root / "manifest.json").exists() else None
+    env = read_json(root / "environment.json") if (root / "environment.json").exists() else {}
+    scores = [r for r in rows if r.get("phase") == "scored"]
+    pre = [r for r in rows if r.get("phase") == "preflight"]
+    groups = {(c,d): [] for c in clients for d in ("upload","download")}
+    def valid(r):
+        try:
+            t = float(r["seconds_gui_complete"])
+            name = r["run_id"]
+            if Path(name).name != name or name in (".",".."): return False
+            observed = read_json(root / name / "actual-manifest.json")
+            return (r.get("status") == "verified_gui" and r.get("terminal_state_validated") is True
+                    and bool(r.get("terminal_marker")) and math.isfinite(t) and t > 0
+                    and expected is not None and len(expected) == 525
+                    and sum(x["bytes"] for x in expected) == 18000000 and observed == expected)
+        except (KeyError, ValueError, TypeError, OSError): return False
+    for r in scores:
+        k = (r.get("client"),r.get("direction"))
+        if k in groups: groups[k].append(r)
+    prekeys = {(r.get("client"),r.get("direction")) for r in pre}
+    ids = [r.get("run_id") for r in rows]
+    eligible = (len(pre)==len(groups) and prekeys==set(groups) and all(valid(r) for r in pre)
+        and len(scores)==5*len(groups) and len(set(ids))==len(ids)
+        and all(len(g)==5 and all(valid(r) and r.get("ranking_eligible") is True for r in g) for g in groups.values()))
+    # Source provenance must be present in the same evidence directory.
+    provenance = {}
+    for p in root.glob("*"):
+        if p.is_file() and p.suffix == ".txt" and ("source" in p.name or "commit" in p.name or "sha256" in p.name or "compiler" in p.name):
+            provenance[p.name] = p.read_text(encoding="utf-8-sig",errors="replace").strip()
+    eligible = eligible and bool(provenance) and bool(env.get("run")) and bool(env.get("commit"))
+    summary=[]
+    for (client,direction),g in groups.items():
+        values=[float(r["seconds_gui_complete"]) for r in g if valid(r)]
+        summary.append({"client":client,"direction":direction,"attempts":len(g),"verified":len(values),
+                        "median_seconds":statistics.median(values) if eligible else None,
+                        "min_seconds":min(values) if eligible else None,"max_seconds":max(values) if eligible else None})
+    doc={"eligible":eligible,"environment":env,"source_evidence":provenance,"summary":summary}
+    (root/"eligibility.json").write_text(json.dumps({"eligible":eligible,"preflight_attempts":len(pre),"scored_attempts":len(scores)},indent=2),encoding="utf-8")
+    (root/"summary.json").write_text(json.dumps(doc,ensure_ascii=False,indent=2),encoding="utf-8")
+    run = str(env.get("run",""))
+    run_url = "https://github.com/salessystem-inc/ftpdx-benchmark/actions/runs/" + run if run.isdigit() else ""
+    status = "Validated / 検証成立" if eligible else "Not qualified / 正式比較不成立"
+    note = "Actual GUI-to-GUI, same runner, fresh destination, loopback FTP, 525 files / 18,000,000 bytes. Five verified scored trials per product/direction. AI-authored, developer-commissioned test, not independent certification."
+    lines=["# GUI benchmark / GUI性能比較","",status,"",note,"",
+           "同一runnerの完成品GUI同士。全件SHA-256照合とGUI完了表示を必須とする。CLI/Core測定を混在させない。","",
+           f"Actions: {run_url}","",
+           "| Client | Direction | Verified/attempted | Median s | Min s | Max s |","|---|---|---:|---:|---:|---:|"]
+    def fmt(x): return "N/A" if x is None else f"{x:.3f}"
+    for s in summary:
+        lines.append(f"| {s['client']} | {s['direction']} | {s['verified']}/{s['attempts']} | {fmt(s['median_seconds'])} | {fmt(s['min_seconds'])} | {fmt(s['max_seconds'])} |")
+    lines += ["","## Preflight / 事前検証",""]
+    for r in pre:
+        lines.append(f"- {r.get('client')} {r.get('direction')}: {r.get('status')}; {r.get('reason','')}")
+    lines += ["","Setup or automation failures are not product performance failures. All attempts are retained. See summary.json, results.json, source/build evidence and per-run manifests."]
+    (root/"REPORT.md").write_text("\n".join(lines)+"\n",encoding="utf-8")
+    esc=lambda x: html.escape(str(x))
+    table="".join("<tr>"+ "".join("<td>"+esc(x)+"</td>" for x in [s["client"],s["direction"],f"{s['verified']}/{s['attempts']}",fmt(s["median_seconds"]),fmt(s["min_seconds"]),fmt(s["max_seconds"])])+"</tr>" for s in summary)
+    detail=html.escape(json.dumps(doc,ensure_ascii=False,indent=2))
+    page=f"""<!doctype html><html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>FTPDX GUI Benchmark</title><style>body{{font:16px/1.65 system-ui,sans-serif;max-width:1080px;margin:40px auto;padding:0 20px;color:#17243a}}h1{{font-size:32px}}table{{border-collapse:collapse;width:100%}}td,th{{padding:12px;border-bottom:1px solid #dbe3ed;text-align:left}}pre{{white-space:pre-wrap;overflow-wrap:anywhere;background:#f4f6fa;padding:18px}}a{{color:#174fa2}}.status{{font-weight:700}}</style><h1>FTPDX GUI Benchmark</h1><p class="status">{esc(status)}</p><p>{esc(note)}</p><p>正式比較不成立時には速度数値・順位を表示しません。</p><p><a href="{esc(run_url)}">GitHub Actions evidence</a></p><table><thead><tr><th>Client</th><th>Direction</th><th>Verified</th><th>Median (s)</th><th>Min</th><th>Max</th></tr></thead><tbody>{table}</tbody></table><h2>Verification / 証跡</h2><pre>{detail}</pre></html>"""
+    (root/"index.html").write_text(page,encoding="utf-8")
+    print("\n".join(lines))
+    return eligible
+
+if __name__=="__main__":
+    p=argparse.ArgumentParser()
+    p.add_argument("root",type=Path);p.add_argument("clients",nargs="+")
+    a=p.parse_args()
+    raise SystemExit(0 if report(a.root,a.clients) else 1)
