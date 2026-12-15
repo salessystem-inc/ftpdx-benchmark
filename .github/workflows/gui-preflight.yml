@@ -1,0 +1,75 @@
+name: Desktop product launch preflight (not speed measurement)
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['gui/**', '.github/workflows/gui-preflight.yml']
+permissions:
+  contents: read
+jobs:
+  linux-desktop:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: salessystem-inc/ftpdx
+          ref: b909200b199aaf571b9f6c3cc36029317c54b458
+          path: upstream
+          persist-credentials: false
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '10.0.x'
+      - run: |
+          sudo apt-get update
+          sudo apt-get install -y filezilla xvfb xdotool openbox imagemagick x11-utils
+      - name: Build actual desktop application
+        run: |
+          mkdir -p evidence-gui
+          set -o pipefail
+          dotnet build upstream/src/FTPDX.Desktop/FTPDX.Desktop.csproj -c Release 2>&1 | tee evidence-gui/build.log
+      - name: Verify visible windows
+        run: bash gui/preflight-linux.sh
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: linux-gui-preflight
+          path: evidence-gui/
+  windows-desktop:
+    runs-on: windows-2025
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: salessystem-inc/ftpdx
+          ref: b909200b199aaf571b9f6c3cc36029317c54b458
+          path: upstream
+          persist-credentials: false
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '10.0.x'
+      - name: Acquire and build products
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory evidence-gui | Out-Null
+          dotnet build upstream/FTPDX.csproj -c Release 2>&1 | Tee-Object evidence-gui/build.log
+          if ($LASTEXITCODE -ne 0) { throw "FTPDX build failed" }
+          Invoke-WebRequest 'https://github.com/ffftp/ffftp/releases/download/v5.8/ffftp-v5.8-x64.zip' -OutFile ffftp.zip
+          Expand-Archive ffftp.zip -DestinationPath ffftp
+          Get-FileHash ffftp.zip | Format-List | Out-File evidence-gui/ffftp-zip-hash.txt
+          choco install winscp filezilla -y --no-progress
+          if ($LASTEXITCODE -ne 0) { throw "Package acquisition failed" }
+      - name: Observe real desktop windows
+        shell: pwsh
+        run: ./gui/preflight-windows.ps1
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: windows-gui-preflight
+          path: evidence-gui/
