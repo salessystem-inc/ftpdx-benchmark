@@ -63,3 +63,9 @@ The harness now uses cross-volume-safe profile rotation and persists each trial 
 - [Corrected full Windows run](https://github.com/salessystem-inc/ftpdx-benchmark/actions/runs/49632399840)
 
 日本語：同一Windows runner上で両製品の実GUIアップロードと525件全件SHA-256照合が成立。次の設定フォルダの移動がドライブをまたぐため失敗し、正式測定には進めませんでした。測定基盤を修正しました。単発の事前検証は正式グラフに使用しません。
+
+## Linux run 49631627211 and macOS run 49633770203
+
+Linux: downloaded original artifact 16922598794. FTPDX upload stopped at the actual GUI confirmation. Its download reached the expected destination paths and sizes but the xclip input subprocess held captured pipes open and timed out before final verification. FileZilla displayed a welcome dialog or failed the accessibility-based list selection. No scored attempts. Corrected the GUI harness in 506dac7c2f83d92944db92e5229a91d4f296b337; [new run](https://github.com/salessystem-inc/ftpdx-benchmark/actions/runs/49635116806).
+
+macOS: independent FTPDX ARM64 builds succeeded; captured screen in artifact 16924587630 showed an Avalonia unexpected-quit dialog. No GUI speed result. Added direct application launch output and crash collection, without changing product source or bypassing accessibility controls. [New run](https://github.com/salessystem-inc/ftpdx-benchmark/actions/runs/49635119461).

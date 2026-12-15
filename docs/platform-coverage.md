@@ -17,3 +17,11 @@ The Windows FTPDX/FFFTP and Linux FTPDX/FileZilla scored workflows remain separa
 - [Official GUI reports](../results/gui/README.md)
 
 日本語：Windows・macOS・Linuxを別部門として測定する。追加製品は公開ソース・正規ビルド手順・GUI起動・実操作・完全性検証が成立してから本測定へ移行する。WinSCPは正規の専用コンパイラーが必要。CyberduckのLinux CLIやFTPDX CoreをGUI比較に混ぜない。公開されたパッケージレシピのパッチも記録し、性能に影響する改変をしていないことを本測定前に確認する。
+
+## Latest runtime validation / 実行検証
+
+- macOS run 49633770203: FTPDX ARM64 source build completed in both matrix jobs, but the Avalonia application exited during GUI startup. The captured screen showed an unexpected-quit dialog. No transfer timing was attempted; the cause has not been established. Runtime output and crash logs will now be collected, and competitor source builds continue independently of the FTPDX launch outcome. [Corrected macOS run](https://github.com/salessystem-inc/ftpdx-benchmark/actions/runs/49635119461).
+- Linux run 49631627211: FTPDX reached the expected download layout but the clipboard helper timed out before terminal-state verification. Upload confirmation and FileZilla welcome/selection handling also failed. No scored results. The harness now avoids inherited clipboard pipes, recognizes the actual transfer completion log, and revises GUI dialog/selection handling based on captured screens. [Corrected Linux run](https://github.com/salessystem-inc/ftpdx-benchmark/actions/runs/49635116806).
+- Windows additional source builds: [FileZilla and Cyberduck run](https://github.com/salessystem-inc/ftpdx-benchmark/actions/runs/49633770353).
+
+macOSはビルド成功・GUI異常終了、Linuxは測定基盤の操作不成立。いずれも速度結果ではない。原因調査・修正版を別実行に記録する。
