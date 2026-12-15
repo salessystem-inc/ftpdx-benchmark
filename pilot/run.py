@@ -80,7 +80,7 @@ def main():
                             mirror = f"mirror {'-R ' if direction == 'upload' else ''}--parallel={workers} "
                             mirror += f'"{local}" /' if direction == "upload" else f'/ "{local}"'
                             # Temporary fixture credentials are never stored in evidence.
-                            script = f"set cmd:fail-exit yes; set net:max-retries 1; set net:timeout 20; set ftp:ssl-allow no; set ftp:use-type-i yes; open -u bench,{password} ftp://127.0.0.1:{port}; {mirror}; bye"
+                            script = f"set cmd:fail-exit yes; set net:max-retries 1; set net:timeout 20; set ftp:ssl-allow no; open -u bench,{password} ftp://127.0.0.1:{port}; {mirror}; bye"
                             cmd = ["lftp","-c",script]
                         status = "failed"
                         start = time.perf_counter()
@@ -96,7 +96,7 @@ def main():
                                     (out/f"{name}-client.log").write_text((p.stdout+p.stderr).replace(password,"[redacted]"))
                                     actual = manifest(remote if direction=="upload" else local)
                                     verified = actual == expected
-                                    status = "verified" if p.returncode==0 and verified else "mismatch" if not verified else "failed"
+                                    status = "failed" if p.returncode != 0 else "verified" if verified else "mismatch"
                                     (out/f"{name}-verify.json").write_text(json.dumps({"verified":verified,"exit_code":p.returncode,"expected_files":len(expected),"actual_files":len(actual)},indent=2))
                                 except subprocess.TimeoutExpired:
                                     seconds = time.perf_counter()-start
