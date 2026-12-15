@@ -1,6 +1,5 @@
 """Render only validated same-runner GUI measurements; otherwise show status."""
 import argparse
-import hashlib
 import html
 import json
 import math
@@ -70,8 +69,26 @@ def report(root, clients):
     (root/"REPORT.md").write_text("\n".join(lines)+"\n",encoding="utf-8")
     esc=lambda x: html.escape(str(x))
     table="".join("<tr>"+ "".join("<td>"+esc(x)+"</td>" for x in [s["client"],s["direction"],f"{s['verified']}/{s['attempts']}",fmt(s["median_seconds"]),fmt(s["min_seconds"]),fmt(s["max_seconds"])])+"</tr>" for s in summary)
+    # Same scale within each direction, zero baseline, identical bar styling.
+    # No bars or numeric placeholders for an unqualified comparison.
+    charts=[]
+    if eligible:
+        for direction,caption in (("upload","アップロード / Upload"),("download","ダウンロード / Download")):
+            g=[x for x in summary if x["direction"]==direction]
+            scale=max(x["max_seconds"] for x in g)
+            parts=[f'<section class="chart"><h2>{esc(caption)}</h2><p>中央値（秒） / Median seconds — shorter is better</p><div class="axis"><span>0</span><span>{scale:.3f} s</span></div>']
+            for x in g:
+                width=100*x["median_seconds"]/scale
+                lo=100*x["min_seconds"]/scale
+                hi=100*x["max_seconds"]/scale
+                parts.append(f'<div class="barrow"><strong>{esc(x["client"])}</strong><div class="track"><div class="bar" style="width:{width:.8f}%"></div><div class="range" style="left:{lo:.8f}%;width:{hi-lo:.8f}%"></div></div><span>{x["median_seconds"]:.3f} s</span></div>')
+            parts.append('<p class="small">細線：最小〜最大 / thin line: observed min–max</p></section>')
+            charts.append("".join(parts))
+    else:
+        charts.append('<section class="chart"><h2>比較グラフ / Comparison charts</h2><p>正式測定の条件未成立。速度グラフは表示しません。 / No qualified measurements; no speed bars are displayed.</p></section>')
+    chart_html="".join(charts)
     detail=html.escape(json.dumps(doc,ensure_ascii=False,indent=2))
-    page=f"""<!doctype html><html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>FTPDX GUI Benchmark</title><style>body{{font:16px/1.65 system-ui,sans-serif;max-width:1080px;margin:40px auto;padding:0 20px;color:#17243a}}h1{{font-size:32px}}table{{border-collapse:collapse;width:100%}}td,th{{padding:12px;border-bottom:1px solid #dbe3ed;text-align:left}}pre{{white-space:pre-wrap;overflow-wrap:anywhere;background:#f4f6fa;padding:18px}}a{{color:#174fa2}}.status{{font-weight:700}}</style><h1>FTPDX GUI Benchmark</h1><p class="status">{esc(status)}</p><p>{esc(note)}</p><p>正式比較不成立時には速度数値・順位を表示しません。</p><p><a href="{esc(run_url)}">GitHub Actions evidence</a></p><table><thead><tr><th>Client</th><th>Direction</th><th>Verified</th><th>Median (s)</th><th>Min</th><th>Max</th></tr></thead><tbody>{table}</tbody></table><h2>Verification / 証跡</h2><pre>{detail}</pre></html>"""
+    page=f"""<!doctype html><html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>FTPDX GUI Benchmark</title><style>body{{font:16px/1.65 system-ui,sans-serif;max-width:1080px;margin:40px auto;padding:0 20px;color:#17243a}}h1{{font-size:32px}}table{{border-collapse:collapse;width:100%}}td,th{{padding:12px;border-bottom:1px solid #dbe3ed;text-align:left}}pre{{white-space:pre-wrap;overflow-wrap:anywhere;background:#f4f6fa;padding:18px}}a{{color:#174fa2}}.status{{font-weight:700}}.chart{{margin:24px 0;padding:16px 0;border-top:1px solid #dbe3ed}}.barrow{{display:grid;grid-template-columns:minmax(84px,140px) 1fr 85px;gap:12px;align-items:center;margin:14px 0}}.track{{position:relative;height:26px;background:#edf1f6}}.bar{{height:100%;background:#376ba6}}.range{{position:absolute;top:12px;border-top:2px solid #17243a}}.axis{{display:flex;justify-content:space-between;margin-left:152px;margin-right:97px;font-size:12px}}.small{{font-size:13px;color:#526175}}@media(max-width:560px){{.barrow{{grid-template-columns:80px 1fr 75px;gap:6px}}.axis{{margin-left:86px;margin-right:81px}}}}</style><h1>FTPDX GUI Benchmark</h1><p class="status">{esc(status)}</p><p>{esc(note)}</p><p>正式比較不成立時には速度数値・順位を表示しません。</p><p><a href="{esc(run_url)}">GitHub Actions evidence</a></p>{chart_html}<table><thead><tr><th>Client</th><th>Direction</th><th>Verified</th><th>Median (s)</th><th>Min</th><th>Max</th></tr></thead><tbody>{table}</tbody></table><h2>Verification / 証跡</h2><pre>{detail}</pre></html>"""
     (root/"index.html").write_text(page,encoding="utf-8")
     if hasattr(sys.stdout,"reconfigure"):
         sys.stdout.reconfigure(encoding="utf-8",errors="backslashreplace")
