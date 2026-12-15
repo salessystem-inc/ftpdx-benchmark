@@ -88,11 +88,16 @@ def site_profile(home,port,password,local):
 
 def read_clipboard(w,x,y):
     # Read the displayed GUI log, not an internal engine/API.
-    cmd("xclip","-selection","clipboard","/dev/null",check=False)
+    # xclip forks a selection owner. Do not capture inherited pipes on input.
+    subprocess.run(["xclip","-selection","clipboard","-i"],input="benchmark-empty",text=True,
+                   stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL,timeout=2,check=False)
     click(w,x,y)
     key("ctrl+a","ctrl+c")
     time.sleep(.08)
-    return cmd("xclip","-selection","clipboard","-o",check=False)
+    try:
+        return cmd("xclip","-selection","clipboard","-o",timeout=2,check=False)
+    except subprocess.TimeoutExpired:
+        return ""
 
 def prepare_ftpdx(w,local,port,password,log,direction):
     # Coordinates derived from actual source-built 1280x800 window capture.
@@ -117,27 +122,30 @@ def prepare_ftpdx(w,local,port,password,log,direction):
     return trigger
 
 def approve_ftpdx():
-    for w in search("アップロード"):
+    for w in search(".*"):
         title=xd("getwindowname",w)
-        if "アップロード" in title and "FTPDX v" not in title:
+        if title.strip() in ("↑ アップロード (左→右)", "↑ アップロード（左→右）", "↑ Upload (Left→Right)") or ("アップロード" in title and "FTPDX v" not in title and "左" in title and "右" in title):
             width,height=geometry(w)
             # Known application confirmation window: 520x260, OK rightmost.
-            if 480<=width<=560 and 230<=height<=300:
-                click(w,width-47,height-33)
+            if 480<=width<=560 and 220<=height<=320:
+                xd("windowactivate","--sync",w)
+                click(w,width*.883,height*.884)
                 return
 
 def prepare_filezilla(w,local,log,direction):
-    for dialog in search("^Welcome to FileZilla$"):
-        width,height=geometry(dialog)
-        click(dialog,width-60,height-24)
     # The preconfigured connection is explicitly plain FTP to the isolated
     # loopback-only test server. Confirm only this known warning and never persist.
     deadline=time.monotonic()+25
     while time.monotonic()<deadline:
         if log.exists() and "logged in" in log.read_text(errors="replace"): break
-        for dialog in search("^Insecure FTP connection$"):
+        for dialog in search(".*"):
+            title=xd("getwindowname",dialog)
+            if title not in ("Welcome to FileZilla","Insecure FTP connection"): continue
             width,height=geometry(dialog)
-            if 350<=width<=550 and 160<=height<=300:
+            if 250<=width<=800 and 120<=height<=800:
+                xd("windowactivate","--sync",dialog)
+                # The welcome dialog has one OK button; the other prompt is
+                # restricted to the explicit loopback FTP fixture.
                 click(dialog,width-60,height-24)
         time.sleep(.2)
     wait_log(log,"logged in",2)
@@ -145,18 +153,22 @@ def prepare_filezilla(w,local,log,direction):
     xd("windowactivate","--sync",w)
     # Use the actual visible file list, not the directory tree. AT-SPI lookup is
     # required; if unavailable, the run is explicitly non-comparable.
-    hit=cmd(sys.executable,str(ROOT/"gui/linux_access.py"),"folder",direction)
-    x,y=map(int,hit.split(","))
-    xd("mousemove",x,y,"click","1")
-    key("ctrl+a")
     width,height=geometry(w)
-    # Native drag/drop between the two panes. Start on the selected folder.
-    # Destination is empty and the final manifest must match all 525 paths.
-    delta=width//2 if direction=="upload" else -width//2
+    # The captured FileZilla window has a stable 1200x~925 client geometry.
+    # Select the first folder row below the parent entry, never the tree.
+    # A geometry mismatch invalidates the trial rather than guessing.
+    if not (1170<=width<=1230 and 880<=height<=980):
+        raise RuntimeError(f"FileZilla GUI geometry changed: {width}x{height}")
+    x=65 if direction=="upload" else width//2+65
+    y=330
+    click(w,x,y)
+    key("ctrl+a")
+    # Native drag/drop into blank area of the opposite, empty file list.
+    dst_x=width*0.75 if direction=="upload" else width*0.25
     def trigger():
-        xd("mousemove",x,y,"mousedown","1","mousemove",x+12,y+3)
+        xd("mousemove","--window",w,x,y,"mousedown","1","mousemove","--window",w,x+12,y+3)
         time.sleep(.12)
-        xd("mousemove",x+delta,y)
+        xd("mousemove","--window",w,round(dst_x),y+60)
         time.sleep(.18)
         xd("mouseup","1")
     return trigger
@@ -171,7 +183,7 @@ def marker(client,w,direction,ev):
     if client=="FTPDX":
         text=read_clipboard(w,420,715)
         name="アップロード" if direction=="upload" else "ダウンロード"
-        m=re.search(name+r"完了:\s*成功 525 / スキップ 0 / 失敗 0",text)
+        m=re.search(r"Transfer finished: Completed=525, Skipped=0, Failed=0, Canceled=0(?:\D|$)",text) or re.search(name+r"完了:\s*成功 525 / スキップ 0 / 失敗 0",text)
         if m:
             (ev/"gui-log.txt").write_text(text,encoding="utf-8")
             return m.group(0)
@@ -268,12 +280,15 @@ def main():
         mode="default concurrency, explicit loopback FTP, binary",scope="source-built real GUI only"),indent=2))
     clients=["FTPDX","FileZilla"];rows=[]
     for direction in ["upload","download"]:
-        for client in clients: rows.append(run_one(client,direction,0,False,source,expected))
+        for client in clients:
+            rows.append(run_one(client,direction,0,False,source,expected))
+            (OUT/"results.json").write_text(json.dumps(rows,ensure_ascii=False,indent=2))
     if all(r["status"]=="verified_gui" for r in rows):
         for direction in ["upload","download"]:
             for n in range(1,6):
                 for client in clients if n%2 else clients[::-1]:
                     rows.append(run_one(client,direction,n,True,source,expected))
+                    (OUT/"results.json").write_text(json.dumps(rows,ensure_ascii=False,indent=2))
     (OUT/"results.json").write_text(json.dumps(rows,ensure_ascii=False,indent=2))
     return 0
 if __name__=="__main__": raise SystemExit(main())

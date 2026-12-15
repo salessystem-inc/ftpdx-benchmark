@@ -39,7 +39,10 @@ jobs:
           case "$(uname -m)" in arm64) rid=osx-arm64;; x86_64) rid=osx-x64;; *) exit 1;; esac
           dotnet publish upstream/src/FTPDX.Desktop/FTPDX.Desktop.csproj -c Release -r "$rid" --self-contained true -o FTPDX.app/Contents/MacOS 2>&1 | tee evidence-macos/ftpdx-build.log
           cp upstream/packaging/macos/Info.plist FTPDX.app/Contents/Info.plist
-          bash gui/launch-macos.sh FTPDX.app FTPDX evidence-macos
+      - name: Observe actual FTPDX GUI and capture runtime diagnostics
+        id: ftpdx_gui
+        continue-on-error: true
+        run: bash gui/launch-macos.sh FTPDX.app FTPDX evidence-macos
       - uses: actions/checkout@v4
         if: matrix.competitor == 'Cyberduck'
         with:
@@ -85,6 +88,9 @@ jobs:
           app="$(find /Applications/MacPorts -name FileZilla.app -type d -print -quit)"
           test -n "$app"
           bash gui/launch-macos.sh "$app" FileZilla evidence-macos
+      - name: Require both applications to launch
+        if: always()
+        run: test "${{ steps.ftpdx_gui.outcome }}" = success
       - uses: actions/upload-artifact@v4
         if: always()
         with:
