@@ -24,3 +24,14 @@ Not qualified yet. All speed fields are N/A; no ranking. See the new gated workf
 - [Linux GUI](https://github.com/salessystem-inc/ftpdx-benchmark/actions/workflows/gui-source-linux.yml)
 
 日本語：Linuxでは両製品のソースビルド・起動を確認。WindowsではFTPDX・FFFTPの独自ビルドに成功し、FFFTPは実際のGUIでアップロード・ダウンロードの全件照合に成功しました。FTPDXは自動操作側のプルダウン選択処理で転送開始前に停止。修正後の事前検証・本測定の全条件成立まで比較速度は掲載しません。以前のCore/CLI測定は正式比較から除外します。
+
+## Additional executed verification (run 49629046449)
+
+The revised native protocol selector passed, but the harness could not identify the Host edit by its GUI name; FTPDX transfers did not begin. FFFTP again verified both upload and download. No scored attempts were made. The independent report validator generated Markdown, HTML and summary JSON with all speed cells set to N/A, and correctly withheld publication of a speed comparison.
+
+- [Actual run summary](https://github.com/salessystem-inc/ftpdx-benchmark/actions/runs/49629046449)
+- [Actual report HTML and evidence artifact](https://github.com/salessystem-inc/ftpdx-benchmark/actions/runs/49629046449/artifacts/16922665850)
+- [Revised Windows UI label/geometry automation, new run 49629889001](https://github.com/salessystem-inc/ftpdx-benchmark/actions/runs/49629889001)
+- [Source-built Linux GUI transfer run 49628871941](https://github.com/salessystem-inc/ftpdx-benchmark/actions/runs/49628871941)
+
+日本語：前処理でHost欄の特定に失敗したため正式測定は0件。実際のMarkdown・HTMLレポートは生成済みで、比較速度はN/A。入力欄の識別を修正した新しい試験を登録しています。製品性能の優劣はまだ判定しません。
