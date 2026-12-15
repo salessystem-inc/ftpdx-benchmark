@@ -63,11 +63,16 @@ jobs:
           Invoke-WebRequest 'https://github.com/ffftp/ffftp/releases/download/v5.8/ffftp-v5.8-x64.zip' -OutFile ffftp.zip
           Expand-Archive ffftp.zip -DestinationPath ffftp
           Get-FileHash ffftp.zip | Format-List | Out-File evidence-gui/ffftp-zip-hash.txt
-          choco install winscp filezilla -y --no-progress
-          if ($LASTEXITCODE -ne 0) { throw "Package acquisition failed" }
+          choco install winscp --version=6.7.2 -y --no-progress
+          if ($LASTEXITCODE -ne 0) { throw "WinSCP acquisition failed" }
+          choco install filezilla --version=3.72.1 -y --no-progress
+          if ($LASTEXITCODE -ne 0) { throw "FileZilla acquisition failed" }
       - name: Observe real desktop windows
         shell: pwsh
         run: ./gui/preflight-windows.ps1
+      - name: Inventory accessible GUI controls for automation
+        shell: powershell
+        run: ./gui/inventory-windows.ps1
       - uses: actions/upload-artifact@v4
         if: always()
         with:
