@@ -113,7 +113,7 @@ def prepare_ftpdx(w,local,port,password,log,direction):
     time.sleep(.6)
     click(w,518 if direction=="upload" else 1153,320)
     def trigger():
-        click(w,98 if direction=="upload" else 282,144)
+        click(w,98 if direction=="upload" else 282,164)
     return trigger
 
 def approve_ftpdx():
@@ -132,11 +132,15 @@ def prepare_filezilla(w,local,log,direction):
         click(dialog,width-60,height-24)
     # The preconfigured connection is explicitly plain FTP to the isolated
     # loopback-only test server. Confirm only this known warning and never persist.
-    for dialog in search("^Insecure FTP connection$"):
-        width,height=geometry(dialog)
-        if 350<=width<=550 and 160<=height<=300:
-            click(dialog,width-60,height-24)
-    wait_log(log,"logged in")
+    deadline=time.monotonic()+25
+    while time.monotonic()<deadline:
+        if log.exists() and "logged in" in log.read_text(errors="replace"): break
+        for dialog in search("^Insecure FTP connection$"):
+            width,height=geometry(dialog)
+            if 350<=width<=550 and 160<=height<=300:
+                click(dialog,width-60,height-24)
+        time.sleep(.2)
+    wait_log(log,"logged in",2)
     time.sleep(1)
     xd("windowactivate","--sync",w)
     # Use the actual visible file list, not the directory tree. AT-SPI lookup is
