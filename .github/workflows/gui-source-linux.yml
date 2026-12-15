@@ -1,15 +1,15 @@
-name: Source-built Linux GUI preparation
+name: Source-built Linux GUI transfer benchmark (gated)
 on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths: ['.github/workflows/gui-source-linux.yml']
+    paths: ['gui/linux_measure.py', 'gui/linux_access.py', '.github/workflows/gui-source-linux.yml']
 permissions:
   contents: read
 jobs:
   build:
     runs-on: ubuntu-24.04
-    timeout-minutes: 30
+    timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
         with:
@@ -50,6 +50,28 @@ jobs:
       - name: Launch source-built actual desktop applications
         run: |
           bash gui/preflight-linux.sh
+      - name: Prepare actual Linux GUI automation
+        run: |
+          sudo apt-get install -y python3-pyatspi python3-venv at-spi2-core dbus-x11 xclip
+          /usr/bin/python3 -m venv --system-site-packages .gui-venv
+          .gui-venv/bin/python -m pip install pyftpdlib==2.0.1
+          mkdir -p evidence-linux-gui
+          cp evidence-linux-source/*.txt evidence-linux-source/*.sha256 evidence-linux-gui/
+          cp evidence-linux-source/filezilla-source.sha256 evidence-linux-gui/source-filezilla.sha256.txt
+          cp evidence-linux-source/ftpdx-commit.txt evidence-linux-gui/source-ftpdx.txt
+      - name: Actual GUI transfers only
+        run: |
+          export DISPLAY=:99
+          Xvfb :99 -screen 0 1600x1000x24 -nolisten tcp > evidence-linux-gui/xvfb.log 2>&1 &
+          trap 'kill $(jobs -p) 2>/dev/null || true' EXIT
+          for i in $(seq 1 30); do xdpyinfo >/dev/null 2>&1 && break; sleep 1; done
+          dbus-run-session -- bash -c 'openbox > evidence-linux-gui/wm.log 2>&1 & .gui-venv/bin/python gui/linux_measure.py'
+      - name: Validate and display Linux GUI report
+        if: always()
+        run: |
+          mkdir -p evidence-linux-gui
+          set -o pipefail
+          python3 tools/gui_report.py evidence-linux-gui FTPDX FileZilla | tee -a "$GITHUB_STEP_SUMMARY"
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -57,4 +79,26 @@ jobs:
           path: |
             evidence-linux-source/
             evidence-gui/
+            evidence-linux-gui/
           retention-days: 90
+
+  publish:
+    needs: build
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: source-built-linux-gui-evidence
+          path: evidence
+      - name: Publish validated same-runner GUI results
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          python3 -c 'import json; assert json.load(open("evidence/evidence-linux-gui/eligibility.json"))["eligible"] is True'
+          tar -czf linux-gui-evidence.tar.gz -C evidence .
+          cd evidence/evidence-linux-gui
+          gh release create "gui-linux-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}" --target "$GITHUB_SHA" --title "Linux GUI benchmark ${GITHUB_RUN_ID}" --notes-file REPORT.md ../../linux-gui-evidence.tar.gz results.json REPORT.md environment.json index.html summary.json

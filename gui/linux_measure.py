@@ -1,0 +1,266 @@
+"""Actual source-built Linux GUIs on a private loopback fixture, no CLI transfers."""
+import base64
+import json
+import os
+import platform
+import re
+import secrets
+import shutil
+import socket
+import subprocess
+import sys
+import time
+from pathlib import Path
+from xml.etree import ElementTree as ET
+
+ROOT=Path(__file__).resolve().parents[1]
+sys.path.insert(0,str(ROOT/"tools"))
+from dataset import generate,manifest
+OUT=ROOT/"evidence-linux-gui"
+WORK=ROOT/"work/linux-gui"
+
+def cmd(*a, timeout=8, check=True):
+    return subprocess.run(list(map(str,a)),capture_output=True,text=True,timeout=timeout,check=check).stdout.strip()
+
+def xd(*a,check=True):
+    return cmd("xdotool",*a,check=check)
+
+def search(pattern):
+    return xd("search","--onlyvisible","--name",pattern,check=False).splitlines()
+
+def window(pattern):
+    deadline=time.monotonic()+30
+    while time.monotonic()<deadline:
+        for w in search(pattern):
+            if re.search(pattern,xd("getwindowname",w),re.I):
+                return w
+        time.sleep(.2)
+    raise RuntimeError("Expected visible window not found: "+pattern)
+
+def geometry(w):
+    data={}
+    for line in xd("getwindowgeometry","--shell",w).splitlines():
+        if "=" in line:
+            k,v=line.split("=",1)
+            if v.isdigit() or v.startswith("-") and v[1:].isdigit(): data[k]=int(v)
+    return data["WIDTH"],data["HEIGHT"]
+
+def click(w,x,y):
+    xd("mousemove","--window",w,round(x),round(y),"click","1")
+
+def key(*keys):
+    xd("key","--clearmodifiers",*keys)
+
+def field(w,x,y,value,enter=False):
+    click(w,x,y)
+    key("ctrl+a")
+    xd("type","--clearmodifiers","--",value)
+    if enter: key("Return")
+
+def screen(path):
+    cmd("import","-window","root",str(path),check=False)
+
+def wait_log(log,text,timeout=25):
+    end=time.monotonic()+timeout
+    while time.monotonic()<end:
+        if log.exists() and text in log.read_text(errors="replace"): return
+        time.sleep(.2)
+    raise RuntimeError("Fixture login not observed")
+
+def site_profile(home,port,password,local):
+    # FileZilla's documented site launch connects only, and never initiates transfers.
+    p=home/"config/filezilla"
+    p.mkdir(parents=True)
+    root=ET.Element("FileZilla3")
+    sites=ET.SubElement(root,"Servers")
+    server=ET.SubElement(sites,"Server")
+    for k,v in {"Host":"127.0.0.1","Port":str(port),"Protocol":"6","Type":"0",
+                "User":"bench","Logontype":"1","Name":"Benchmark","LocalDir":str(local),
+                "PasvMode":"MODE_PASSIVE","EncodingType":"Auto","SyncBrowsing":"0","DirectoryComparison":"0"}.items():
+        ET.SubElement(server,k).text=v
+    ET.SubElement(server,"Pass",{"encoding":"base64"}).text=base64.b64encode(password.encode()).decode()
+    ET.ElementTree(root).write(p/"sitemanager.xml",encoding="utf-8",xml_declaration=True)
+    # Force binary transfer; preserve all unrelated defaults.
+    cfg=ET.Element("FileZilla3")
+    settings=ET.SubElement(cfg,"Settings")
+    ET.SubElement(settings,"Setting",{"name":"Ascii Binary mode"}).text="2"
+    ET.ElementTree(cfg).write(p/"filezilla.xml",encoding="utf-8",xml_declaration=True)
+
+def read_clipboard(w,x,y):
+    # Read the displayed GUI log, not an internal engine/API.
+    cmd("xclip","-selection","clipboard","/dev/null",check=False)
+    click(w,x,y)
+    key("ctrl+a","ctrl+c")
+    time.sleep(.08)
+    return cmd("xclip","-selection","clipboard","-o",check=False)
+
+def prepare_ftpdx(w,local,port,password,log,direction):
+    # Coordinates derived from actual source-built 1280x800 window capture.
+    width,height=geometry(w)
+    if not (1260<=width<=1300 and 780<=height<=840):
+        raise RuntimeError(f"Unexpected FTPDX GUI geometry {width}x{height}")
+    xd("windowactivate","--sync",w)
+    click(w,88,98)
+    key("Home","Down","Return") # explicit Plain FTP, not Auto fallback
+    field(w,260,98,"127.0.0.1")
+    field(w,376,98,str(port))
+    field(w,518,98,"bench")
+    field(w,645,98,password)
+    click(w,991,98)
+    wait_log(log,"logged in")
+    time.sleep(.8)
+    field(w,210,260,str(local),True)
+    time.sleep(.6)
+    click(w,518 if direction=="upload" else 1153,294)
+    def trigger():
+        click(w,98 if direction=="upload" else 282,144)
+    return trigger
+
+def approve_ftpdx():
+    for w in search("アップロード"):
+        title=xd("getwindowname",w)
+        if "アップロード" in title and "FTPDX v" not in title:
+            width,height=geometry(w)
+            # Known application confirmation window: 520x260, OK rightmost.
+            if 480<=width<=560 and 230<=height<=300:
+                click(w,width-47,height-33)
+                return
+
+def prepare_filezilla(w,local,log,direction):
+    for dialog in search("^Welcome to FileZilla$"):
+        width,height=geometry(dialog)
+        click(dialog,width-60,height-24)
+    wait_log(log,"logged in")
+    time.sleep(1)
+    xd("windowactivate","--sync",w)
+    # Use the actual visible file list, not the directory tree. AT-SPI lookup is
+    # required; if unavailable, the run is explicitly non-comparable.
+    hit=cmd(sys.executable,str(ROOT/"gui/linux_access.py"),"folder",direction)
+    x,y=map(int,hit.split(","))
+    xd("mousemove",x,y,"click","1")
+    key("ctrl+a")
+    width,height=geometry(w)
+    # Native drag/drop between the two panes. Start on the selected folder.
+    # Destination is empty and the final manifest must match all 525 paths.
+    delta=width//2 if direction=="upload" else -width//2
+    def trigger():
+        xd("mousemove",x,y,"mousedown","1","mousemove",x+12,y+3)
+        time.sleep(.12)
+        xd("mousemove",x+delta,y)
+        time.sleep(.18)
+        xd("mouseup","1")
+    return trigger
+
+def sizes(root):
+    return {p.relative_to(root).as_posix():p.stat().st_size for p in root.rglob("*") if p.is_file()}
+
+def marker(client,w,direction,ev):
+    if client=="FTPDX":
+        text=read_clipboard(w,420,715)
+        name="アップロード" if direction=="upload" else "ダウンロード"
+        m=re.search(name+r"完了:\s*成功 525 / スキップ 0 / 失敗 0",text)
+        if m:
+            (ev/"gui-log.txt").write_text(text,encoding="utf-8")
+            return m.group(0)
+    else:
+        output=cmd(sys.executable,str(ROOT/"gui/linux_access.py"),"status",check=False)
+        (ev/"accessibility.txt").write_text(output,encoding="utf-8")
+        if re.search(r"Successful transfers\s*\(525\)",output,re.I) and re.search(r"Queue:\s*empty",output,re.I):
+            if not re.search(r"Failed transfers\s*\([1-9]",output,re.I):
+                return "Successful transfers (525); Queue: empty"
+    return None
+
+def run_one(client,direction,n,scored,source,expected):
+    name=f"{'score' if scored else 'preflight'}-{direction}-{n}-{client}"
+    ev=OUT/name; ev.mkdir()
+    run=WORK/name;run.mkdir()
+    home=run/"home"; home.mkdir()
+    remote=run/"remote"
+    local=source if direction=="upload" else run/"local"
+    if direction=="upload": remote.mkdir()
+    else: shutil.copytree(source,remote);local.mkdir()
+    dst=remote if direction=="upload" else local
+    password=secrets.token_hex(16)
+    with socket.socket() as s:
+        s.bind(("127.0.0.1",0));port=s.getsockname()[1]
+    env=dict(os.environ,HOME=str(home),XDG_CONFIG_HOME=str(home/"config"),
+             XDG_DATA_HOME=str(home/"data"),XDG_CACHE_HOME=str(home/"cache"),
+             BENCHMARK_PASSWORD=password,LANG="C.UTF-8",GTK_MODULES="gail:atk-bridge")
+    status="automation_error";reason="";data_t=None;done_t=None;done=None
+    p=None;server=None
+    log=ev/"server.log"
+    with log.open("w",encoding="utf-8") as sl,(ev/"client.log").open("w",encoding="utf-8") as cl:
+        try:
+            server=subprocess.Popen([sys.executable,str(ROOT/"pilot/server.py"),str(remote),str(port)],env=env,stdout=sl,stderr=subprocess.STDOUT)
+            deadline=time.monotonic()+10
+            while True:
+                if time.monotonic()>deadline or server.poll() is not None: raise RuntimeError("Fixture start failed")
+                try:
+                    with socket.create_connection(("127.0.0.1",port),timeout=.2): break
+                except OSError: time.sleep(.1)
+            if client=="FileZilla":
+                site_profile(home,port,password,local)
+                args=["filezilla","--site=0/Benchmark","--local="+str(local)]
+                title=r"FileZilla$"
+            else:
+                args=["dotnet",str(ROOT/"upstream/src/FTPDX.Desktop/bin/Release/net10.0/FTPDX.dll")]
+                title=r"^FTPDX v"
+            p=subprocess.Popen(args,env=env,cwd=local,stdout=cl,stderr=subprocess.STDOUT)
+            w=window(title)
+            screen(ev/"launch.png")
+            trigger=prepare_ftpdx(w,local,port,password,log,direction) if client=="FTPDX" else prepare_filezilla(w,local,log,direction)
+            screen(ev/"before.png")
+            start=time.perf_counter()
+            trigger()
+            while time.perf_counter()-start<120:
+                if p.poll() is not None: raise RuntimeError("GUI exited")
+                if client=="FTPDX" and direction=="upload": approve_ftpdx()
+                if sizes(dst)=={x["path"]:x["bytes"] for x in expected}:
+                    if data_t is None: data_t=time.perf_counter()-start
+                    done=marker(client,w,direction,ev)
+                    if done:
+                        done_t=time.perf_counter()-start;break
+                time.sleep(.1)
+            actual=manifest(dst)
+            (ev/"actual-manifest.json").write_text(json.dumps(actual,indent=2))
+            status="verified_gui" if done and actual==expected else "verified_data_ready" if actual==expected else "mismatch"
+            screen(ev/"after.png")
+        except Exception as exc:
+            reason=type(exc).__name__+": "+str(exc).replace(password,"[redacted]")
+            screen(ev/"error.png")
+        finally:
+            for proc in [p,server]:
+                if proc and proc.poll() is None:
+                    proc.terminate()
+                    try: proc.wait(timeout=5)
+                    except subprocess.TimeoutExpired: proc.kill();proc.wait()
+    for path in ev.glob("*.log"):
+        path.write_text(path.read_text(errors="replace").replace(password,"[redacted]"),encoding="utf-8")
+    row=dict(run_id=name,client=client,direction=direction,phase="scored" if scored else "preflight",
+             status=status,reason=reason,seconds_data_ready=data_t,seconds_gui_complete=done_t,
+             terminal_marker=done,terminal_state_validated=bool(done),
+             ranking_eligible=scored and status=="verified_gui")
+    (ev/"result.json").write_text(json.dumps(row,ensure_ascii=False,indent=2))
+    print(json.dumps(row,ensure_ascii=True),flush=True)
+    return row
+
+def main():
+    if os.getenv("GITHUB_ACTIONS")!="true" or sys.platform!="linux":
+        raise SystemExit("Isolated Linux Actions fixture only")
+    OUT.mkdir(exist_ok=True); WORK.mkdir(parents=True,exist_ok=False)
+    source=WORK/"source";generate("A",source);expected=manifest(source)
+    (OUT/"manifest.json").write_text(json.dumps(expected,indent=2))
+    (OUT/"environment.json").write_text(json.dumps(dict(os=platform.platform(),cpu=os.cpu_count(),
+        run=os.getenv("GITHUB_RUN_ID"),commit=os.getenv("GITHUB_SHA"),poll_seconds=.1,
+        mode="default concurrency, explicit loopback FTP, binary",scope="source-built real GUI only"),indent=2))
+    clients=["FTPDX","FileZilla"];rows=[]
+    for direction in ["upload","download"]:
+        for client in clients: rows.append(run_one(client,direction,0,False,source,expected))
+    if all(r["status"]=="verified_gui" for r in rows):
+        for direction in ["upload","download"]:
+            for n in range(1,6):
+                for client in clients if n%2 else clients[::-1]:
+                    rows.append(run_one(client,direction,n,True,source,expected))
+    (OUT/"results.json").write_text(json.dumps(rows,ensure_ascii=False,indent=2))
+    return 0
+if __name__=="__main__": raise SystemExit(main())
