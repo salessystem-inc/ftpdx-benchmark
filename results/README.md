@@ -6,7 +6,7 @@
 
 [Source-build and real GUI validation status / 独自ビルド・GUI検証結果](gui-validation/README.md)
 
-No eligible GUI-vs-GUI scored results have been published yet. Only real GUI actions on source-built desktop products, on the same runner and matching conditions, qualify. Failed setup or automation attempts are not client performance failures.
+The first qualified Windows GUI comparison is published: [FTPDX vs FFFTP, run 49632399840](gui/windows-49632399840-1/README.md). All twenty scored transfers passed full manifest verification. FFFTP had lower median elapsed time in both directions. Other cohorts remain unqualified. Only real GUI actions on source-built desktop products, on the same runner and matching conditions, qualify. Failed setup or automation attempts are not client performance failures.
 
 ## Historical diagnostics (excluded) / 開発資料（正式比較対象外）
 

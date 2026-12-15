@@ -25,3 +25,7 @@ The Windows FTPDX/FFFTP and Linux FTPDX/FileZilla scored workflows remain separa
 - Windows additional source builds: [FileZilla and Cyberduck run](https://github.com/salessystem-inc/ftpdx-benchmark/actions/runs/49633770353).
 
 macOSはビルド成功・GUI異常終了、Linuxは測定基盤の操作不成立。いずれも速度結果ではない。原因調査・修正版を別実行に記録する。
+
+## Qualified comparison
+
+Windows FTPDX vs FFFTP: [formal GUI report, all 20 scored trials verified](../results/gui/windows-49632399840-1/README.md). Other Windows clients and macOS/Linux comparisons remain pending.

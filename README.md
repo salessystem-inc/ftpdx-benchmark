@@ -4,6 +4,16 @@
 
 An open, reproducible comparison project commissioned by the FTPDX developer and designed with AI assistance. Not independent certification or an endorsement by OpenAI.
 
+## First verified GUI comparison — Windows
+
+[Read the full measured report and charts](results/gui/windows-49632399840-1/README.md) · [Evidence release](https://github.com/salessystem-inc/ftpdx-benchmark/releases/tag/gui-windows-49632399840-1)
+
+![Windows upload median and range](results/gui/windows-49632399840-1/upload.svg)
+
+![Windows download median and range](results/gui/windows-49632399840-1/download.svg)
+
+Both source-built desktop GUIs completed all 20 scored trials with exact 525-file SHA-256 equality. In this loopback FTP cohort FFFTP was faster in both directions. These are factory-default GUI workflow timings (including ordinary confirmation), not a universal speed ranking. Other OS and product cohorts remain pending.
+
 ## Resources
 
 - [GUI validation status / GUI検証結果](results/gui-validation/README.md)
@@ -24,7 +34,7 @@ Actual desktop GUI vs actual desktop GUI, source-built, same OS and same GitHub-
 - [Strict GUI benchmark method](docs/gui-benchmark.md)
 - [Windows source-built GUI transfer benchmark workflow](https://github.com/salessystem-inc/ftpdx-benchmark/actions/workflows/gui-source-windows.yml): first validate GUI upload/download and full SHA-256 equality, then perform five scored repetitions per product/direction only if GUI terminal markers are confirmed. Release publishing is gated on eligible scored results.
 - [Linux GUI source build workflow](https://github.com/salessystem-inc/ftpdx-benchmark/actions/workflows/gui-source-linux.yml): builds FTPDX and FileZilla from public source, then verifies application launch. GUI transfer validation remains separate.
-- [Results](results/README.md): no eligible official GUI results yet. Failed setup/automation is not product failure.
+- [Results](results/README.md): the first Windows GUI comparison is published. Other cohorts remain pending. Failed setup/automation is not product failure.
 
 ## Local tools
 

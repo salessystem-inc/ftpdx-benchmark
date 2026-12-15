@@ -4,6 +4,16 @@
 
 FTPDX開発元の依頼によりAI支援で設計した公開比較検証プロジェクトです。第三者機関の認証やOpenAIによる推奨ではありません。
 
+## 初回の正式GUI比較 — Windows
+
+[実測グラフ・詳細レポート](results/gui/windows-49632399840-1/README.md) ／ [全測定証跡のリリース](https://github.com/salessystem-inc/ftpdx-benchmark/releases/tag/gui-windows-49632399840-1)
+
+![アップロード所要時間](results/gui/windows-49632399840-1/upload.svg)
+
+![ダウンロード所要時間](results/gui/windows-49632399840-1/download.svg)
+
+公開ソースからビルドしたFTPDXとFFFTPの完成品GUIを同一runnerで操作し、正式測定20回すべてで525ファイルのSHA-256が一致しました。今回の隔離ループバックFTP・標準設定ではFFFTPの方が高速でした。操作確認を含むGUIの所要時間であり、実回線速度や一般的な性能順位を意味しません。他OS・他製品の比較は未確定です。
+
 ## 検証資料
 
 - [GUI validation status / GUI検証結果](results/gui-validation/README.md)
@@ -23,6 +33,6 @@ FTPDX開発元の依頼によりAI支援で設計した公開比較検証プロ�
 - [GUI専用比較条件](docs/gui-benchmark.md)
 - [Windows GUI自動測定](https://github.com/salessystem-inc/ftpdx-benchmark/actions/workflows/gui-source-windows.yml)：GUIのアップロード・ダウンロード、全件SHA-256照合、完了表示を確認した場合のみ各条件5回の本測定と公開処理へ進む。
 - [Linux GUI独自ビルド](https://github.com/salessystem-inc/ftpdx-benchmark/actions/workflows/gui-source-linux.yml)：FTPDX・FileZillaの公開ソースビルドと起動検証。
-- [測定結果](results/README.md)：正式なGUI比較の適格実測値はまだありません。ビルドや自動操作の不成立を製品の低性能と扱いません。
+- [測定結果](results/README.md)：初回Windows GUIの正式比較結果を公開済みです。他の比較部門は未確定です。ビルドや自動操作の不成立を製品の低性能と扱いません。
 
 ローカル補助ツールはPython 3.10以上（標準ライブラリのみ）で利用できます。架空の数値は掲載せず、不利な実測も保存します。
