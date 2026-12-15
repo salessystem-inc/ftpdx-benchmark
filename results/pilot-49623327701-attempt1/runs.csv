@@ -1,0 +1,41 @@
+run_id,cohort,client,version,seconds,status,evidence
+upload-1-1-ftpdx,loopback-A-upload-requested1,FTPDX Core adapter,1.7.11+b909200b199aaf571b9f6c3cc36029317c54b458,11.303886126999998,verified,upload-1-1-ftpdx-verify.json
+upload-1-1-lftp,loopback-A-upload-requested1,lftp CLI,4.9.2-2ubuntu1.1,0.9445456509999985,verified,upload-1-1-lftp-verify.json
+upload-1-2-lftp,loopback-A-upload-requested1,lftp CLI,4.9.2-2ubuntu1.1,0.9402688030000093,verified,upload-1-2-lftp-verify.json
+upload-1-2-ftpdx,loopback-A-upload-requested1,FTPDX Core adapter,1.7.11+b909200b199aaf571b9f6c3cc36029317c54b458,10.001698783999984,verified,upload-1-2-ftpdx-verify.json
+upload-1-3-ftpdx,loopback-A-upload-requested1,FTPDX Core adapter,1.7.11+b909200b199aaf571b9f6c3cc36029317c54b458,10.041956857000002,verified,upload-1-3-ftpdx-verify.json
+upload-1-3-lftp,loopback-A-upload-requested1,lftp CLI,4.9.2-2ubuntu1.1,0.9826682249999976,verified,upload-1-3-lftp-verify.json
+upload-1-4-lftp,loopback-A-upload-requested1,lftp CLI,4.9.2-2ubuntu1.1,0.9561255330000051,verified,upload-1-4-lftp-verify.json
+upload-1-4-ftpdx,loopback-A-upload-requested1,FTPDX Core adapter,1.7.11+b909200b199aaf571b9f6c3cc36029317c54b458,10.053968798,verified,upload-1-4-ftpdx-verify.json
+upload-1-5-ftpdx,loopback-A-upload-requested1,FTPDX Core adapter,1.7.11+b909200b199aaf571b9f6c3cc36029317c54b458,10.033462538000009,verified,upload-1-5-ftpdx-verify.json
+upload-1-5-lftp,loopback-A-upload-requested1,lftp CLI,4.9.2-2ubuntu1.1,0.9174200680000126,verified,upload-1-5-lftp-verify.json
+upload-4-1-ftpdx,loopback-A-upload-requested4,FTPDX Core adapter,1.7.11+b909200b199aaf571b9f6c3cc36029317c54b458,7.672181236,verified,upload-4-1-ftpdx-verify.json
+upload-4-1-lftp,loopback-A-upload-requested4,lftp CLI,4.9.2-2ubuntu1.1,0.7159085870000013,verified,upload-4-1-lftp-verify.json
+upload-4-2-lftp,loopback-A-upload-requested4,lftp CLI,4.9.2-2ubuntu1.1,0.6863451990000158,verified,upload-4-2-lftp-verify.json
+upload-4-2-ftpdx,loopback-A-upload-requested4,FTPDX Core adapter,1.7.11+b909200b199aaf571b9f6c3cc36029317c54b458,7.49288421,verified,upload-4-2-ftpdx-verify.json
+upload-4-3-ftpdx,loopback-A-upload-requested4,FTPDX Core adapter,1.7.11+b909200b199aaf571b9f6c3cc36029317c54b458,7.485394902999985,verified,upload-4-3-ftpdx-verify.json
+upload-4-3-lftp,loopback-A-upload-requested4,lftp CLI,4.9.2-2ubuntu1.1,0.7433234249999998,verified,upload-4-3-lftp-verify.json
+upload-4-4-lftp,loopback-A-upload-requested4,lftp CLI,4.9.2-2ubuntu1.1,0.6771004349999998,verified,upload-4-4-lftp-verify.json
+upload-4-4-ftpdx,loopback-A-upload-requested4,FTPDX Core adapter,1.7.11+b909200b199aaf571b9f6c3cc36029317c54b458,7.687695238000003,verified,upload-4-4-ftpdx-verify.json
+upload-4-5-ftpdx,loopback-A-upload-requested4,FTPDX Core adapter,1.7.11+b909200b199aaf571b9f6c3cc36029317c54b458,7.7315910650000035,verified,upload-4-5-ftpdx-verify.json
+upload-4-5-lftp,loopback-A-upload-requested4,lftp CLI,4.9.2-2ubuntu1.1,0.6896477090000133,verified,upload-4-5-lftp-verify.json
+download-1-1-ftpdx,loopback-A-download-requested1,FTPDX Core adapter,1.7.11+b909200b199aaf571b9f6c3cc36029317c54b458,2.692763429999985,verified,download-1-1-ftpdx-verify.json
+download-1-1-lftp,loopback-A-download-requested1,lftp CLI,4.9.2-2ubuntu1.1,0.527407433999997,mismatch,download-1-1-lftp-verify.json
+download-1-2-lftp,loopback-A-download-requested1,lftp CLI,4.9.2-2ubuntu1.1,0.5823559019999891,mismatch,download-1-2-lftp-verify.json
+download-1-2-ftpdx,loopback-A-download-requested1,FTPDX Core adapter,1.7.11+b909200b199aaf571b9f6c3cc36029317c54b458,2.6884756409999966,verified,download-1-2-ftpdx-verify.json
+download-1-3-ftpdx,loopback-A-download-requested1,FTPDX Core adapter,1.7.11+b909200b199aaf571b9f6c3cc36029317c54b458,2.627159758999994,verified,download-1-3-ftpdx-verify.json
+download-1-3-lftp,loopback-A-download-requested1,lftp CLI,4.9.2-2ubuntu1.1,0.5376059699999871,mismatch,download-1-3-lftp-verify.json
+download-1-4-lftp,loopback-A-download-requested1,lftp CLI,4.9.2-2ubuntu1.1,0.5149930110000014,mismatch,download-1-4-lftp-verify.json
+download-1-4-ftpdx,loopback-A-download-requested1,FTPDX Core adapter,1.7.11+b909200b199aaf571b9f6c3cc36029317c54b458,2.688010805999994,verified,download-1-4-ftpdx-verify.json
+download-1-5-ftpdx,loopback-A-download-requested1,FTPDX Core adapter,1.7.11+b909200b199aaf571b9f6c3cc36029317c54b458,2.615938989,verified,download-1-5-ftpdx-verify.json
+download-1-5-lftp,loopback-A-download-requested1,lftp CLI,4.9.2-2ubuntu1.1,0.5071815060000233,mismatch,download-1-5-lftp-verify.json
+download-4-1-ftpdx,loopback-A-download-requested4,FTPDX Core adapter,1.7.11+b909200b199aaf571b9f6c3cc36029317c54b458,1.9198504770000113,verified,download-4-1-ftpdx-verify.json
+download-4-1-lftp,loopback-A-download-requested4,lftp CLI,4.9.2-2ubuntu1.1,0.38477588399999263,mismatch,download-4-1-lftp-verify.json
+download-4-2-lftp,loopback-A-download-requested4,lftp CLI,4.9.2-2ubuntu1.1,0.40538523200001464,mismatch,download-4-2-lftp-verify.json
+download-4-2-ftpdx,loopback-A-download-requested4,FTPDX Core adapter,1.7.11+b909200b199aaf571b9f6c3cc36029317c54b458,1.928475170000013,verified,download-4-2-ftpdx-verify.json
+download-4-3-ftpdx,loopback-A-download-requested4,FTPDX Core adapter,1.7.11+b909200b199aaf571b9f6c3cc36029317c54b458,2.1844407039999965,verified,download-4-3-ftpdx-verify.json
+download-4-3-lftp,loopback-A-download-requested4,lftp CLI,4.9.2-2ubuntu1.1,0.9478353640000137,mismatch,download-4-3-lftp-verify.json
+download-4-4-lftp,loopback-A-download-requested4,lftp CLI,4.9.2-2ubuntu1.1,1.927999414999988,mismatch,download-4-4-lftp-verify.json
+download-4-4-ftpdx,loopback-A-download-requested4,FTPDX Core adapter,1.7.11+b909200b199aaf571b9f6c3cc36029317c54b458,2.007713181999975,verified,download-4-4-ftpdx-verify.json
+download-4-5-ftpdx,loopback-A-download-requested4,FTPDX Core adapter,1.7.11+b909200b199aaf571b9f6c3cc36029317c54b458,2.684383754999999,verified,download-4-5-ftpdx-verify.json
+download-4-5-lftp,loopback-A-download-requested4,lftp CLI,4.9.2-2ubuntu1.1,0.9258489180000424,mismatch,download-4-5-lftp-verify.json
