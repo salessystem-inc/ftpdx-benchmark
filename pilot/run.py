@@ -78,7 +78,7 @@ def main():
                             cmd = ["dotnet",str(probe),direction,str(port),str(local),str(workers),str(len(expected))]
                         else:
                             mirror = f"mirror {'-R ' if direction == 'upload' else ''}--parallel={workers} "
-                            mirror += f'"{local}" /' if direction == "upload" else f'/ "{local}"'
+                            mirror += f'"{local}" /' if direction == "upload" else '/ .'
                             # Temporary fixture credentials are never stored in evidence.
                             script = f"set cmd:fail-exit yes; set net:max-retries 1; set net:timeout 20; set ftp:ssl-allow no; open -u bench,{password} ftp://127.0.0.1:{port}; {mirror}; bye"
                             cmd = ["lftp","-c",script]
@@ -91,11 +91,14 @@ def main():
                                 wait_ready(server, port)
                                 start = time.perf_counter()
                                 try:
-                                    p = subprocess.run(cmd,env=env,capture_output=True,text=True,timeout=300)
+                                    p = subprocess.run(cmd,env=env,cwd=local if slug == 'lftp' and direction == 'download' else ROOT,capture_output=True,text=True,timeout=300)
                                     seconds = time.perf_counter()-start
                                     (out/f"{name}-client.log").write_text((p.stdout+p.stderr).replace(password,"[redacted]"))
                                     actual = manifest(remote if direction=="upload" else local)
                                     verified = actual == expected
+                                    (out/f"{name}-actual-manifest.json").write_text(json.dumps(actual,indent=2))
+                                    if not verified:
+                                        (out/f"{name}-fixture-layout.txt").write_text("\\n".join(str(p.relative_to(run)) for p in sorted(run.rglob("*")) if p.is_file()))
                                     status = "failed" if p.returncode != 0 else "verified" if verified else "mismatch"
                                     (out/f"{name}-verify.json").write_text(json.dumps({"verified":verified,"exit_code":p.returncode,"expected_files":len(expected),"actual_files":len(actual)},indent=2))
                                 except subprocess.TimeoutExpired:
