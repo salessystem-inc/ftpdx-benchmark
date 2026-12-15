@@ -1,0 +1,60 @@
+name: Source-built Linux GUI preparation
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/gui-source-linux.yml']
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: salessystem-inc/ftpdx
+          ref: b909200b199aaf571b9f6c3cc36029317c54b458
+          path: upstream
+          persist-credentials: false
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '10.0.x'
+      - name: Build FTPDX desktop
+        run: |
+          mkdir -p evidence-linux-source
+          set -o pipefail
+          dotnet build upstream/src/FTPDX.Desktop/FTPDX.Desktop.csproj -c Release 2>&1 | tee evidence-linux-source/ftpdx-build.log
+          git -C upstream rev-parse HEAD > evidence-linux-source/ftpdx-commit.txt
+          sha256sum upstream/src/FTPDX.Desktop/bin/Release/net10.0/FTPDX.dll > evidence-linux-source/ftpdx.sha256
+      - name: Enable signed Ubuntu source archives and build FileZilla
+        run: |
+          set -euo pipefail
+          sudo sed -i 's/^Types: deb$/Types: deb deb-src/' /etc/apt/sources.list.d/ubuntu.sources
+          sudo apt-get update
+          sudo apt-get install -y dpkg-dev fakeroot
+          sudo apt-get build-dep -y filezilla
+          mkdir -p filezilla-source
+          cd filezilla-source
+          apt-get source filezilla=3.66.5-2build2
+          sha256sum *.dsc *.tar.* > ../evidence-linux-source/filezilla-source.sha256
+          cd filezilla-3.66.5
+          DEB_BUILD_OPTIONS="parallel=4 nocheck" dpkg-buildpackage -b -us -uc 2>&1 | tee ../../evidence-linux-source/filezilla-build.log
+          cd ..
+          sha256sum *.deb > ../evidence-linux-source/filezilla-packages.sha256
+          sudo apt-get install -y ./filezilla-common_*.deb ./filezilla_*_amd64.deb xvfb xdotool openbox imagemagick x11-utils
+          sha256sum "$(command -v filezilla)" > ../evidence-linux-source/filezilla-binary.sha256
+      - name: Launch source-built actual desktop applications
+        run: |
+          bash gui/preflight-linux.sh
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: source-built-linux-gui-evidence
+          path: |
+            evidence-linux-source/
+            evidence-gui/
+          retention-days: 90

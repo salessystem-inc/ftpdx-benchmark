@@ -1,0 +1,58 @@
+name: GUI source-built Windows transfer preflight
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['gui/windows_measure.py', '.github/workflows/gui-source-windows.yml']
+permissions:
+  contents: read
+jobs:
+  same-runner:
+    runs-on: windows-2025
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: salessystem-inc/ftpdx
+          ref: b909200b199aaf571b9f6c3cc36029317c54b458
+          path: upstream
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: ffftp/ffftp
+          ref: v5.8
+          path: upstream-ffftp
+          submodules: recursive
+          persist-credentials: false
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '10.0.x'
+      - uses: microsoft/setup-msbuild@v2
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Build both actual Windows desktop executables
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory evidence-windows-gui | Out-Null
+          git -C upstream rev-parse HEAD | Out-File evidence-windows-gui/ftpdx-source.txt
+          git -C upstream-ffftp rev-parse HEAD | Out-File evidence-windows-gui/ffftp-source.txt
+          git -C upstream-ffftp submodule status --recursive | Out-File evidence-windows-gui/ffftp-submodules.txt
+          dotnet build upstream/FTPDX.csproj -c Release 2>&1 | Tee-Object evidence-windows-gui/ftpdx-build.log
+          if ($LASTEXITCODE -ne 0) { throw 'FTPDX build failed' }
+          msbuild upstream-ffftp/ffftp.vcxproj /p:Configuration=Release /p:Platform=x64 /m 2>&1 | Tee-Object evidence-windows-gui/ffftp-build.log
+          if ($LASTEXITCODE -ne 0) { throw 'FFFTP build failed' }
+          Get-FileHash upstream/bin/Release/net10.0-windows/FTPDX.exe, upstream-ffftp/Release/x64/ffftp.exe | Format-List | Out-File evidence-windows-gui/binaries.sha256.txt
+      - name: Install isolated fixture and GUI automation
+        run: python -m pip install pyftpdlib==2.0.1 pywinauto==0.6.9 pillow==11.3.0
+      - name: Actual GUI upload and download preflight
+        run: python gui/windows_measure.py upstream/bin/Release/net10.0-windows/FTPDX.exe upstream-ffftp/Release/x64/ffftp.exe
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: source-built-windows-gui-evidence
+          path: evidence-windows-gui/
+          retention-days: 90
