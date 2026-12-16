@@ -50,18 +50,23 @@ def fz_profile(root,port,password,local):
     ET.SubElement(settings,"Setting",{"name":"Ascii Binary mode"}).text="2"
     ET.ElementTree(cfg).write(root/"filezilla.xml",encoding="utf-8",xml_declaration=True)
 
-def confirm_known(pid,product):
-    # Only known dialogs owned by the test GUI process.
+def confirm_known(pid,product,port):
+    # Native Win32 top-level dialogs: UIA may nest the modal inside the
+    # disabled main window. Only accept exact enabled, process-owned dialogs.
     titles={"FileZilla":("Welcome to FileZilla","Insecure FTP connection"),
             "WinSCP":("Upload","Download")}
-    for w in gui.windows(pid):
-        if w.window_text().strip() not in titles[product]:
-            continue
-        matches=[b for b in w.descendants(control_type="Button")
-                 if b.is_visible() and b.is_enabled() and b.window_text().replace("&","")=="OK"]
-        if len(matches)==1:
-            matches[0].click_input()
-            return True
+    for title in titles[product]:
+        for w in gui.windows(pid,"win32"):
+            if w.window_text().strip()!=title or not w.is_enabled():continue
+            if title=="Insecure FTP connection":
+                texts=[c.window_text().strip() for c in w.descendants()]
+                if "127.0.0.1" not in texts or str(port) not in texts:continue
+            matches=[b for b in w.descendants()
+                     if b.is_visible() and b.is_enabled() and b.window_text().replace("&","")=="OK"]
+            if len(matches)==1:
+                w.set_focus()
+                matches[0].click_input()
+                return True
     return False
 
 def source_item(w,direction):
@@ -96,6 +101,8 @@ def run(product,exe,direction,source,expected):
         fz_profile(profile,port,password,local)
         args=[str(exe),"--site=0/Benchmark","--local="+str(local)]
     else:
+        # WinSCP requires the explicitly specified INI file to exist.
+        (folder/"winscp.ini").write_text("",encoding="utf-8")
         args=[str(exe),f"ftp://bench:{password}@127.0.0.1:{port}/",
               "/newinstance","/ini="+str(folder/"winscp.ini"),"/passive=on",
               "/rawsettings","LocalDirectory="+str(local),
@@ -113,7 +120,7 @@ def run(product,exe,direction,source,expected):
             deadline=time.monotonic()+60
             while time.monotonic()<deadline and not gui.logged_in(log):
                 if p.poll() is not None:raise RuntimeError("GUI exited")
-                confirm_known(p.pid,product)
+                confirm_known(p.pid,product,port)
                 time.sleep(.3)
             if not gui.logged_in(log):raise RuntimeError("Fixture login not observed")
             w=gui.main_window(p.pid,product)
@@ -145,7 +152,7 @@ def run(product,exe,direction,source,expected):
             sizes={x["path"]:x["bytes"] for x in expected}
             while time.monotonic()<deadline:
                 if p.poll() is not None:raise RuntimeError("GUI exited")
-                confirm_known(p.pid,product)
+                confirm_known(p.pid,product,port)
                 if gui.paths_and_sizes(dest)==sizes:
                     time.sleep(1)
                     actual=gui.manifest(dest)
