@@ -23,6 +23,10 @@ from dataset import generate, manifest
 OUT = ROOT / "evidence-windows-gui"
 WORK = ROOT / "work/windows-gui"
 POLL = .1
+WAN = os.environ.get("BENCHMARK_WAN") == "1"
+if WAN:
+    OUT = ROOT / "evidence-wan"
+    WORK = ROOT / "work/wan"
 
 def wait_for(fn, timeout=30):
     deadline = time.monotonic() + timeout
@@ -66,7 +70,7 @@ def fixture_ready(proc, port):
     if proc.poll() is not None:
         raise RuntimeError("FTP fixture stopped")
     try:
-        with socket.create_connection(("127.0.0.1", port), timeout=.2):
+        with socket.create_connection(("127.0.0.2" if WAN else "127.0.0.1", port), timeout=.2):
             return True
     except OSError:
         return False
@@ -197,9 +201,12 @@ def run_one(client, exe, direction, source, expected, n, scored):
         appdata=Path(os.environ["APPDATA"])/"FTPDX"
         if appdata.exists():
             shutil.move(str(appdata),str(folder/"previous-ftpdx-profile"))
-    with socket.socket() as s:
-        s.bind(("127.0.0.1",0))
-        port=s.getsockname()[1]
+    if WAN:
+        port=40121
+    else:
+        with socket.socket() as s:
+            s.bind(("127.0.0.1",0))
+            port=s.getsockname()[1]
     proc=server=None
     elapsed=None
     terminal_elapsed=None
@@ -211,7 +218,7 @@ def run_one(client, exe, direction, source, expected, n, scored):
     before_sizes={x["path"]:x["bytes"] for x in expected}
     with server_path.open("w",encoding="utf-8") as sl:
         try:
-            server=subprocess.Popen([sys.executable,str(ROOT/"pilot/server.py"),str(remote),str(port)],
+            server=subprocess.Popen([sys.executable,str(ROOT/("wan/server.py" if WAN else "pilot/server.py")),str(remote),str(port)],
                                     env=env,stdout=sl,stderr=subprocess.STDOUT)
             wait_for(lambda: fixture_ready(server,port))
             args=[str(exe)]
@@ -226,7 +233,7 @@ def run_one(client, exe, direction, source, expected, n, scored):
             screenshot(ev/"before.png")
             start=time.perf_counter()
             trigger()
-            deadline=start+120
+            deadline=start+(1500 if WAN else 120)
             while time.perf_counter()<deadline:
                 if proc.poll() is not None:
                     raise RuntimeError("Desktop process exited")
@@ -302,7 +309,9 @@ def main():
     (OUT/"environment.json").write_text(json.dumps({"os":platform.platform(),"cpu":platform.processor(),
         "logical_cpus":os.cpu_count(),"run":os.environ.get("GITHUB_RUN_ID"),"commit":os.environ.get("GITHUB_SHA"),
         "poll_seconds":POLL,"mode":"factory defaults except explicit isolated FTP and binary transfer",
-        "scope":"real GUI transfer; external timer from native command to full layout and terminal UI marker"},indent=2))
+        "scope":"real GUI transfer; external timer from native command to full layout and terminal UI marker",
+        "network_profile":"TCP stream latency via Toxiproxy" if WAN else "direct loopback",
+        "target_added_latency_ms":int(os.environ["BENCHMARK_LATENCY_MS"]) if WAN else 0},indent=2))
     results=[]
     for direction in ("upload","download"):
         for client,exe in products.items():
@@ -324,6 +333,7 @@ def main():
     report=["# Windows GUI comparison / Windows GUI比較", "",
         "Developer-commissioned, AI-authored automation executed on GitHub Actions. Not independent certification.",
         "Actual source-built desktop executables only; no Core API or CLI transfers. FTP loopback, dataset A, fresh profile and destination, default concurrency. External GUI-command-to-completion timing, with full SHA-256 verification after timing.",
+        "TCP stream latency profile; final calibration and report validation required." if WAN else "Direct loopback.",
         "実際のGUI操作のみ。全件照合とGUI完了表示の両方を確認。", "",
         "Formal scored comparison eligible: "+("YES" if eligible else "NO"), "",
         "| Client | Direction | Verified / attempted scored | Median seconds |",
