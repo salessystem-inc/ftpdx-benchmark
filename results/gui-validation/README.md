@@ -73,3 +73,24 @@ macOS: independent FTPDX ARM64 builds succeeded; captured screen in artifact 169
 ## First qualified Windows GUI benchmark
 
 Run [49632399840](https://github.com/salessystem-inc/ftpdx-benchmark/actions/runs/49632399840) passed all four preflights and twenty scored trials. All 24 actual manifests were independently rechecked against the original 525-file, 18,000,000-byte manifest retrieved from artifact 16923283825. Both release publishing and [graph publication](https://github.com/salessystem-inc/ftpdx-benchmark/actions/runs/49635314062) succeeded. [Verified graphs](../gui/windows-49632399840-1/README.md). This result favors FFFTP in the specified loopback/default-GUI cohort. Other cohorts remain pending.
+
+## Additional verified Windows loopback measurement — run 49720386808 (2026-12-16)
+
+The same-runner measurement job completed successfully: four GUI preflights and all twenty scored trials passed the GUI-completion and full-manifest validator (525 files, 18,000,000 bytes). FTPDX v1.8.1 source `14801340834c4c613c2d8e095e52c9e41c107231`, FFFTP upstream `c0347d1d6cdeccc4a58d7b0600488a456bacb4d3`, harness commit `30a0cd68b9b536009a5e501bfc66b757c34c8654`. Direct loopback FTP, not a WAN test.
+
+| Product | Direction | Verified | GUI median (s) | Min (s) | Max (s) | Destination paths/sizes first observed complete, median (s; diagnostic) |
+|---|---|---:|---:|---:|---:|---:|
+| FTPDX | Upload | 5/5 | 10.581 | 10.538 | 10.835 | 8.322 |
+| FFFTP | Upload | 5/5 | 7.565 | 7.381 | 7.772 | 7.564 |
+| FTPDX | Download | 5/5 | 5.360 | 5.259 | 5.460 | 3.275 |
+| FFFTP | Download | 5/5 | 6.640 | 6.584 | 6.830 | 6.637 |
+
+GUI medians/ranges transcribed from the completed validator log; diagnostic medians calculated from its twenty original trial records. FFFTP had the shorter GUI upload time and FTPDX the shorter GUI download time. Destination path/size readiness is not independent SHA-256 completion time; it is not the official ranking metric. FTPDX has a roughly two-second median difference between the observed readiness and GUI marker timestamps; this can include both product finalization and UI automation inspection latency. Do not attribute the gap solely to the product or subtract it from the official metric. Future harness work should measure marker-query overhead separately before changing timing definitions. Cross-run comparisons are not controlled version or network comparisons.
+
+The publish job downloaded the artifact and logged the same SHA-256 digest; its eligibility assertion succeeded, but release creation failed with HTTP 403 (Resource not accessible by integration). This is a publication failure, not a failed transfer or integrity test. No release or replacement headline chart is claimed here. The artifact ZIP was not independently inspected outside the Actions jobs in this review.
+
+- [Measurement and publication jobs](https://github.com/salessystem-inc/ftpdx-benchmark/actions/runs/49720386808)
+- [Original evidence ZIP](https://github.com/salessystem-inc/ftpdx-benchmark/actions/runs/49720386808/artifacts/16964655472)
+- Artifact SHA-256 reported at upload and download: `51a33c8158c6b788ddfd959d08154628d12f6b3755d69b5c24c51efc8b4ea787`
+
+日本語：通常環境の追加比較は20/20成立。公開処理だけが権限エラーで失敗。転送失敗とは区別する。上表の到達時刻はパス・サイズの観測時刻で、正式順位には使用しない。WANの正式測定とは分離し、既存のグラフや製品ソースは変更しない。
