@@ -1,0 +1,64 @@
+"""Publish only a fully validated four-client WAN latency cohort."""
+import json
+import math
+import os
+import shutil
+import statistics
+import subprocess
+import sys
+from pathlib import Path
+
+from publish_four_client import qualify, read, require, replace_homepage, TOP_START, TOP_END, CLIENTS
+ROOT=Path(__file__).resolve().parents[1]
+HARNESS="0e8e3c7a253c6dc9d84aceac27102ed1d09ccf0f"
+PORTS={40121,*range(41000,41064)}
+
+def calibration(ev,target):
+    medians=[]
+    for stage in ("before","after"):
+        r=read(ev/f"calibration-{stage}.json")
+        ports=r["ports"]
+        require(r["qualified"] is True and r["target_added_stream_latency_ms"]==target and len(ports)==65 and {p["port"] for p in ports}==PORTS,"calibration identity mismatch")
+        require(all(p["qualified"] is True and math.isfinite(p["added_ms"]) and abs(p["added_ms"]-target)<=max(3,target*.2) for p in ports),"latency calibration failed")
+        medians.append(statistics.median(p["added_ms"] for p in ports))
+    smoke=read(ev/"calibration-ftp.json")
+    require(smoke["qualified"] is True and smoke["target"]==target and bool(smoke["passive_ports_observed"]) and set(smoke["passive_ports_observed"])<=PORTS-{40121},"FTP calibration failed")
+    return medians
+
+def main():
+    ev=Path(sys.argv[1])
+    run,sha,attempt=(os.environ[k] for k in ("SOURCE_RUN","SOURCE_SHA","SOURCE_ATTEMPT"))
+    require(run.isdigit() and attempt.isdigit() and sha==HARNESS,"unexpected source")
+    target=read(ev/"environment.json")["target_added_latency_ms"]
+    require(target in (10,30,50,100,200),"non-WAN profile")
+    medians=calibration(ev,target)
+    provenance,checks=qualify(ev,run,sha,network_profile="TCP stream latency via Toxiproxy",target=target,allowed_harnesses=(HARNESS,))
+    subprocess.run([sys.executable,str(ROOT/"wan/report_four_client.py"),str(ev)],check=True)
+    require(read(ev/"eligibility.json")["eligible"] is True,"WAN gate failed")
+    dest=ROOT/"results/four-client-wan"/f"windows-{run}-{attempt}"
+    dest.mkdir(parents=True,exist_ok=False)
+    for n in ("REPORT.md","summary.json","eligibility.json","environment.json","results.json","manifest.json","upload.svg","download.svg","index.html","provenance.json","ftpdx-source.txt","ffftp-source.txt","binaries.sha256.txt","calibration-before.json","calibration-after.json","calibration-ftp.json","proxy-config.json","toxiproxy-binary.sha256.txt"):
+        shutil.copy2(ev/n,dest/("README.md" if n=="REPORT.md" else n))
+    (dest/"manifest-evidence-sha256.json").write_text(json.dumps(checks,indent=2),encoding="utf-8")
+    for n in ("upload.svg","download.svg"):
+        p=dest/n
+        svg=p.read_text(encoding="utf-8")
+        require(all(">"+c+"</text>" in svg for c in CLIENTS),"missing chart client")
+        p.write_text(svg.replace(">FileZilla</text>",">FileZilla Client</text>").replace(">FTPDX</text>",">FTPDX v1.9.0</text>"),encoding="utf-8")
+    p=dest/"README.md"
+    p.write_text(p.read_text(encoding="utf-8")+f"\n## Calibration and limitations\n\nAdded stream-delay target {target} ms. Before/after application-echo medians {medians[0]:.3f}/{medians[1]:.3f} ms; all 65 ports qualified before and after. No live Internet, packet RTT, bandwidth, jitter or loss emulation claim. FTPDX/FFFTP source builds; WinSCP 6.7.2/FileZilla 3.72.1 signed distribution builds.\n",encoding="utf-8")
+    rel="results/four-client-wan/"+dest.name
+    # Only the predeclared 30 ms condition is the default headline, regardless of winner.
+    if target==30:
+        changes=[]
+        for name,ja in (("README.md",False),("README.ja.md",True)):
+            p=ROOT/name
+            title="## 4製品のWAN遅延再現速度比較 — 30ms" if ja else "## Four-client WAN latency comparison — 30 ms"
+            note=("同一Windows Runner・525件・18MB・追加TCPストリーム遅延30ms。FTPDX v1.9.0、WinSCP 6.7.2、FFFTP（固定ソース）、FileZilla Client 3.72.1。各方向5回の中央値。全48試行成立、前後65ポート校正成功。帯域・損失・ジッターを含む実回線全体の再現ではありません。" if ja else "Same Windows runner; 525 files / 18 MB; 30 ms added TCP stream delay. FTPDX v1.9.0, WinSCP 6.7.2, FFFTP pinned source, FileZilla Client 3.72.1. Five scored trials per direction, all 48 trials verified, 65 ports calibrated before and after. Not a full Internet emulation with bandwidth, loss or jitter.")
+            section="\n".join([TOP_START,title,"",note,"",f"![Upload]({rel}/upload.svg)","",f"![Download]({rel}/download.svg)","",f"[Full report / 詳細]({rel}/README.md) · [Actions](https://github.com/salessystem-inc/ftpdx-benchmark/actions/runs/{run})",TOP_END])
+            changes.append((p,replace_homepage(p.read_text(encoding="utf-8"),section)))
+        for p,s in changes:p.write_text(s,encoding="utf-8")
+    root=dest.parent
+    (root/"README.md").write_text("# Qualified four-client WAN latency cohorts\n\n"+"\n".join(f"- [{p.name}]({p.name}/README.md)" for p in sorted(root.iterdir(),reverse=True) if p.is_dir() and (p/"README.md").exists())+"\n",encoding="utf-8")
+
+if __name__=="__main__":main()
