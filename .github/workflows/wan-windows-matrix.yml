@@ -1,0 +1,174 @@
+name: WAN v0.5 Windows remaining latency profiles
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/wan-windows-matrix.yml']
+env:
+  PYTHONUTF8: '1'
+permissions:
+  contents: read
+jobs:
+  same-runner:
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix:
+        latency_ms: ['0','1','10','50','100','200']
+    runs-on: windows-2022
+    timeout-minutes: 300
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: salessystem-inc/ftpdx
+          ref: 14801340834c4c613c2d8e095e52c9e41c107231
+          path: upstream
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: ffftp/ffftp
+          ref: c0347d1d6cdeccc4a58d7b0600488a456bacb4d3
+          path: upstream-ffftp
+          submodules: recursive
+          persist-credentials: false
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '10.0.x'
+      - uses: microsoft/setup-msbuild@v2
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Build both actual Windows desktop executables
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory evidence-wan | Out-Null
+          git -C upstream rev-parse HEAD | Out-File evidence-wan/ftpdx-source.txt
+          git -C upstream-ffftp rev-parse HEAD | Out-File evidence-wan/ffftp-source.txt
+          git -C upstream-ffftp submodule status --recursive | Out-File evidence-wan/ffftp-submodules.txt
+          dotnet build upstream/FTPDX.csproj -c Release 2>&1 | Tee-Object evidence-wan/ftpdx-build.log
+          if ($LASTEXITCODE -ne 0) { throw 'FTPDX build failed' }
+          msbuild upstream-ffftp/ffftp.vcxproj /p:Configuration=Release /p:Platform=x64 /m 2>&1 | Tee-Object evidence-wan/ffftp-build.log
+          if ($LASTEXITCODE -ne 0) {
+            # Retry the unchanged public source with MSVC's compatibility mode.
+            # Preserve both logs and the exact compiler flag; no source edits.
+            $env:_CL_ = '/permissive'
+            '/permissive (FFFTP compatibility retry)' | Out-File evidence-wan/ffftp-compiler-mode.txt
+            msbuild upstream-ffftp/ffftp.vcxproj /t:Rebuild /p:Configuration=Release /p:Platform=x64 /p:ConformanceMode=false /m 2>&1 | Tee-Object evidence-wan/ffftp-compat-build.log
+            if ($LASTEXITCODE -ne 0) { throw 'FFFTP build failed in both compiler modes' }
+            Remove-Item Env:_CL_
+          }
+          git -C upstream-ffftp diff --exit-code
+          if ($LASTEXITCODE -ne 0) { throw 'FFFTP tracked source changed' }
+          Get-FileHash upstream/bin/Release/net10.0-windows/FTPDX.exe, upstream-ffftp/Release/x64/ffftp.exe | Format-List | Out-File evidence-wan/binaries.sha256.txt
+      - name: Install isolated fixture and GUI automation
+        run: python -m pip install pyftpdlib==2.0.1 pywinauto==0.6.9 pillow==11.3.0
+      - name: Acquire Toxiproxy v2.12.0 and verify release checksum
+        shell: pwsh
+        run: |
+          $base='https://github.com/Shopify/toxiproxy/releases/download/v2.12.0'
+          Invoke-WebRequest "$base/checksums.txt" -OutFile evidence-wan/toxiproxy-checksums.txt
+          Invoke-WebRequest "$base/toxiproxy-server-windows-amd64.exe" -OutFile toxiproxy-server.exe
+          $line=Get-Content evidence-wan/toxiproxy-checksums.txt | Where-Object { $_ -match '^[a-fA-F0-9]{64}\s+\*?toxiproxy-server-windows-amd64\.exe$' }
+          if (@($line).Count -ne 1) { throw 'Exact release checksum missing' }
+          $want=($line -split '\s+')[0]
+          $actual=(Get-FileHash toxiproxy-server.exe -Algorithm SHA256).Hash
+          if ($actual -ne $want) { throw 'Toxiproxy checksum mismatch' }
+          $actual | Out-File evidence-wan/toxiproxy-binary.sha256.txt
+      - name: Calibrate both channels and run actual GUI comparison
+        env:
+          BENCHMARK_LATENCY_MS: ${{ matrix.latency_ms }}
+        run: python wan/run_windows.py toxiproxy-server.exe upstream/bin/Release/net10.0-windows/FTPDX.exe upstream-ffftp/Release/x64/ffftp.exe
+      - name: Validate and render standalone GUI report
+        if: always()
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force evidence-wan | Out-Null
+          python wan/report.py evidence-wan
+          $code = $LASTEXITCODE
+          Get-Content evidence-wan/REPORT.md | Add-Content $env:GITHUB_STEP_SUMMARY
+          exit $code
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: wan-windows-evidence-${{ matrix.latency_ms }}ms
+          path: evidence-wan/
+          retention-days: 90
+
+
+  publish:
+    needs: same-runner
+    if: ${{ always() && !cancelled() }}
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    concurrency:
+      group: wan-report-publication
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          path: benchmark-at-run
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: wan-windows-evidence-*ms
+          path: matrix-evidence
+          merge-multiple: false
+      - name: Validate each cohort separately and retain all profile outcomes
+        env:
+          RUN_ID: ${{ github.run_id }}
+          RUN_SHA: ${{ github.sha }}
+          RUN_ATTEMPT: ${{ github.run_attempt }}
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import json, os, shutil, subprocess
+          from pathlib import Path
+          run, sha, attempt = (os.environ[k] for k in ("RUN_ID","RUN_SHA","RUN_ATTEMPT"))
+          root = Path("results/wan")
+          index = root / "README.md"
+          matrix = root / f"matrix-windows-{run}-{attempt}"
+          matrix.mkdir(parents=True, exist_ok=False)
+          outcomes = ["# Windows WAN latency matrix / 追加遅延条件", "",
+                      "Independent same-runner cohorts; no cross-run scaling claim. FTPDX v1.8.1. TCP stream delay, not packet RTT.", "",
+                      f"[Actions evidence](https://github.com/salessystem-inc/ftpdx-benchmark/actions/runs/{run})", "",
+                      "| Added latency | Status | Report |", "|---:|---|---|"]
+          for target in (0,1,10,50,100,200):
+              ev=Path(f"matrix-evidence/wan-windows-evidence-{target}ms")
+              key=f"windows-{run}-{attempt}-{target}ms"
+              try:
+                  env=json.loads((ev/"environment.json").read_text(encoding="utf-8-sig"))
+                  if str(env["run"])!=run or env["commit"]!=sha or env["target_added_latency_ms"]!=target:
+                      raise ValueError("evidence identity mismatch")
+                  subprocess.run(["python3","benchmark-at-run/wan/report.py",str(ev.resolve())],check=True)
+                  if json.loads((ev/"eligibility.json").read_text())["eligible"] is not True:
+                      raise ValueError("ineligible")
+                  names=("REPORT.md","summary.json","eligibility.json","index.html","upload.svg","download.svg","results.json","environment.json","manifest.json","calibration-before.json","calibration-after.json","calibration-ftp.json","proxy-config.json")
+                  if not all((ev/n).is_file() for n in names):
+                      raise ValueError("missing publication files")
+              except (OSError, ValueError, KeyError, TypeError, subprocess.CalledProcessError) as exc:
+                  print(f"{target} ms not qualified: {exc}")
+                  outcomes.append(f"| {target} ms | Not qualified / missing evidence | Actions artifact |")
+                  continue
+              dest=root/key
+              dest.mkdir(exist_ok=False)
+              for n in names: shutil.copy2(ev/n,dest/("README.md" if n=="REPORT.md" else n))
+              with (dest/"README.md").open("a",encoding="utf-8") as f:
+                  f.write(f"\n[Full Actions evidence](https://github.com/salessystem-inc/ftpdx-benchmark/actions/runs/{run})\n")
+              outcomes.append(f"| {target} ms | Qualified | [Report](../{key}/README.md) |")
+          (matrix/"README.md").write_text("\n".join(outcomes)+"\n",encoding="utf-8")
+          with index.open("a",encoding="utf-8") as f:
+              f.write(f"\n- [Windows six-profile matrix {run}-{attempt}]({matrix.name}/README.md)\n")
+          PY
+          git config user.name github-actions[bot]
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add results/wan
+          git commit -m "Record WAN latency matrix outcomes and qualified graphs"
+          git push origin HEAD:main
