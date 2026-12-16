@@ -1,0 +1,260 @@
+"""Four-client native Windows GUI comparison, dedicated isolated fixture."""
+import base64
+import json
+import os
+import secrets
+import shutil
+import socket
+import subprocess
+import sys
+import time
+from pathlib import Path
+from xml.etree import ElementTree as ET
+
+import windows_measure as gui
+
+ROOT=gui.ROOT
+OUT=ROOT/"evidence-four-client"
+WORK=ROOT/"work/four-client"
+
+def snapshot(pid,ev,name):
+    gui.screenshot(ev/(name+".png"))
+    rows=[]
+    for w in gui.windows(pid):
+        for c in [w]+w.descendants():
+            try:
+                if not c.is_visible(): continue
+                r=c.rectangle()
+                rows.append(dict(name=c.element_info.name if c.element_info.control_type!="Edit" else "[edit]",
+                    kind=c.element_info.control_type,cls=c.element_info.class_name,
+                    enabled=c.is_enabled(),rect=[r.left,r.top,r.right,r.bottom]))
+            except Exception:
+                continue
+    (ev/(name+".json")).write_text(json.dumps(rows,ensure_ascii=False,indent=2),encoding="utf-8")
+
+def fz_profile(root,port,password,local):
+    root.mkdir(parents=True)
+    doc=ET.Element("FileZilla3")
+    sites=ET.SubElement(doc,"Servers")
+    server=ET.SubElement(sites,"Server")
+    for k,v in {"Host":"127.0.0.1","Port":str(port),"Protocol":"6","Type":"0",
+                "User":"bench","Logontype":"1","Name":"Benchmark","LocalDir":str(local),
+                "PasvMode":"MODE_PASSIVE","EncodingType":"Auto","SyncBrowsing":"0","DirectoryComparison":"0"}.items():
+        ET.SubElement(server,k).text=v
+    ET.SubElement(server,"Pass",{"encoding":"base64"}).text=base64.b64encode(password.encode()).decode()
+    ET.ElementTree(doc).write(root/"sitemanager.xml",encoding="utf-8",xml_declaration=True)
+    cfg=ET.Element("FileZilla3")
+    settings=ET.SubElement(cfg,"Settings")
+    ET.SubElement(settings,"Setting",{"name":"Ascii Binary mode"}).text="2"
+    ET.ElementTree(cfg).write(root/"filezilla.xml",encoding="utf-8",xml_declaration=True)
+
+def confirm_known(pid,product,port):
+    # Native Win32 top-level dialogs: UIA may nest the modal inside the
+    # disabled main window. Only accept exact enabled, process-owned dialogs.
+    titles={"FileZilla":("Welcome to FileZilla","Insecure FTP connection"),
+            "WinSCP":("Upload","Download")}
+    for title in titles[product]:
+        for w in gui.windows(pid,"win32"):
+            if w.window_text().strip()!=title or not w.is_enabled():continue
+            if title=="Insecure FTP connection":
+                texts=[c.window_text().strip() for c in w.descendants()]
+                if "127.0.0.1" not in texts or str(port) not in texts:continue
+            matches=[b for b in w.descendants()
+                     if b.is_visible() and b.is_enabled() and b.window_text().replace("&","")=="OK"]
+            if len(matches)==1:
+                w.set_focus()
+                matches[0].click_input()
+                return True
+    return False
+
+def source_item(w,direction):
+    mid=(w.rectangle().left+w.rectangle().right)/2
+    items=[]
+    for c in w.descendants():
+        try:
+            if c.element_info.control_type not in ("ListItem","DataItem"): continue
+            if c.element_info.name.strip()!="dir-0000" or not c.is_visible():continue
+            r=c.rectangle()
+            if (r.mid_point().x<mid)!=(direction=="upload"):continue
+            if r.width()>0 and r.height()>0:items.append(c)
+        except Exception:continue
+    return items[0] if len(items)==1 else None
+
+def terminal_state(pid,w,product):
+    # Exact visible native UI state, never infer completion from the filesystem alone.
+    try:
+        if not w.is_enabled():return None
+        top=gui.windows(pid,"win32")
+        if any(x.handle!=w.handle and x.is_visible() and x.is_enabled() and x.rectangle().width()>100
+               for x in top):return None
+        if product=="FileZilla":
+            # This exact status text was present in both successful adapter snapshots.
+            for bar in w.descendants(control_type="StatusBar"):
+                if any(c.is_visible() and c.window_text().strip()=="Queue: empty" for c in bar.descendants()):
+                    return "Queue: empty"
+            return None
+        # WinSCP foreground transfer: completion returns to the enabled Commander
+        # main form with BOTH Refresh controls enabled, no modal/progress window.
+        # No background transfer is requested by the native F5 operation.
+        if w.element_info.class_name!="TScpCommanderForm":return None
+        refresh=[c for c in w.descendants(control_type="Button")
+                 if c.window_text()=="Refresh" and c.is_visible() and c.is_enabled()]
+        if len(refresh)==2 and len(top)==1:
+            return "Commander foreground idle: both Refresh buttons enabled; no transfer dialog"
+    except Exception:
+        return None
+    return None
+
+def run(product,exe,direction,source,expected,n,scored):
+    tag=f"{'score' if scored else 'preflight'}-{direction}-{n}-{product}"
+    folder=WORK/tag;folder.mkdir()
+    ev=OUT/tag;ev.mkdir()
+    local=source if direction=="upload" else folder/"local"
+    remote=folder/"remote"
+    if direction=="upload":remote.mkdir()
+    else:shutil.copytree(source,remote);local.mkdir()
+    dest=remote if direction=="upload" else local
+    with socket.socket() as s:
+        s.bind(("127.0.0.1",0));port=s.getsockname()[1]
+    password=secrets.token_hex(16)
+    env=dict(os.environ,BENCHMARK_PASSWORD=password)
+    # Save no real user credentials; only the temporary hosted runner profile.
+    if product=="FileZilla":
+        profile=Path(os.environ["APPDATA"])/"FileZilla"
+        if profile.exists():shutil.move(str(profile),str(folder/"old-profile"))
+        fz_profile(profile,port,password,local)
+        args=[str(exe),"--site=0/Benchmark","--local="+str(local)]
+    else:
+        # WinSCP requires the explicitly specified INI file to exist.
+        (folder/"winscp.ini").write_text("",encoding="utf-8")
+        args=[str(exe),f"ftp://bench:{password}@127.0.0.1:{port}/",
+              "/newinstance","/ini="+str(folder/"winscp.ini"),"/passive=on",
+              "/rawsettings","LocalDirectory="+str(local),
+              "/rawtransfersettings","TransferMode=0"]
+    row=dict(run_id=tag,client=product,direction=direction,phase="scored" if scored else "preflight",
+             status="automation_error",reason="",seconds_data_ready=None,seconds_gui_complete=None,
+             terminal_marker=None,terminal_state_validated=False,ranking_eligible=False,gui_marker_queries=[])
+    server=p=None
+    log=ev/"server.log"
+    try:
+        with log.open("w",encoding="utf-8") as sl:
+            server=subprocess.Popen([sys.executable,str(ROOT/"pilot/server.py"),str(remote),str(port)],
+                                    env=env,stdout=sl,stderr=subprocess.STDOUT)
+            gui.wait_for(lambda:gui.fixture_ready(server,port))
+            p=subprocess.Popen(args,cwd=local)
+            deadline=time.monotonic()+60
+            while time.monotonic()<deadline and not gui.logged_in(log):
+                if p.poll() is not None:raise RuntimeError("GUI exited")
+                confirm_known(p.pid,product,port)
+                time.sleep(.3)
+            if not gui.logged_in(log):raise RuntimeError("Fixture login not observed")
+            w=gui.main_window(p.pid,product)
+            w.set_focus()
+            try:w.maximize()
+            except Exception:pass
+            time.sleep(2)
+            snapshot(p.pid,ev,"connected")
+            item=gui.wait_for(lambda:source_item(w,direction),timeout=20)
+            item.click_input()
+            gui.send_keys("^a")
+            snapshot(p.pid,ev,"selected")
+            start=time.perf_counter()
+            if product=="WinSCP":
+                gui.send_keys("{F5}")
+            else:
+                # Use actual visible selected source row; drag to opposite pane.
+                # Do not issue a transfer command through CLI or library.
+                from pywinauto import mouse
+                pt=item.rectangle().mid_point()
+                rect=w.rectangle()
+                dst=(int(rect.left+rect.width()*(.75 if direction=="upload" else .25)),pt.y+55)
+                mouse.move(coords=(pt.x,pt.y))
+                mouse.press(coords=(pt.x,pt.y))
+                try:
+                    mouse.move(coords=(pt.x+10,pt.y+3));time.sleep(.15)
+                    mouse.move(coords=dst);time.sleep(.25)
+                finally:mouse.release(coords=dst)
+            deadline=start+120
+            sizes={x["path"]:x["bytes"] for x in expected}
+            while time.perf_counter()<deadline:
+                if p.poll() is not None:raise RuntimeError("GUI exited")
+                confirm_known(p.pid,product,port)
+                if gui.paths_and_sizes(dest)==sizes:
+                    if row["seconds_data_ready"] is None:
+                        row["seconds_data_ready"]=time.perf_counter()-start
+                    q0=time.perf_counter()
+                    marker=terminal_state(p.pid,w,product)
+                    q1=time.perf_counter()
+                    row["gui_marker_queries"].append(dict(start_s=q0-start,end_s=q1-start,duration_s=q1-q0,marker_found=bool(marker)))
+                    if marker:
+                        row["seconds_gui_complete"]=q1-start
+                        row["terminal_marker"]=marker
+                        row["terminal_state_validated"]=True
+                        break
+                time.sleep(gui.POLL)
+            if row["seconds_data_ready"] is None:
+                raise RuntimeError("Expected destination layout not observed")
+            time.sleep(1)
+            actual=gui.manifest(dest)
+            (ev/"actual-manifest.json").write_text(json.dumps(actual,indent=2),encoding="utf-8")
+            row["status"]=("verified_gui" if row["terminal_state_validated"] else "verified_data_ready") if actual==expected else "mismatch"
+            row["ranking_eligible"]=scored and row["status"]=="verified_gui"
+            snapshot(p.pid,ev,"data-ready")
+    except Exception as exc:
+        row["reason"]=(type(exc).__name__+": "+str(exc)).replace(password,"[redacted]")
+        if p and p.poll() is None:
+            try:snapshot(p.pid,ev,"error")
+            except Exception:pass
+    finally:
+        for proc in (p,server):
+            if proc and proc.poll() is None:
+                proc.terminate()
+                try:proc.wait(timeout=8)
+                except subprocess.TimeoutExpired:proc.kill();proc.wait()
+        # Remove synthetic credential from all text evidence before upload.
+        for path in ev.glob("*"):
+            if path.suffix in (".json",".log"):
+                path.write_text(path.read_text(errors="replace").replace(password,"[redacted]"),encoding="utf-8")
+    (ev/"result.json").write_text(json.dumps(row,indent=2),encoding="utf-8")
+    print(json.dumps(row),flush=True)
+    return row
+
+def main():
+    if os.name!="nt" or os.environ.get("GITHUB_ACTIONS")!="true" or gui.WAN:
+        raise SystemExit("Isolated Windows Actions fixture only")
+    import platform
+    from gui_report import report
+    OUT.mkdir(exist_ok=True)
+    WORK.mkdir(parents=True,exist_ok=False)
+    gui.OUT=OUT
+    gui.WORK=WORK
+    source=WORK/"source";gui.generate("A",source);expected=gui.manifest(source)
+    (OUT/"manifest.json").write_text(json.dumps(expected,indent=2),encoding="utf-8")
+    env=dict(os=platform.platform(),cpu=platform.processor(),logical_cpus=os.cpu_count(),
+             run=os.environ["GITHUB_RUN_ID"],commit=os.environ["GITHUB_SHA"],
+             poll_seconds=gui.POLL,mode="fresh profiles; foreground native GUI; isolated FTP and binary",
+             scope="source-built FTPDX/FFFTP; pinned signed distribution WinSCP/FileZilla; GUI only",
+             network_profile="direct loopback",target_added_latency_ms=0)
+    (OUT/"environment.json").write_text(json.dumps(env,indent=2),encoding="utf-8")
+    clients=("FTPDX","FFFTP","WinSCP","FileZilla")
+    exes=[Path(arg).resolve(strict=True) for arg in sys.argv[1:]]
+    if len(exes)!=4:raise SystemExit("Four executables required")
+    rows=[]
+    def execute(i,direction,n,scored):
+        client=clients[i];exe=exes[i]
+        row=gui.run_one(client,exe,direction,source,expected,n,scored) if i<2 else run(client,exe,direction,source,expected,n,scored)
+        rows.append(row)
+        (OUT/"results.json").write_text(json.dumps(rows,ensure_ascii=False,indent=2),encoding="utf-8")
+    for d in ("upload","download"):
+        for i in range(4):execute(i,d,0,False)
+    if all(r["status"]=="verified_gui" for r in rows):
+        for d in ("upload","download"):
+            for n in range(1,6):
+                k=(n-1)%4
+                order=list(range(4))[k:]+list(range(4))[:k]
+                if n%2==0:order.reverse()
+                for i in order:execute(i,d,n,True)
+    return 0 if report(OUT,list(clients)) else 1
+
+if __name__=="__main__":
+    raise SystemExit(main())
