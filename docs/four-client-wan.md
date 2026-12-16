@@ -45,3 +45,20 @@ The [driver](../wan/run_windows_four_client_v2.py) adds an 80-file concurrent ST
 [New run 49854357969](https://github.com/salessystem-inc/ftpdx-benchmark/actions/runs/49854357969), harness `1de0e576747ac3cb4274bd4f6b82baaf51bd136b`. Publication pinned to this revision. [Regression checks](https://github.com/salessystem-inc/ftpdx-benchmark/actions/runs/49854357989). Both the precision-clock correction and the earlier FileZilla selection correction require live validation. No formal WAN ranking yet; no FTPDX product edits.
 
 日本語：今回の停止は転送前の校正不成立。61/65ポート成功、4ポートが上限36msを僅かに超過。精度改善を実装し再実行、許容範囲は維持。製品の測定は未実施、修正効果は未確定。
+
+## First qualified four-client WAN cohort — 2026-12-17 JST
+
+[Run 49854357969](https://github.com/salessystem-inc/ftpdx-benchmark/actions/runs/49854357969) passed all 8 preflights and 40 scored trials. [Automatically published report](../results/four-client-wan/windows-49854357969-1/README.md) and both root READMEs verified on main at commit `d18de74254ecdd3ed36186598a88cb5788c0b1a1`. Downloaded artifact 17031833186: SHA-256 `f4edab767c5b3153a676d923eefbc796fcd0d4adc4f68e0cb616b57c4ef0585e`, ZIP CRC, all 48 full manifest records and raw/aggregate records, group medians/min/max, 12 FileZilla selection records, 80 stress file hashes and both 65-port calibration sets independently rechecked from archive.
+
+| Client | Upload median s | Download median s | Upload data-ready s (diagnostic) | Download data-ready s (diagnostic) |
+|---|---:|---:|---:|---:|
+| FTPDX v1.9.0 | 37.997 | 18.951 | 36.459 | 17.671 |
+| FileZilla Client | 37.922 | 25.326 | 37.471 | 24.861 |
+| FFFTP | 90.830 | 66.085 | 90.830 | 66.084 |
+| WinSCP | 111.407 | 81.824 | 110.358 | 80.785 |
+
+Target 30 ms; before min/median/max 31.1835/31.9694/32.9891 ms, after 31.1984/31.9633/32.9799 ms. All 65 qualified at both stages. FileZilla's upload median is 0.075 s shorter; overlapping measured ranges mean no robust upload lead for FTPDX. FTPDX download median is shortest in this cohort, 25.2% less time than FileZilla. Data-ready is not scored timing. Paired GUI-minus-ready gaps for FTPDX upload/download 1.538/1.287 s and FileZilla 0.459/0.462 s; no subtraction or causal attribution.
+
+Additional fixed 10/50/100/200 ms profiles use the same successful measurement code and versions in [matrix workflow](../.github/workflows/wan-four-client-matrix.yml), harness `e95b5fd201ba54218306d94c3da7f11ff829bd6f`. Each profile has its own same-runner cohort, 48 trials, identical gates and independent publication. The 30 ms headline stays fixed regardless of winners. No cross-runner causal scaling or universal Internet ranking. Results of the new profiles are not yet established.
+
+日本語：30ms条件で全48試行成立、自動公開・両README・元ZIPを確認。UploadはFileZillaとほぼ同等、DownloadはFTPDX最短。10/50/100/200ms条件を追加。30msの主比較を維持し、有利不利による選別は行わない。
