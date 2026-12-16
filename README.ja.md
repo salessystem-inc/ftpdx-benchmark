@@ -19,7 +19,7 @@ FTPDX・WinSCP・FFFTP・FileZilla Clientを同一Windows環境・同一通信�
 ### 最新の検証状況
 
 - [4製品の正式比較・検証状況](results/four-client/README.md)：WAN再現比較が成立した場合のみ主比較として掲載。
-- [WAN追加測定・校正証跡](docs/wan-v0.5-followup.md)：v1.8.1固定比較で100msまで6条件成立。100msでUpload 3.26倍、Download 4.68倍（対FFFTP、同一Runner）。200msは実行中。
+- [WAN追加測定・校正証跡](results/wan/matrix-windows-49742457320-1/README.md)：v1.8.1固定比較で0～200msの6条件成立（30msは[別測定](results/wan/windows-49720386854-1/README.md)）。200msでUpload約3.77倍、Download約5.52倍（対FFFTP、同一Runner）。
 
 
 ## FTPDX v1.9.0 — 30ms WAN正式比較
