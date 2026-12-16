@@ -94,33 +94,21 @@ jobs:
           "FILEZILLA_EXE=$($products.FileZilla)" | Add-Content $env:GITHUB_ENV
       - name: Install isolated fixture and GUI automation
         run: python -m pip install pyftpdlib==2.0.1 pywinauto==0.6.9 pillow==11.3.0
-      - name: Acquire Toxiproxy v2.12.0 and verify release checksum
-        shell: pwsh
-        run: |
-          $base='https://github.com/Shopify/toxiproxy/releases/download/v2.12.0'
-          Invoke-WebRequest "$base/checksums.txt" -OutFile evidence-wan/toxiproxy-checksums.txt
-          Invoke-WebRequest "$base/toxiproxy-server-windows-amd64.exe" -OutFile toxiproxy-server.exe
-          $line=Get-Content evidence-wan/toxiproxy-checksums.txt | Where-Object { $_ -match '^[a-fA-F0-9]{64}\s+\*?toxiproxy-server-windows-amd64\.exe$' }
-          if (@($line).Count -ne 1) { throw 'Exact release checksum missing' }
-          $want=($line -split '\s+')[0]
-          $actual=(Get-FileHash toxiproxy-server.exe -Algorithm SHA256).Hash
-          if ($actual -ne $want) { throw 'Toxiproxy checksum mismatch' }
-          $actual | Out-File evidence-wan/toxiproxy-binary.sha256.txt
       - name: Actual WAN GUI preflight and gated scored transfers
         env:
           BENCHMARK_LATENCY_MS: ${{ inputs.latency_ms || '30' }}
         shell: pwsh
         run: |
-          python -m py_compile gui/windows_four_client_wan.py wan/run_windows_four_client.py wan/report_four_client.py
+          python -m py_compile gui/windows_four_client_wan.py wan/halfclose_proxy.py wan/run_windows_four_client_v2.py wan/report_four_client_v2.py
           if ($LASTEXITCODE -ne 0) { throw 'Syntax failed' }
-          python wan/run_windows_four_client.py toxiproxy-server.exe upstream/bin/Release/net10.0-windows/FTPDX.exe upstream-ffftp/Release/x64/ffftp.exe "$env:WINSCP_EXE" "$env:FILEZILLA_EXE"
+          python wan/run_windows_four_client_v2.py upstream/bin/Release/net10.0-windows/FTPDX.exe upstream-ffftp/Release/x64/ffftp.exe "$env:WINSCP_EXE" "$env:FILEZILLA_EXE"
           exit $LASTEXITCODE
       - name: Validate and render standalone GUI report
         if: always()
         shell: pwsh
         run: |
           New-Item -ItemType Directory -Force evidence-wan | Out-Null
-          python wan/report_four_client.py evidence-wan
+          python wan/report_four_client_v2.py evidence-wan
           $code = $LASTEXITCODE
           Get-Content evidence-wan/REPORT.md | Add-Content $env:GITHUB_STEP_SUMMARY
           exit $code
