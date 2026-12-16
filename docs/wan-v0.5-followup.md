@@ -27,3 +27,15 @@ Harness commit 673119874160ec0e1b741d8a9caa0dd67b8a7343 corrects the post-connec
 - [Harness tools checks](https://github.com/salessystem-inc/ftpdx-benchmark/actions/runs/49744142058) passed; not product tests.
 
 No product source changes, no bypass of GUI terminal or manifest gates. New source versions should be measured in separately identified cohorts; preserve the v1.8.1 baseline.
+
+## Additional 10 ms cohort (verified 2026-12-16)
+
+| Target | FTPDX upload median (min–max) s | FFFTP upload median (min–max) s | FTPDX download median (min–max) s | FFFTP download median (min–max) s |
+|---:|---:|---:|---:|---:|
+| 10 ms | 19.002 (18.894–19.183) | 31.405 (31.256–31.534) | 7.716 (7.651–7.774) | 23.168 (23.024–23.318) |
+
+FTPDX v1.8.1 upload ~1.65x, download ~3.00x FFFTP within this cohort. Before/after median added stream delay 10.7380/10.7281 ms, 65/65 calibrated both times. 4/4 preflight and 20/20 scored successful; ZIP SHA-256 `319ab21febd809131764f9b115e12dc9ad77739145a5a5c266bfca417caac749` matched artifact metadata, CRC passed, all 24 recorded actual manifests match 525 files and 18 MB including SHA-256 records. [Original artifact 16974077439](https://github.com/salessystem-inc/ftpdx-benchmark/actions/runs/49742457320/artifacts/16974077439). Matrix publication still pending. No cross-run scaling claim.
+
+Linux corrected direct loopback run [49744142109](https://github.com/salessystem-inc/ftpdx-benchmark/actions/runs/49744142109) did not qualify: FTPDX both directions mismatched, FileZilla upload login not observed, FileZilla download data ready but GUI marker not observed within 60 seconds. No scored trials. [Evidence artifact](https://github.com/salessystem-inc/ftpdx-benchmark/actions/runs/49744142109/artifacts/16973663941). Prior offline screenshot recognition did not establish live automation reliability. Further diagnosis required; not a product speed ranking. Linux NetEm rerun and Windows 50/100/200 ms remain incomplete at this checkpoint.
+
+[Separate verified version A/B report (v1.8.2, v1.9.0)](../results/version-ab/README.md).
