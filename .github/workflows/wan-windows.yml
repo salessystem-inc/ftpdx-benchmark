@@ -73,7 +73,16 @@ jobs:
           $base='https://github.com/Shopify/toxiproxy/releases/download/v2.12.0'
           Invoke-WebRequest "$base/checksums.txt" -OutFile evidence-wan/toxiproxy-checksums.txt
           Invoke-WebRequest "$base/toxiproxy-server-windows-amd64.exe" -OutFile toxiproxy-server.exe
-          $line=Get-Content evidence-wan/toxiproxy-checksums.txt | Where-Object { $_ -match '^[a-fA-F0-9]{64}\s+\*?toxiproxy-server-windows-amd64\.exe
+          $line=Get-Content evidence-wan/toxiproxy-checksums.txt | Where-Object { $_ -match '^[a-fA-F0-9]{64}\s+\*?toxiproxy-server-windows-amd64\.exe$' }
+          if (@($line).Count -ne 1) { throw 'Exact release checksum missing' }
+          $want=($line -split '\s+')[0]
+          $actual=(Get-FileHash toxiproxy-server.exe -Algorithm SHA256).Hash
+          if ($actual -ne $want) { throw 'Toxiproxy checksum mismatch' }
+          $actual | Out-File evidence-wan/toxiproxy-binary.sha256.txt
+      - name: Calibrate both channels and run actual GUI comparison
+        env:
+          BENCHMARK_LATENCY_MS: ${{ inputs.latency_ms || '30' }}
+        run: python wan/run_windows.py toxiproxy-server.exe upstream/bin/Release/net10.0-windows/FTPDX.exe upstream-ffftp/Release/x64/ffftp.exe
       - name: Validate and render standalone GUI report
         if: always()
         shell: pwsh
@@ -89,28 +98,54 @@ jobs:
           name: wan-windows-evidence
           path: evidence-wan/
           retention-days: 90
- }
-          if (@($line).Count -ne 1) { throw 'Exact release checksum missing' }
-          $want=($line -split '\s+')[0]
-          $actual=(Get-FileHash toxiproxy-server.exe -Algorithm SHA256).Hash
-          if ($actual -ne $want) { throw 'Toxiproxy checksum mismatch' }
-          $actual | Out-File evidence-wan/toxiproxy-binary.sha256.txt
-      - name: Calibrate both channels and run actual GUI comparison
-        env:
-          BENCHMARK_LATENCY_MS: ${{ inputs.latency_ms || '30' }}
-        run: python wan/run_windows.py toxiproxy-server.exe upstream/bin/Release/net10.0-windows/FTPDX.exe upstream-ffftp/Release/x64/ffftp.exe
-      - name: Validate and render standalone GUI report
-        if: always()
-        shell: pwsh
-        run: |
-          New-Item -ItemType Directory -Force evidence-wan | Out-Null
-          python tools/gui_report.py evidence-wan FTPDX FFFTP
-          $code = $LASTEXITCODE
-          Get-Content evidence-wan/REPORT.md | Add-Content $env:GITHUB_STEP_SUMMARY
-          exit $code
-      - uses: actions/upload-artifact@v4
-        if: always()
+
+  publish:
+    needs: same-runner
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    concurrency:
+      group: wan-report-publication
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@v4
         with:
-          name: source-built-windows-gui-evidence
-          path: evidence-wan/
-          retention-days: 90
+          ref: main
+      - uses: actions/download-artifact@v4
+        with:
+          name: wan-windows-evidence
+          path: evidence-wan
+      - name: Revalidate and publish only qualified stream latency comparison
+        env:
+          RUN_ID: ${{ github.run_id }}
+          RUN_SHA: ${{ github.sha }}
+        run: |
+          set -euo pipefail
+          python3 wan/report.py evidence-wan
+          python3 - <<'PY'
+          import json,os
+          from pathlib import Path
+          e=json.loads(Path("evidence-wan/environment.json").read_text())
+          assert str(e["run"])==os.environ["RUN_ID"] and e["commit"]==os.environ["RUN_SHA"]
+          PY
+          key="windows-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
+          target="results/wan/$key"
+          mkdir -p "$target"
+          for f in REPORT.md summary.json eligibility.json index.html upload.svg download.svg results.json environment.json manifest.json calibration-before.json calibration-after.json calibration-ftp.json proxy-config.json; do
+            cp "evidence-wan/$f" "$target/$f"
+          done
+          mv "$target/REPORT.md" "$target/README.md"
+          printf '\n[Full Actions evidence](https://github.com/%s/actions/runs/%s)\n' "$GITHUB_REPOSITORY" "$GITHUB_RUN_ID" >> "$target/README.md"
+          python3 - <<'PY'
+          from pathlib import Path
+          p=Path("results/wan/README.md")
+          lines=["# WAN v0.5 / TCP stream latency comparisons","","Separate from direct loopback and packet RTT tests. All reported profiles are calibrated; each run is its own same-runner GUI cohort.",""]
+          for d in sorted(p.parent.iterdir(),reverse=True):
+              if d.is_dir() and (d/"README.md").exists(): lines.append(f"- [{d.name}]({d.name}/README.md)")
+          p.write_text("\n".join(lines)+"\n",encoding="utf-8")
+          PY
+          git config user.name github-actions[bot]
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add results/wan
+          git commit -m "Publish qualified WAN GUI graphs: $key"
+          git push origin HEAD:main

@@ -16,6 +16,9 @@ Both source-built desktop GUIs completed all 20 scored trials with exact 525-fil
 
 ## Resources
 
+- [WAN v0.5 method and calibration](docs/wan-v0.5.md)
+- [WAN GUI results](results/wan/README.md)
+
 - [GUI validation status / GUI検証結果](results/gui-validation/README.md)
 
 - [Benchmark methodology](docs/methodology.md)

@@ -19,7 +19,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           repository: salessystem-inc/ftpdx
-          ref: b909200b199aaf571b9f6c3cc36029317c54b458
+          ref: 14801340834c4c613c2d8e095e52c9e41c107231
           path: upstream
           persist-credentials: false
       - uses: actions/checkout@v4

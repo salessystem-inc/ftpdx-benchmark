@@ -11,3 +11,7 @@ Profiles: 0, 1, 10, 30, 50, 100, 200 ms added bidirectional stream delay. At 1 m
 [Windows workflow](https://github.com/salessystem-inc/ftpdx-benchmark/actions/workflows/wan-windows.yml)
 
 The initial push dispatches the 30 ms profile. Other profiles are selectable in workflow_dispatch. The Windows runner must actually support the two distinct loopback bindings and calibrated timing; failure is a fixture failure, not client performance. Linux packet-level calibration is separate. macOS/WinDivert and other GUI products are not yet validated.
+
+## Linux packet calibration
+
+[NetEm workflow](https://github.com/salessystem-inc/ftpdx-benchmark/actions/workflows/wan-linux-calibration.yml): two isolated namespaces, symmetric delay and measured ICMP RTT for all seven profiles. Calibration only; no GUI transfer speed results. No global runner interface modifications. Windows reports use the separate [WAN results index](../results/wan/README.md).
