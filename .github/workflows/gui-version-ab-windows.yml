@@ -6,7 +6,7 @@ on:
         description: Exact released FTPDX candidate commit SHA (40 lowercase hex digits)
         required: true
         type: string
-        default: '15737b23f8c2de0332ba53ed0d219a5847c27887'
+        default: '738ec0486cdcc4f51aadb77df403e3a47b092de3'
   push:
     branches: [main]
     paths: ['.github/workflows/gui-version-ab-windows.yml']
@@ -15,7 +15,7 @@ permissions:
 env:
   PYTHONUTF8: '1'
   BASELINE_SHA: '14801340834c4c613c2d8e095e52c9e41c107231'
-  CANDIDATE_SHA: ${{ inputs.candidate_sha || '15737b23f8c2de0332ba53ed0d219a5847c27887' }}
+  CANDIDATE_SHA: ${{ inputs.candidate_sha || '738ec0486cdcc4f51aadb77df403e3a47b092de3' }}
 jobs:
   compare:
     runs-on: windows-2022
