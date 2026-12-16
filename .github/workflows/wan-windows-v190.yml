@@ -1,0 +1,101 @@
+name: WAN Windows FTPDX v1.9.0 vs FFFTP (30 ms)
+on:
+  workflow_dispatch:
+    inputs:
+      latency_ms:
+        description: Added bidirectional TCP stream latency in ms (not packet RTT)
+        type: choice
+        required: true
+        default: '30'
+        options: ['0','1','10','30','50','100','200']
+  push:
+    branches: [main]
+    paths: ['.github/workflows/wan-windows-v190.yml']
+env:
+  PYTHONUTF8: '1'
+permissions:
+  contents: read
+jobs:
+  same-runner:
+    runs-on: windows-2022
+    timeout-minutes: 300
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: salessystem-inc/ftpdx
+          ref: 738ec0486cdcc4f51aadb77df403e3a47b092de3
+          path: upstream
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: ffftp/ffftp
+          ref: c0347d1d6cdeccc4a58d7b0600488a456bacb4d3
+          path: upstream-ffftp
+          submodules: recursive
+          persist-credentials: false
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '10.0.x'
+      - uses: microsoft/setup-msbuild@v2
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Build both actual Windows desktop executables
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory evidence-wan | Out-Null
+          git -C upstream rev-parse HEAD | Out-File evidence-wan/ftpdx-source.txt
+          git -C upstream-ffftp rev-parse HEAD | Out-File evidence-wan/ffftp-source.txt
+          git -C upstream-ffftp submodule status --recursive | Out-File evidence-wan/ffftp-submodules.txt
+          dotnet build upstream/FTPDX.csproj -c Release 2>&1 | Tee-Object evidence-wan/ftpdx-build.log
+          if ($LASTEXITCODE -ne 0) { throw 'FTPDX build failed' }
+          msbuild upstream-ffftp/ffftp.vcxproj /p:Configuration=Release /p:Platform=x64 /m 2>&1 | Tee-Object evidence-wan/ffftp-build.log
+          if ($LASTEXITCODE -ne 0) {
+            # Retry the unchanged public source with MSVC's compatibility mode.
+            # Preserve both logs and the exact compiler flag; no source edits.
+            $env:_CL_ = '/permissive'
+            '/permissive (FFFTP compatibility retry)' | Out-File evidence-wan/ffftp-compiler-mode.txt
+            msbuild upstream-ffftp/ffftp.vcxproj /t:Rebuild /p:Configuration=Release /p:Platform=x64 /p:ConformanceMode=false /m 2>&1 | Tee-Object evidence-wan/ffftp-compat-build.log
+            if ($LASTEXITCODE -ne 0) { throw 'FFFTP build failed in both compiler modes' }
+            Remove-Item Env:_CL_
+          }
+          git -C upstream-ffftp diff --exit-code
+          if ($LASTEXITCODE -ne 0) { throw 'FFFTP tracked source changed' }
+          Get-FileHash upstream/bin/Release/net10.0-windows/FTPDX.exe, upstream-ffftp/Release/x64/ffftp.exe | Format-List | Out-File evidence-wan/binaries.sha256.txt
+      - name: Install isolated fixture and GUI automation
+        run: python -m pip install pyftpdlib==2.0.1 pywinauto==0.6.9 pillow==11.3.0
+      - name: Acquire Toxiproxy v2.12.0 and verify release checksum
+        shell: pwsh
+        run: |
+          $base='https://github.com/Shopify/toxiproxy/releases/download/v2.12.0'
+          Invoke-WebRequest "$base/checksums.txt" -OutFile evidence-wan/toxiproxy-checksums.txt
+          Invoke-WebRequest "$base/toxiproxy-server-windows-amd64.exe" -OutFile toxiproxy-server.exe
+          $line=Get-Content evidence-wan/toxiproxy-checksums.txt | Where-Object { $_ -match '^[a-fA-F0-9]{64}\s+\*?toxiproxy-server-windows-amd64\.exe$' }
+          if (@($line).Count -ne 1) { throw 'Exact release checksum missing' }
+          $want=($line -split '\s+')[0]
+          $actual=(Get-FileHash toxiproxy-server.exe -Algorithm SHA256).Hash
+          if ($actual -ne $want) { throw 'Toxiproxy checksum mismatch' }
+          $actual | Out-File evidence-wan/toxiproxy-binary.sha256.txt
+      - name: Calibrate both channels and run actual GUI comparison
+        env:
+          BENCHMARK_LATENCY_MS: ${{ inputs.latency_ms || '30' }}
+        run: python wan/run_windows.py toxiproxy-server.exe upstream/bin/Release/net10.0-windows/FTPDX.exe upstream-ffftp/Release/x64/ffftp.exe
+      - name: Validate and render standalone GUI report
+        if: always()
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force evidence-wan | Out-Null
+          python wan/report.py evidence-wan
+          $code = $LASTEXITCODE
+          Get-Content evidence-wan/REPORT.md | Add-Content $env:GITHUB_STEP_SUMMARY
+          exit $code
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: wan-windows-v190-evidence
+          path: evidence-wan/
+          retention-days: 90
+
