@@ -11,7 +11,7 @@ from pathlib import Path
 
 from publish_four_client import qualify, read, require, replace_homepage, TOP_START, TOP_END, CLIENTS
 ROOT=Path(__file__).resolve().parents[1]
-HARNESS="0e8e3c7a253c6dc9d84aceac27102ed1d09ccf0f"
+HARNESS="b6e85117e159694e5872e78ecb29f13a892e9265"
 PORTS={40121,*range(41000,41064)}
 
 def calibration(ev,target):
