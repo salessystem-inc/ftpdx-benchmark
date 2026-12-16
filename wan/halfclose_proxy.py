@@ -6,24 +6,32 @@ Each received chunk is scheduled against its own arrival time.
 import asyncio
 import os
 import sys
+import time
 from pathlib import Path
 
 PORTS=(40121,*range(41000,41064))
 CHUNK=65536
 QUEUE=64
 
+async def wait_until_due(due):
+    # Event loops may wake a timer early, particularly on Windows. Use the
+    # high-resolution performance counter for actual release deadlines.
+    while True:
+        remaining=due-time.perf_counter()
+        if remaining<=0:return
+        await asyncio.sleep(remaining)
+
 async def delayed_copy(reader,writer,delay):
     q=asyncio.Queue(maxsize=QUEUE)
-    loop=asyncio.get_running_loop()
     async def receive():
         while True:
             data=await reader.read(CHUNK)
-            await q.put((loop.time()+delay,data))
+            await q.put((time.perf_counter()+delay,data))
             if not data:return
     async def send():
         while True:
             due,data=await q.get()
-            await asyncio.sleep(max(0,due-loop.time()))
+            await wait_until_due(due)
             if not data:
                 # Flush the scheduled payload before forwarding FIN. The reverse
                 # direction remains alive until it independently receives EOF.
@@ -104,4 +112,26 @@ if __name__=="__main__":
         raise SystemExit("Isolated Windows Actions fixture only")
     target=int(sys.argv[1])
     if target not in (10,30,50,100,200):raise SystemExit("Invalid delay")
-    asyncio.run(serve(target,Path(sys.argv[2])))
+    # Windows 2022 / Python 3.12: the default monotonic clock can be much
+    # coarser than perf_counter. Match the event-loop clock to our deadlines
+    # and request 1 ms timer resolution for this relay process only.
+    import ctypes
+    class PrecisionLoop(asyncio.ProactorEventLoop):
+        def __init__(self):
+            super().__init__()
+            self._clock_resolution=time.get_clock_info("perf_counter").resolution
+        def time(self):
+            return time.perf_counter()
+    mm=ctypes.WinDLL("winmm")
+    mm.timeBeginPeriod.argtypes=[ctypes.c_uint]
+    mm.timeBeginPeriod.restype=ctypes.c_uint
+    mm.timeEndPeriod.argtypes=[ctypes.c_uint]
+    mm.timeEndPeriod.restype=ctypes.c_uint
+    if mm.timeBeginPeriod(1)!=0:
+        raise SystemExit("Cannot request 1 ms Windows timer resolution")
+    try:
+        print("Relay timing: perf_counter deadline, Proactor precision clock, 1 ms timer request",flush=True)
+        with asyncio.Runner(loop_factory=PrecisionLoop) as runner:
+            runner.run(serve(target,Path(sys.argv[2])))
+    finally:
+        mm.timeEndPeriod(1)
