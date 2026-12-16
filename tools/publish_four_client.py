@@ -25,10 +25,10 @@ def read(p):
 def require(ok,message):
     if not ok:raise ValueError(message)
 
-def qualify(ev,run,sha):
+def qualify(ev,run,sha,*,network_profile="direct loopback",target=0,allowed_harnesses=None):
     env=read(ev/"environment.json")
-    require(sha in (HARNESS,ACTIVE_HARNESS) and str(env["run"])==run and env["commit"]==sha,"unexpected run/commit")
-    require(env["network_profile"]=="direct loopback" and env["target_added_latency_ms"]==0,"unexpected network")
+    require(sha in ((HARNESS,ACTIVE_HARNESS) if allowed_harnesses is None else allowed_harnesses) and str(env["run"])==run and env["commit"]==sha,"unexpected run/commit")
+    require(env["network_profile"]==network_profile and env["target_added_latency_ms"]==target,"unexpected network")
     for name,revision in REVISIONS.items():
         require((ev/name).read_text(encoding="utf-8-sig").strip()==revision,"source mismatch")
     provenance=read(ev/"provenance.json")
@@ -138,7 +138,7 @@ def main():
         for client in CLIENTS:
             require(">"+client+"</text>" in svg,"missing chart client")
         chart.write_text(svg.replace(">FileZilla</text>",">FileZilla Client</text>").replace(">FTPDX</text>",">FTPDX v1.9.0</text>"),encoding="utf-8")
-    update_homepages(ROOT,dest,run)
+    # Direct loopback is an archived engineering comparison, never a headline.
     root=dest.parent
     (root/"README.md").write_text("# Qualified four-client comparisons\n\n"+ "\n".join(f"- [{p.name}]({p.name}/README.md)" for p in sorted(root.iterdir(),reverse=True) if p.is_dir() and (p/"README.md").exists())+"\n",encoding="utf-8")
 if __name__=="__main__":main()
