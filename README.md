@@ -8,6 +8,12 @@ An open, reproducible comparison project commissioned by the FTPDX developer and
 
 Every FTPDX release-performance review accounts for [WinSCP](https://winscp.net/eng/index.php), [FFFTP](https://github.com/ffftp/ffftp), and [FileZilla Client](https://filezilla-project.org/). Missing or unqualified results remain explicit; historical measurements from other runners are not substitutes. [Comparison policy and qualification status](docs/competitor-comparison.md).
 
+### Latest qualification checkpoint
+
+- [Four-client same-runner measurement](https://github.com/salessystem-inc/ftpdx-benchmark/actions/runs/49757085090): running, no qualified ranking yet.
+- [WAN results and calibration evidence](docs/wan-v0.5-followup.md): six qualified conditions through 100 ms for the fixed v1.8.1 cohort. At 100 ms, upload 3.26x and download 4.68x vs FFFTP within the same runner. 200 ms running.
+
+
 ## v1.9.0 — Case B, 5,000-file verified comparison
 
 ![Upload](results/scaled/windows-49747063784-B-checkpoint/upload.svg)
