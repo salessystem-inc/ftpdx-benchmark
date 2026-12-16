@@ -22,7 +22,7 @@ Every FTPDX release-performance review accounts for [WinSCP](https://winscp.net/
 
 ### Latest qualification checkpoint
 
-- [Four-client comparison and qualification status](results/four-client/README.md): Only qualified WAN-emulated comparisons qualify for headline placement.
+- [Qualified four-client WAN results](results/four-client-wan/README.md): 30 ms cohort automatically published. [10/50/100/200 ms additional matrix](https://github.com/salessystem-inc/ftpdx-benchmark/actions/runs/49867555328). [Direct-loopback engineering archive](results/four-client/README.md) retained separately.
 - [WAN results and calibration evidence](results/wan/matrix-windows-49742457320-1/README.md): six qualified v1.8.1 conditions through 200 ms (30 ms is a [separate cohort](results/wan/windows-49720386854-1/README.md)). At 200 ms, upload 3.77x and download 5.52x vs FFFTP within the same runner.
 
 
