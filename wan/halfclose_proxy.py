@@ -63,14 +63,30 @@ async def relay(reader,writer,host,port,up,down):
                 try:await asyncio.wait_for(w.wait_closed(),3)
                 except (OSError,asyncio.TimeoutError):pass
 
+def tracked_handler(active,host,port,up,down):
+    # asyncio's task registry uses weak references. Hold each connection task
+    # until both directions finish, including when no socket data is in flight.
+    def accepted(reader,writer):
+        task=asyncio.create_task(relay(reader,writer,host,port,up,down))
+        active.add(task)
+        def completed(t):
+            active.discard(t)
+            if not t.cancelled():
+                exc=t.exception()
+                if exc is not None:
+                    print(f"relay {port} task: {type(exc).__name__}",flush=True)
+        task.add_done_callback(completed)
+    return accepted
+
 async def serve(target,ready):
     servers=[]
+    active=set()
     up=target//2/1000
     down=(target-target//2)/1000
     try:
         for port in PORTS:
             server=await asyncio.start_server(
-                lambda r,w,p=port: relay(r,w,"127.0.0.2",p,up,down),
+                tracked_handler(active,"127.0.0.2",port,up,down),
                 "127.0.0.1",port)
             servers.append(server)
         ready.write_text("ready",encoding="utf-8")
@@ -79,6 +95,9 @@ async def serve(target,ready):
     finally:
         for s in servers:s.close()
         await asyncio.gather(*(s.wait_closed() for s in servers))
+        pending=list(active)
+        for task in pending:task.cancel()
+        if pending:await asyncio.gather(*pending,return_exceptions=True)
 
 if __name__=="__main__":
     if os.name!="nt" or os.environ.get("GITHUB_ACTIONS")!="true":
