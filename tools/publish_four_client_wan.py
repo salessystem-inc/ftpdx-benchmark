@@ -1,5 +1,6 @@
 """Publish only a fully validated four-client WAN latency cohort."""
 import json
+import hashlib
 import math
 import os
 import shutil
@@ -25,6 +26,20 @@ def calibration(ev,target):
     require(smoke["qualified"] is True and smoke["target"]==target and bool(smoke["passive_ports_observed"]) and set(smoke["passive_ports_observed"])<=PORTS-{40121},"FTP calibration failed")
     return medians
 
+def stress_gate(ev,target):
+    cfg=read(ev/"relay-config.json")
+    require(cfg["profile"]=="TCP stream latency via half-close relay" and cfg["target"]==target and len(cfg["ports"])==65 and set(cfg["ports"])==PORTS and cfg["upstream_ms"]==target//2 and cfg["downstream_ms"]==target-target//2,"relay config mismatch")
+    s=read(ev/"calibration-stress.json")
+    require(s["qualified"] is True and s["target"]==target and s["sessions"]==2 and s["files"]==80 and len(s["records"])==80,"incomplete half-close stress qualification")
+    expected={}
+    for i in range(2):
+        for j in range(40):
+            name=f"worker-{i}-{j}.bin"
+            n=34286 if j%2 else 34285
+            expected[name]=(n,hashlib.sha256(hashlib.shake_256(name.encode()).digest(n)).hexdigest())
+    require({r["file"] for r in s["records"]}==set(expected),"stress file identity mismatch")
+    require(all((r["bytes"],r["sha256"])==expected[r["file"]] and r["port"] in PORTS-{40121} for r in s["records"]),"stress content mismatch")
+
 def main():
     ev=Path(sys.argv[1])
     run,sha,attempt=(os.environ[k] for k in ("SOURCE_RUN","SOURCE_SHA","SOURCE_ATTEMPT"))
@@ -32,12 +47,13 @@ def main():
     target=read(ev/"environment.json")["target_added_latency_ms"]
     require(target in (10,30,50,100,200),"non-WAN profile")
     medians=calibration(ev,target)
-    provenance,checks=qualify(ev,run,sha,network_profile="TCP stream latency via Toxiproxy",target=target,allowed_harnesses=(HARNESS,))
-    subprocess.run([sys.executable,str(ROOT/"wan/report_four_client.py"),str(ev)],check=True)
+    stress_gate(ev,target)
+    provenance,checks=qualify(ev,run,sha,network_profile="TCP stream latency via half-close relay",target=target,allowed_harnesses=(HARNESS,))
+    subprocess.run([sys.executable,str(ROOT/"wan/report_four_client_v2.py"),str(ev)],check=True)
     require(read(ev/"eligibility.json")["eligible"] is True,"WAN gate failed")
     dest=ROOT/"results/four-client-wan"/f"windows-{run}-{attempt}"
     dest.mkdir(parents=True,exist_ok=False)
-    for n in ("REPORT.md","summary.json","eligibility.json","environment.json","results.json","manifest.json","upload.svg","download.svg","index.html","provenance.json","ftpdx-source.txt","ffftp-source.txt","binaries.sha256.txt","calibration-before.json","calibration-after.json","calibration-ftp.json","proxy-config.json","toxiproxy-binary.sha256.txt"):
+    for n in ("REPORT.md","summary.json","eligibility.json","environment.json","results.json","manifest.json","upload.svg","download.svg","index.html","provenance.json","ftpdx-source.txt","ffftp-source.txt","binaries.sha256.txt","calibration-before.json","calibration-after.json","calibration-ftp.json","relay-config.json","calibration-stress.json"):
         shutil.copy2(ev/n,dest/("README.md" if n=="REPORT.md" else n))
     (dest/"manifest-evidence-sha256.json").write_text(json.dumps(checks,indent=2),encoding="utf-8")
     for n in ("upload.svg","download.svg"):
