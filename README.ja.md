@@ -4,6 +4,16 @@
 
 FTPDX開発元の依頼によりAI支援で設計した公開比較検証プロジェクトです。第三者機関の認証やOpenAIによる推奨ではありません。
 
+## WAN v0.5 — Windows・追加TCPストリーム遅延30msの正式比較
+
+[正式比較グラフ・レポート](results/wan/windows-49720386854-1/README.md) ／ [Actions実測証跡](https://github.com/salessystem-inc/ftpdx-benchmark/actions/runs/49720386854)
+
+![WANアップロード](results/wan/windows-49720386854-1/upload.svg)
+
+![WANダウンロード](results/wan/windows-49720386854-1/download.svg)
+
+FTPDX v1.8.1とFFFTPの同一Windows runner比較。525ファイル・18MB、各方向各製品5回、正式20試行全件検証成功。アップロード36.937秒対87.038秒（FTPDX約2.36倍）、ダウンロード18.869秒対64.408秒（約3.41倍）。ToxiproxyによるTCPストリーム遅延の校正済み再現であり、パケットRTT・実回線速度や普遍的な順位ではありません。通常環境ではFFFTPがアップロードで優位だった測定も保持します。[追加の通常環境測定](results/gui/windows-49720386808-1/README.md) ／ [アップロード性能改善の技術調査](docs/upload-performance-next.md)
+
 ## 最新の正式GUI比較 — Windows、FTPDX v1.8.1
 
 [実測グラフ・詳細レポート](results/gui/windows-49719124467-1/README.md) ／ [Actions実測証跡](https://github.com/salessystem-inc/ftpdx-benchmark/actions/runs/49719124467)
