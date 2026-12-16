@@ -47,3 +47,20 @@ Linux corrected direct loopback run [49744142109](https://github.com/salessystem
 | 50 ms | 50.302 (50.283–50.683) | 140.832 (140.777–140.937) | 26.145 (26.130–26.353) | 103.961 (103.641–104.150) |
 
 FTPDX v1.8.1 upload 2.800x and download 3.976x FFFTP within this cohort. Before/after median added stream echo delay 51.1050/51.1728 ms; all 65 ports qualified both times. All 4 preflights and 20 scored attempts verified. Original ZIP [artifact 16976123025](https://github.com/salessystem-inc/ftpdx-benchmark/actions/runs/49742457320/artifacts/16976123025) SHA-256 `801153ec08ac87cf6c4387536c4128d5c5c928c78815603f6cd69c1530798172` matched metadata; CRC passed; all 24 actual manifest records equal the 525-file, 18,000,000-byte expected manifest (paths, bytes and hashes). Windows Server 2022, Intel64 Family 6 Model 106 Stepping 6, 4 logical CPUs; source FTPDX `14801340834c4c613c2d8e095e52c9e41c107231`, FFFTP `c0347d1d6cdeccc4a58d7b0600488a456bacb4d3`, harness `d5a429c72d4aa845334ba8297178cb3ade0ffeb8`. [Matrix run](https://github.com/salessystem-inc/ftpdx-benchmark/actions/runs/49742457320) still executing 100/200 ms. Not a packet RTT or Internet speed claim. This is the old fixed-version matrix, not a v1.9.0 measurement. The separate [v1.9.0 30 ms report](../results/wan/windows-49744823044-1/README.md) remains unchanged.
+
+## Verified 100 ms cohort — 2026-12-16
+
+| Target | FTPDX v1.8.1 upload median (min–max) s | FFFTP upload median (min–max) s | FTPDX download median (min–max) s | FFFTP download median (min–max) s |
+|---:|---:|---:|---:|---:|
+| 100 ms | 84.900 (84.107–86.378) | 276.556 (276.343–276.622) | 43.533 (43.439–44.024) | 203.736 (203.621–203.850) |
+
+FTPDX v1.8.1 upload 3.257x and download 4.680x FFFTP within this cohort. All 4 preflight and 20 scored trials verified. Before/after median added TCP stream echo delay 101.1903/101.1361 ms; all 65 ports qualified both times. Downloaded [artifact 16977649711](https://github.com/salessystem-inc/ftpdx-benchmark/actions/runs/49742457320/artifacts/16977649711) SHA-256 `76f239e7fa9c2b6f8aeb8469229145e5888321bf34d6ddbe2fda6afec900c8da` matches metadata, CRC passed, all 24 actual manifests equal expected 525 paths, sizes and SHA-256 values. Windows Server 2022, AMD64 Family 25 Model 1 Stepping 1, 4 logical CPUs; FTPDX `14801340834c4c613c2d8e095e52c9e41c107231`, FFFTP `c0347d1d6cdeccc4a58d7b0600488a456bacb4d3`, harness `d5a429c72d4aa845334ba8297178cb3ade0ffeb8`. This is the fixed v1.8.1 matrix, not v1.9.0. Added stream delay is not packet RTT; no real Internet or universal ranking claim.
+
+All scored GUI seconds (within each group, execution order):
+
+- FTPDX upload: 84.107216, 86.377557, 84.899908, 84.939531, 84.132975
+- FTPDX download: 43.474997, 44.024156, 43.439179, 43.532760, 43.702135
+- FFFTP upload: 276.556446, 276.600687, 276.342600, 276.622250, 276.496190
+- FFFTP download: 203.850011, 203.736090, 203.745291, 203.695295, 203.621296
+
+Six of seven latency cohorts qualified; 200 ms remains in progress at this checkpoint. [Matrix run](https://github.com/salessystem-inc/ftpdx-benchmark/actions/runs/49742457320).
