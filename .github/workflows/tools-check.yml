@@ -23,5 +23,5 @@ jobs:
       - run: python -m unittest discover -s tests -v
       - name: Check shell automation syntax
         if: runner.os != 'Windows'
-        run: bash -n gui/launch-macos.sh && bash -n gui/preflight-linux.sh && bash -n wan/netem-calibrate.sh
+        run: bash -n gui/launch-macos.sh && bash -n gui/preflight-linux.sh && bash -n wan/netem-calibrate.sh && bash -n wan/netem_gui.sh && bash -n wan/reliability_calibrate.sh
       - run: python tools/summarize.py results/runs.csv

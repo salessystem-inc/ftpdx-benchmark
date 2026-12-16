@@ -1,0 +1,28 @@
+name: v0.6 reliability network calibration (not product benchmark)
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['wan/reliability_calibrate.sh','wan/reliability_report.py','.github/workflows/reliability-calibration.yml']
+permissions:
+  contents: read
+jobs:
+  calibrate:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: sudo apt-get update && sudo DEBIAN_FRONTEND=noninteractive apt-get install -y iproute2 iputils-ping iperf3
+      - name: Measure private link conditions
+        run: bash wan/reliability_calibrate.sh
+      - name: Display actual calibration report
+        if: always()
+        run: if test -f evidence-reliability-calibration/REPORT.md; then cat evidence-reliability-calibration/REPORT.md >> "$GITHUB_STEP_SUMMARY"; fi
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: reliability-network-calibration
+          path: evidence-reliability-calibration/
+          retention-days: 90

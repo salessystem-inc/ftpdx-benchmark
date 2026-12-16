@@ -28,6 +28,7 @@ FTPDX開発元の依頼によりAI支援で設計した公開比較検証プロ�
 
 - [WAN v0.5通信遅延再現・校正](docs/wan-v0.5.md)
 - [WAN実測結果](results/wan/README.md)
+- [v0.6安定性試験の校正](docs/reliability-v0.6.md)
 
 - [GUI validation status / GUI検証結果](results/gui-validation/README.md)
 - [比較基準](docs/methodology.md)
