@@ -39,7 +39,29 @@ jobs:
             $version = (Get-Item $item.Value).VersionInfo.ProductVersion
             $rows += [pscustomobject]@{client=$item.Key;version=$version;path=$item.Value;sha256=(Get-FileHash $item.Value -Algorithm SHA256).Hash;signature=[string]$sig.Status;signer=$sig.SignerCertificate.Subject;distribution='pinned Chocolatey package, not independent source build'}
             ConvertTo-Json -InputObject @($rows) -Depth 4 | Out-File evidence-competitors/provenance.json -Encoding utf8
-            if ($version -notmatch ('^'+[regex]::Escape($versions[$item.Key])+'(\.|$)')) { throw "Version mismatch: $($item.Key)" }
+            # PE resources may use comma-separated version components (FileZilla).
+            $normalized = $version.Trim() -replace '\s*,\s*','.'
+            if ($normalized -notmatch ('^'+[regex]::Escape($versions[$item.Key])+'(?:\.0)?
+            if ($sig.Status -ne 'Valid') { throw "Signature not valid: $($item.Key)" }
+          }
+          "WINSCP_EXE=$($products.WinSCP)" | Add-Content $env:GITHUB_ENV
+          "FILEZILLA_EXE=$($products.FileZilla)" | Add-Content $env:GITHUB_ENV
+      - name: Install isolated fixture and GUI automation
+        run: python -m pip install pyftpdlib==2.0.1 pywinauto==0.6.9 pillow==11.3.0
+      - name: Actual GUI adapter preflight and manifest checks
+        shell: pwsh
+        run: |
+          python -m py_compile gui/windows_competitor_preflight.py
+          if ($LASTEXITCODE -ne 0) { throw 'Syntax failed' }
+          python gui/windows_competitor_preflight.py "$env:WINSCP_EXE" "$env:FILEZILLA_EXE"
+          exit $LASTEXITCODE
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: windows-competitor-adapter-evidence
+          path: evidence-competitors/
+          retention-days: 90
+)) { throw "Version mismatch: $($item.Key)" }
             if ($sig.Status -ne 'Valid') { throw "Signature not valid: $($item.Key)" }
           }
           "WINSCP_EXE=$($products.WinSCP)" | Add-Content $env:GITHUB_ENV
