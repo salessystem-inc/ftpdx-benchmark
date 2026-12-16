@@ -4,6 +4,20 @@
 
 An open, reproducible comparison project commissioned by the FTPDX developer and designed with AI assistance. Not independent certification or an endorsement by OpenAI.
 
+<!-- four-client-latest:start -->
+## Latest four-client speed comparison — Windows
+
+FTPDX v1.9.0, WinSCP 6.7.2, FFFTP (pinned source), and FileZilla Client 3.72.1. Same Windows runner, 525 files / 18 MB, direct loopback FTP. Median of five per client/direction; shorter is better. All 8 preflights and 40 scored trials verified.
+
+![Upload — four clients](results/four-client/windows-49759601032-1/upload.svg)
+
+![Download — four clients](results/four-client/windows-49759601032-1/download.svg)
+
+FTPDX/FFFTP are source builds; WinSCP/FileZilla Client are signature-validated distribution builds. Not a claim about Internet speeds or all conditions.
+
+[Full results and evidence](results/four-client/windows-49759601032-1/README.md) · [Actions measurement](https://github.com/salessystem-inc/ftpdx-benchmark/actions/runs/49759601032)
+<!-- four-client-latest:end -->
+
 ## Fixed competitor coverage
 
 Every FTPDX release-performance review accounts for [WinSCP](https://winscp.net/eng/index.php), [FFFTP](https://github.com/ffftp/ffftp), and [FileZilla Client](https://filezilla-project.org/). Missing or unqualified results remain explicit; historical measurements from other runners are not substitutes. [Comparison policy and qualification status](docs/competitor-comparison.md).

@@ -4,6 +4,20 @@
 
 FTPDX開発元の依頼によりAI支援で設計した公開比較検証プロジェクトです。第三者機関の認証やOpenAIによる推奨ではありません。
 
+<!-- four-client-latest:start -->
+## 最新の4製品速度比較 — Windows
+
+FTPDX v1.9.0・WinSCP 6.7.2・FFFTP（固定ソース）・FileZilla Client 3.72.1。同一Windows Runner、525ファイル・18MB、直接ループバックFTP。各製品・各方向5回の中央値。短いほど高速。事前8試行・正式40試行の全件検証成立。
+
+![Upload — four clients](results/four-client/windows-49759601032-1/upload.svg)
+
+![Download — four clients](results/four-client/windows-49759601032-1/download.svg)
+
+FTPDX・FFFTPはソースビルド、WinSCP・FileZilla Clientは署名検証済み配布版。実回線や全条件での速度を保証しません。
+
+[詳細・全試行・証跡](results/four-client/windows-49759601032-1/README.md) ／ [Actions実測](https://github.com/salessystem-inc/ftpdx-benchmark/actions/runs/49759601032)
+<!-- four-client-latest:end -->
+
 ## 固定比較対象
 
 今後の各バージョンの性能検証では [WinSCP](https://winscp.net/eng/index.php)・[FFFTP](https://github.com/ffftp/ffftp)・[FileZilla Client](https://filezilla-project.org/) を固定比較対象とします。未成立の測定は明示し、別Runnerの過去値で代用しません。[比較方針・現在の成立状況](docs/competitor-comparison.md)。
