@@ -1,0 +1,1172 @@
+[
+  {
+    "run_id": "preflight-upload-0-FTPDX-v1.8.1",
+    "client": "FTPDX-v1.8.1",
+    "engine_client": "FTPDX",
+    "direction": "upload",
+    "phase": "preflight",
+    "gui_marker_queries": [
+      {
+        "start_s": 66.54002889999998,
+        "end_s": 67.3815136,
+        "duration_s": 0.8414847000000236,
+        "marker_found": false
+      },
+      {
+        "start_s": 68.51201039999995,
+        "end_s": 69.3531016,
+        "duration_s": 0.8410912000000508,
+        "marker_found": false
+      },
+      {
+        "start_s": 70.37940869999994,
+        "end_s": 77.36950580000001,
+        "duration_s": 6.990097100000071,
+        "marker_found": true
+      }
+    ],
+    "path_scan_count": 157,
+    "path_scan_total_s": 52.23995909999991,
+    "seconds_data_ready": 66.53961050000004,
+    "seconds_gui_complete": 77.36950580000001,
+    "status": "verified_gui",
+    "reason": "",
+    "actions": [
+      "Actual FTPDX desktop, explicit plain FTP, selected source pane, native transfer button",
+      "Confirmed explicit upload to isolated fixture"
+    ],
+    "terminal_marker": "[127.0.0.1 (127.0.0.1)] アップロード完了: 成功 5,000 / スキップ 0 / 失敗 0 (所要時間: 01:05)",
+    "terminal_state_validated": true,
+    "ranking_eligible": false,
+    "source_commit": "14801340834c4c613c2d8e095e52c9e41c107231"
+  },
+  {
+    "run_id": "preflight-upload-0-FTPDX-v1.9.0",
+    "client": "FTPDX-v1.9.0",
+    "engine_client": "FTPDX",
+    "direction": "upload",
+    "phase": "preflight",
+    "gui_marker_queries": [
+      {
+        "start_s": 49.47259889999998,
+        "end_s": 50.29763460000004,
+        "duration_s": 0.8250357000000577,
+        "marker_found": false
+      },
+      {
+        "start_s": 51.40443809999999,
+        "end_s": 52.217630100000065,
+        "duration_s": 0.8131920000000719,
+        "marker_found": false
+      },
+      {
+        "start_s": 53.40861589999997,
+        "end_s": 60.10816,
+        "duration_s": 6.6995441000000255,
+        "marker_found": true
+      }
+    ],
+    "path_scan_count": 116,
+    "path_scan_total_s": 39.46035569999958,
+    "seconds_data_ready": 49.472216799999956,
+    "seconds_gui_complete": 60.10816,
+    "status": "verified_gui",
+    "reason": "",
+    "actions": [
+      "Actual FTPDX desktop, explicit plain FTP, selected source pane, native transfer button",
+      "Confirmed explicit upload to isolated fixture"
+    ],
+    "terminal_marker": "[127.0.0.1 (127.0.0.1)] アップロード完了: 成功 5,000 / スキップ 0 / 失敗 0 (所要時間: 00:47)",
+    "terminal_state_validated": true,
+    "ranking_eligible": false,
+    "source_commit": "738ec0486cdcc4f51aadb77df403e3a47b092de3"
+  },
+  {
+    "run_id": "preflight-upload-0-FFFTP",
+    "client": "FFFTP",
+    "engine_client": "FFFTP",
+    "direction": "upload",
+    "phase": "preflight",
+    "gui_marker_queries": [
+      {
+        "start_s": 71.55193459999998,
+        "end_s": 71.55279180000002,
+        "duration_s": 0.0008572000000413027,
+        "marker_found": true
+      }
+    ],
+    "path_scan_count": 175,
+    "path_scan_total_s": 53.907698000000096,
+    "seconds_data_ready": 71.55158429999994,
+    "seconds_gui_complete": 71.55279180000002,
+    "status": "verified_gui",
+    "reason": "",
+    "actions": [
+      "Actual FFFTP desktop, binary mode; remote path ready and transfer action enabled before timing"
+    ],
+    "terminal_marker": "Files in queue: 0",
+    "terminal_state_validated": true,
+    "ranking_eligible": false,
+    "source_commit": "c0347d1d6cdeccc4a58d7b0600488a456bacb4d3"
+  },
+  {
+    "run_id": "preflight-download-0-FTPDX-v1.8.1",
+    "client": "FTPDX-v1.8.1",
+    "engine_client": "FTPDX",
+    "direction": "download",
+    "phase": "preflight",
+    "gui_marker_queries": [
+      {
+        "start_s": 23.477480900000046,
+        "end_s": 30.090169700000047,
+        "duration_s": 6.612688800000001,
+        "marker_found": true
+      }
+    ],
+    "path_scan_count": 67,
+    "path_scan_total_s": 16.72841719999974,
+    "seconds_data_ready": 23.477111000000036,
+    "seconds_gui_complete": 30.090169700000047,
+    "status": "verified_gui",
+    "reason": "",
+    "actions": [
+      "Actual FTPDX desktop, explicit plain FTP, selected source pane, native transfer button"
+    ],
+    "terminal_marker": "[127.0.0.1 (127.0.0.1)] ダウンロード完了: 成功 5,000 / スキップ 0 / 失敗 0 (所要時間: 00:22)",
+    "terminal_state_validated": true,
+    "ranking_eligible": false,
+    "source_commit": "14801340834c4c613c2d8e095e52c9e41c107231"
+  },
+  {
+    "run_id": "preflight-download-0-FTPDX-v1.9.0",
+    "client": "FTPDX-v1.9.0",
+    "engine_client": "FTPDX",
+    "direction": "download",
+    "phase": "preflight",
+    "gui_marker_queries": [
+      {
+        "start_s": 24.405667600000015,
+        "end_s": 31.16974879999998,
+        "duration_s": 6.764081199999964,
+        "marker_found": true
+      }
+    ],
+    "path_scan_count": 68,
+    "path_scan_total_s": 17.556537899999853,
+    "seconds_data_ready": 24.405321800000024,
+    "seconds_gui_complete": 31.16974879999998,
+    "status": "verified_gui",
+    "reason": "",
+    "actions": [
+      "Actual FTPDX desktop, explicit plain FTP, selected source pane, native transfer button"
+    ],
+    "terminal_marker": "[127.0.0.1 (127.0.0.1)] ダウンロード完了: 成功 5,000 / スキップ 0 / 失敗 0 (所要時間: 00:22)",
+    "terminal_state_validated": true,
+    "ranking_eligible": false,
+    "source_commit": "738ec0486cdcc4f51aadb77df403e3a47b092de3"
+  },
+  {
+    "run_id": "preflight-download-0-FFFTP",
+    "client": "FFFTP",
+    "engine_client": "FFFTP",
+    "direction": "download",
+    "phase": "preflight",
+    "gui_marker_queries": [
+      {
+        "start_s": 58.99953990000006,
+        "end_s": 59.00032859999999,
+        "duration_s": 0.0007886999999300315,
+        "marker_found": true
+      }
+    ],
+    "path_scan_count": 177,
+    "path_scan_total_s": 41.14314509999997,
+    "seconds_data_ready": 58.99905669999998,
+    "seconds_gui_complete": 59.00032859999999,
+    "status": "verified_gui",
+    "reason": "",
+    "actions": [
+      "Actual FFFTP desktop, binary mode; remote path ready and transfer action enabled before timing"
+    ],
+    "terminal_marker": "Files in queue: 0",
+    "terminal_state_validated": true,
+    "ranking_eligible": false,
+    "source_commit": "c0347d1d6cdeccc4a58d7b0600488a456bacb4d3"
+  },
+  {
+    "run_id": "score-upload-1-FTPDX-v1.8.1",
+    "client": "FTPDX-v1.8.1",
+    "engine_client": "FTPDX",
+    "direction": "upload",
+    "phase": "scored",
+    "gui_marker_queries": [
+      {
+        "start_s": 64.04305520000003,
+        "end_s": 64.85919620000004,
+        "duration_s": 0.816141000000016,
+        "marker_found": false
+      },
+      {
+        "start_s": 65.97535010000001,
+        "end_s": 66.79016569999999,
+        "duration_s": 0.8148155999999744,
+        "marker_found": false
+      },
+      {
+        "start_s": 67.82897980000007,
+        "end_s": 74.58000230000005,
+        "duration_s": 6.751022499999976,
+        "marker_found": true
+      }
+    ],
+    "path_scan_count": 144,
+    "path_scan_total_s": 51.02796230000115,
+    "seconds_data_ready": 64.04264620000004,
+    "seconds_gui_complete": 74.58000230000005,
+    "status": "verified_gui",
+    "reason": "",
+    "actions": [
+      "Actual FTPDX desktop, explicit plain FTP, selected source pane, native transfer button",
+      "Confirmed explicit upload to isolated fixture"
+    ],
+    "terminal_marker": "[127.0.0.1 (127.0.0.1)] アップロード完了: 成功 5,000 / スキップ 0 / 失敗 0 (所要時間: 01:02)",
+    "terminal_state_validated": true,
+    "ranking_eligible": true,
+    "source_commit": "14801340834c4c613c2d8e095e52c9e41c107231"
+  },
+  {
+    "run_id": "score-upload-1-FTPDX-v1.9.0",
+    "client": "FTPDX-v1.9.0",
+    "engine_client": "FTPDX",
+    "direction": "upload",
+    "phase": "scored",
+    "gui_marker_queries": [
+      {
+        "start_s": 48.36742580000009,
+        "end_s": 49.30050179999989,
+        "duration_s": 0.9330759999998008,
+        "marker_found": false
+      },
+      {
+        "start_s": 50.4002023999999,
+        "end_s": 51.27582060000009,
+        "duration_s": 0.87561820000019,
+        "marker_found": false
+      },
+      {
+        "start_s": 52.36063319999994,
+        "end_s": 53.16998259999991,
+        "duration_s": 0.8093493999999737,
+        "marker_found": false
+      },
+      {
+        "start_s": 53.97590850000006,
+        "end_s": 60.63150769999993,
+        "duration_s": 6.65559919999987,
+        "marker_found": true
+      }
+    ],
+    "path_scan_count": 116,
+    "path_scan_total_s": 39.04711730000031,
+    "seconds_data_ready": 48.3670118,
+    "seconds_gui_complete": 60.63150769999993,
+    "status": "verified_gui",
+    "reason": "",
+    "actions": [
+      "Actual FTPDX desktop, explicit plain FTP, selected source pane, native transfer button",
+      "Confirmed explicit upload to isolated fixture"
+    ],
+    "terminal_marker": "[127.0.0.1 (127.0.0.1)] アップロード完了: 成功 5,000 / スキップ 0 / 失敗 0 (所要時間: 00:47)",
+    "terminal_state_validated": true,
+    "ranking_eligible": true,
+    "source_commit": "738ec0486cdcc4f51aadb77df403e3a47b092de3"
+  },
+  {
+    "run_id": "score-upload-1-FFFTP",
+    "client": "FFFTP",
+    "engine_client": "FFFTP",
+    "direction": "upload",
+    "phase": "scored",
+    "gui_marker_queries": [
+      {
+        "start_s": 70.34780350000005,
+        "end_s": 70.34868230000006,
+        "duration_s": 0.0008788000000095053,
+        "marker_found": true
+      }
+    ],
+    "path_scan_count": 174,
+    "path_scan_total_s": 52.80243949999954,
+    "seconds_data_ready": 70.34735620000015,
+    "seconds_gui_complete": 70.34868230000006,
+    "status": "verified_gui",
+    "reason": "",
+    "actions": [
+      "Actual FFFTP desktop, binary mode; remote path ready and transfer action enabled before timing"
+    ],
+    "terminal_marker": "Files in queue: 0",
+    "terminal_state_validated": true,
+    "ranking_eligible": true,
+    "source_commit": "c0347d1d6cdeccc4a58d7b0600488a456bacb4d3"
+  },
+  {
+    "run_id": "score-upload-2-FTPDX-v1.8.1",
+    "client": "FTPDX-v1.8.1",
+    "engine_client": "FTPDX",
+    "direction": "upload",
+    "phase": "scored",
+    "gui_marker_queries": [
+      {
+        "start_s": 63.65896399999997,
+        "end_s": 64.4977265,
+        "duration_s": 0.8387625000000298,
+        "marker_found": false
+      },
+      {
+        "start_s": 65.74547589999997,
+        "end_s": 66.60657420000007,
+        "duration_s": 0.8610983000000942,
+        "marker_found": false
+      },
+      {
+        "start_s": 67.74084749999997,
+        "end_s": 74.89079360000005,
+        "duration_s": 7.149946100000079,
+        "marker_found": true
+      }
+    ],
+    "path_scan_count": 146,
+    "path_scan_total_s": 50.69744669999932,
+    "seconds_data_ready": 63.65851939999993,
+    "seconds_gui_complete": 74.89079360000005,
+    "status": "verified_gui",
+    "reason": "",
+    "actions": [
+      "Actual FTPDX desktop, explicit plain FTP, selected source pane, native transfer button",
+      "Confirmed explicit upload to isolated fixture"
+    ],
+    "terminal_marker": "[127.0.0.1 (127.0.0.1)] アップロード完了: 成功 5,000 / スキップ 0 / 失敗 0 (所要時間: 01:02)",
+    "terminal_state_validated": true,
+    "ranking_eligible": true,
+    "source_commit": "14801340834c4c613c2d8e095e52c9e41c107231"
+  },
+  {
+    "run_id": "score-upload-2-FFFTP",
+    "client": "FFFTP",
+    "engine_client": "FFFTP",
+    "direction": "upload",
+    "phase": "scored",
+    "gui_marker_queries": [
+      {
+        "start_s": 72.12134749999996,
+        "end_s": 72.12211549999984,
+        "duration_s": 0.0007679999998799758,
+        "marker_found": true
+      }
+    ],
+    "path_scan_count": 175,
+    "path_scan_total_s": 54.467006000000765,
+    "seconds_data_ready": 72.12094279999997,
+    "seconds_gui_complete": 72.12211549999984,
+    "status": "verified_gui",
+    "reason": "",
+    "actions": [
+      "Actual FFFTP desktop, binary mode; remote path ready and transfer action enabled before timing"
+    ],
+    "terminal_marker": "Files in queue: 0",
+    "terminal_state_validated": true,
+    "ranking_eligible": true,
+    "source_commit": "c0347d1d6cdeccc4a58d7b0600488a456bacb4d3"
+  },
+  {
+    "run_id": "score-upload-2-FTPDX-v1.9.0",
+    "client": "FTPDX-v1.9.0",
+    "engine_client": "FTPDX",
+    "direction": "upload",
+    "phase": "scored",
+    "gui_marker_queries": [
+      {
+        "start_s": 49.27371930000004,
+        "end_s": 50.08705950000012,
+        "duration_s": 0.8133402000000842,
+        "marker_found": false
+      },
+      {
+        "start_s": 51.29354209999997,
+        "end_s": 52.09873370000014,
+        "duration_s": 0.8051916000001711,
+        "marker_found": false
+      },
+      {
+        "start_s": 53.17483179999999,
+        "end_s": 60.19195930000001,
+        "duration_s": 7.017127500000015,
+        "marker_found": true
+      }
+    ],
+    "path_scan_count": 117,
+    "path_scan_total_s": 39.12974510000117,
+    "seconds_data_ready": 49.27310160000002,
+    "seconds_gui_complete": 60.19195930000001,
+    "status": "verified_gui",
+    "reason": "",
+    "actions": [
+      "Actual FTPDX desktop, explicit plain FTP, selected source pane, native transfer button",
+      "Confirmed explicit upload to isolated fixture"
+    ],
+    "terminal_marker": "[127.0.0.1 (127.0.0.1)] アップロード完了: 成功 5,000 / スキップ 0 / 失敗 0 (所要時間: 00:47)",
+    "terminal_state_validated": true,
+    "ranking_eligible": true,
+    "source_commit": "738ec0486cdcc4f51aadb77df403e3a47b092de3"
+  },
+  {
+    "run_id": "score-upload-3-FFFTP",
+    "client": "FFFTP",
+    "engine_client": "FFFTP",
+    "direction": "upload",
+    "phase": "scored",
+    "gui_marker_queries": [
+      {
+        "start_s": 72.70666259999985,
+        "end_s": 72.70745399999987,
+        "duration_s": 0.0007914000000255328,
+        "marker_found": true
+      }
+    ],
+    "path_scan_count": 178,
+    "path_scan_total_s": 54.754970699999376,
+    "seconds_data_ready": 72.70625649999988,
+    "seconds_gui_complete": 72.70745399999987,
+    "status": "verified_gui",
+    "reason": "",
+    "actions": [
+      "Actual FFFTP desktop, binary mode; remote path ready and transfer action enabled before timing"
+    ],
+    "terminal_marker": "Files in queue: 0",
+    "terminal_state_validated": true,
+    "ranking_eligible": true,
+    "source_commit": "c0347d1d6cdeccc4a58d7b0600488a456bacb4d3"
+  },
+  {
+    "run_id": "score-upload-3-FTPDX-v1.8.1",
+    "client": "FTPDX-v1.8.1",
+    "engine_client": "FTPDX",
+    "direction": "upload",
+    "phase": "scored",
+    "gui_marker_queries": [
+      {
+        "start_s": 61.4899276000001,
+        "end_s": 62.31129749999991,
+        "duration_s": 0.8213698999998087,
+        "marker_found": false
+      },
+      {
+        "start_s": 63.52252249999992,
+        "end_s": 64.3401750999999,
+        "duration_s": 0.817652599999974,
+        "marker_found": false
+      },
+      {
+        "start_s": 65.43996760000005,
+        "end_s": 72.59629900000004,
+        "duration_s": 7.156331399999999,
+        "marker_found": true
+      }
+    ],
+    "path_scan_count": 143,
+    "path_scan_total_s": 48.73754679999979,
+    "seconds_data_ready": 61.48953970000002,
+    "seconds_gui_complete": 72.59629900000004,
+    "status": "verified_gui",
+    "reason": "",
+    "actions": [
+      "Actual FTPDX desktop, explicit plain FTP, selected source pane, native transfer button",
+      "Confirmed explicit upload to isolated fixture"
+    ],
+    "terminal_marker": "[127.0.0.1 (127.0.0.1)] アップロード完了: 成功 5,000 / スキップ 0 / 失敗 0 (所要時間: 01:00)",
+    "terminal_state_validated": true,
+    "ranking_eligible": true,
+    "source_commit": "14801340834c4c613c2d8e095e52c9e41c107231"
+  },
+  {
+    "run_id": "score-upload-3-FTPDX-v1.9.0",
+    "client": "FTPDX-v1.9.0",
+    "engine_client": "FTPDX",
+    "direction": "upload",
+    "phase": "scored",
+    "gui_marker_queries": [
+      {
+        "start_s": 49.280263200000036,
+        "end_s": 50.16805739999995,
+        "duration_s": 0.8877941999999166,
+        "marker_found": false
+      },
+      {
+        "start_s": 51.31848779999996,
+        "end_s": 52.20306060000007,
+        "duration_s": 0.8845728000001145,
+        "marker_found": false
+      },
+      {
+        "start_s": 53.32874349999997,
+        "end_s": 60.6282177999999,
+        "duration_s": 7.299474299999929,
+        "marker_found": true
+      }
+    ],
+    "path_scan_count": 117,
+    "path_scan_total_s": 39.1312977999994,
+    "seconds_data_ready": 49.279568100000006,
+    "seconds_gui_complete": 60.6282177999999,
+    "status": "verified_gui",
+    "reason": "",
+    "actions": [
+      "Actual FTPDX desktop, explicit plain FTP, selected source pane, native transfer button",
+      "Confirmed explicit upload to isolated fixture"
+    ],
+    "terminal_marker": "[127.0.0.1 (127.0.0.1)] アップロード完了: 成功 5,000 / スキップ 0 / 失敗 0 (所要時間: 00:48)",
+    "terminal_state_validated": true,
+    "ranking_eligible": true,
+    "source_commit": "738ec0486cdcc4f51aadb77df403e3a47b092de3"
+  },
+  {
+    "run_id": "score-upload-4-FFFTP",
+    "client": "FFFTP",
+    "engine_client": "FFFTP",
+    "direction": "upload",
+    "phase": "scored",
+    "gui_marker_queries": [
+      {
+        "start_s": 73.01104490000012,
+        "end_s": 73.01185290000012,
+        "duration_s": 0.0008080000000063592,
+        "marker_found": true
+      }
+    ],
+    "path_scan_count": 177,
+    "path_scan_total_s": 55.1661323999997,
+    "seconds_data_ready": 73.01053000000002,
+    "seconds_gui_complete": 73.01185290000012,
+    "status": "verified_gui",
+    "reason": "",
+    "actions": [
+      "Actual FFFTP desktop, binary mode; remote path ready and transfer action enabled before timing"
+    ],
+    "terminal_marker": "Files in queue: 0",
+    "terminal_state_validated": true,
+    "ranking_eligible": true,
+    "source_commit": "c0347d1d6cdeccc4a58d7b0600488a456bacb4d3"
+  },
+  {
+    "run_id": "score-upload-4-FTPDX-v1.9.0",
+    "client": "FTPDX-v1.9.0",
+    "engine_client": "FTPDX",
+    "direction": "upload",
+    "phase": "scored",
+    "gui_marker_queries": [
+      {
+        "start_s": 50.17654889999994,
+        "end_s": 51.00722389999987,
+        "duration_s": 0.8306749999999283,
+        "marker_found": false
+      },
+      {
+        "start_s": 52.02657840000006,
+        "end_s": 52.835713799999894,
+        "duration_s": 0.8091353999998319,
+        "marker_found": false
+      },
+      {
+        "start_s": 53.97875849999991,
+        "end_s": 61.139102399999956,
+        "duration_s": 7.1603439000000435,
+        "marker_found": true
+      }
+    ],
+    "path_scan_count": 120,
+    "path_scan_total_s": 39.62329260000115,
+    "seconds_data_ready": 50.17611790000001,
+    "seconds_gui_complete": 61.139102399999956,
+    "status": "verified_gui",
+    "reason": "",
+    "actions": [
+      "Actual FTPDX desktop, explicit plain FTP, selected source pane, native transfer button",
+      "Confirmed explicit upload to isolated fixture"
+    ],
+    "terminal_marker": "[127.0.0.1 (127.0.0.1)] アップロード完了: 成功 5,000 / スキップ 0 / 失敗 0 (所要時間: 00:48)",
+    "terminal_state_validated": true,
+    "ranking_eligible": true,
+    "source_commit": "738ec0486cdcc4f51aadb77df403e3a47b092de3"
+  },
+  {
+    "run_id": "score-upload-4-FTPDX-v1.8.1",
+    "client": "FTPDX-v1.8.1",
+    "engine_client": "FTPDX",
+    "direction": "upload",
+    "phase": "scored",
+    "gui_marker_queries": [
+      {
+        "start_s": 63.22009610000009,
+        "end_s": 64.04288900000006,
+        "duration_s": 0.8227928999999676,
+        "marker_found": false
+      },
+      {
+        "start_s": 65.20591719999993,
+        "end_s": 66.06410019999998,
+        "duration_s": 0.8581830000000537,
+        "marker_found": false
+      },
+      {
+        "start_s": 67.31731669999999,
+        "end_s": 74.48216479999996,
+        "duration_s": 7.164848099999972,
+        "marker_found": true
+      }
+    ],
+    "path_scan_count": 144,
+    "path_scan_total_s": 50.484157200000254,
+    "seconds_data_ready": 63.219393399999944,
+    "seconds_gui_complete": 74.48216479999996,
+    "status": "verified_gui",
+    "reason": "",
+    "actions": [
+      "Actual FTPDX desktop, explicit plain FTP, selected source pane, native transfer button",
+      "Confirmed explicit upload to isolated fixture"
+    ],
+    "terminal_marker": "[127.0.0.1 (127.0.0.1)] アップロード完了: 成功 5,000 / スキップ 0 / 失敗 0 (所要時間: 01:02)",
+    "terminal_state_validated": true,
+    "ranking_eligible": true,
+    "source_commit": "14801340834c4c613c2d8e095e52c9e41c107231"
+  },
+  {
+    "run_id": "score-upload-5-FTPDX-v1.9.0",
+    "client": "FTPDX-v1.9.0",
+    "engine_client": "FTPDX",
+    "direction": "upload",
+    "phase": "scored",
+    "gui_marker_queries": [
+      {
+        "start_s": 49.26608189999979,
+        "end_s": 50.23975529999984,
+        "duration_s": 0.9736734000000524,
+        "marker_found": false
+      },
+      {
+        "start_s": 51.389138499999945,
+        "end_s": 52.264101199999914,
+        "duration_s": 0.8749626999999691,
+        "marker_found": false
+      },
+      {
+        "start_s": 53.431724599999825,
+        "end_s": 60.692022499999894,
+        "duration_s": 7.260297900000069,
+        "marker_found": true
+      }
+    ],
+    "path_scan_count": 117,
+    "path_scan_total_s": 39.18080249999957,
+    "seconds_data_ready": 49.26563759999999,
+    "seconds_gui_complete": 60.692022499999894,
+    "status": "verified_gui",
+    "reason": "",
+    "actions": [
+      "Actual FTPDX desktop, explicit plain FTP, selected source pane, native transfer button",
+      "Confirmed explicit upload to isolated fixture"
+    ],
+    "terminal_marker": "[127.0.0.1 (127.0.0.1)] アップロード完了: 成功 5,000 / スキップ 0 / 失敗 0 (所要時間: 00:48)",
+    "terminal_state_validated": true,
+    "ranking_eligible": true,
+    "source_commit": "738ec0486cdcc4f51aadb77df403e3a47b092de3"
+  },
+  {
+    "run_id": "score-upload-5-FFFTP",
+    "client": "FFFTP",
+    "engine_client": "FFFTP",
+    "direction": "upload",
+    "phase": "scored",
+    "gui_marker_queries": [
+      {
+        "start_s": 72.08595270000023,
+        "end_s": 72.0867573999999,
+        "duration_s": 0.0008046999996622617,
+        "marker_found": true
+      }
+    ],
+    "path_scan_count": 176,
+    "path_scan_total_s": 54.34105689999933,
+    "seconds_data_ready": 72.08546569999999,
+    "seconds_gui_complete": 72.0867573999999,
+    "status": "verified_gui",
+    "reason": "",
+    "actions": [
+      "Actual FFFTP desktop, binary mode; remote path ready and transfer action enabled before timing"
+    ],
+    "terminal_marker": "Files in queue: 0",
+    "terminal_state_validated": true,
+    "ranking_eligible": true,
+    "source_commit": "c0347d1d6cdeccc4a58d7b0600488a456bacb4d3"
+  },
+  {
+    "run_id": "score-upload-5-FTPDX-v1.8.1",
+    "client": "FTPDX-v1.8.1",
+    "engine_client": "FTPDX",
+    "direction": "upload",
+    "phase": "scored",
+    "gui_marker_queries": [
+      {
+        "start_s": 64.63999540000032,
+        "end_s": 65.45238319999999,
+        "duration_s": 0.8123877999996694,
+        "marker_found": false
+      },
+      {
+        "start_s": 66.46723969999994,
+        "end_s": 67.29387739999993,
+        "duration_s": 0.826637699999992,
+        "marker_found": false
+      },
+      {
+        "start_s": 68.46916150000015,
+        "end_s": 75.3415043,
+        "duration_s": 6.872342799999842,
+        "marker_found": true
+      }
+    ],
+    "path_scan_count": 147,
+    "path_scan_total_s": 51.289143800004695,
+    "seconds_data_ready": 64.63951600000019,
+    "seconds_gui_complete": 75.3415043,
+    "status": "verified_gui",
+    "reason": "",
+    "actions": [
+      "Actual FTPDX desktop, explicit plain FTP, selected source pane, native transfer button",
+      "Confirmed explicit upload to isolated fixture"
+    ],
+    "terminal_marker": "[127.0.0.1 (127.0.0.1)] アップロード完了: 成功 5,000 / スキップ 0 / 失敗 0 (所要時間: 01:02)",
+    "terminal_state_validated": true,
+    "ranking_eligible": true,
+    "source_commit": "14801340834c4c613c2d8e095e52c9e41c107231"
+  },
+  {
+    "run_id": "score-download-1-FTPDX-v1.8.1",
+    "client": "FTPDX-v1.8.1",
+    "engine_client": "FTPDX",
+    "direction": "download",
+    "phase": "scored",
+    "gui_marker_queries": [
+      {
+        "start_s": 25.320095000000038,
+        "end_s": 32.33453169999984,
+        "duration_s": 7.014436699999806,
+        "marker_found": true
+      }
+    ],
+    "path_scan_count": 71,
+    "path_scan_total_s": 18.169548499997745,
+    "seconds_data_ready": 25.319732499999645,
+    "seconds_gui_complete": 32.33453169999984,
+    "status": "verified_gui",
+    "reason": "",
+    "actions": [
+      "Actual FTPDX desktop, explicit plain FTP, selected source pane, native transfer button"
+    ],
+    "terminal_marker": "[127.0.0.1 (127.0.0.1)] ダウンロード完了: 成功 5,000 / スキップ 0 / 失敗 0 (所要時間: 00:23)",
+    "terminal_state_validated": true,
+    "ranking_eligible": true,
+    "source_commit": "14801340834c4c613c2d8e095e52c9e41c107231"
+  },
+  {
+    "run_id": "score-download-1-FTPDX-v1.9.0",
+    "client": "FTPDX-v1.9.0",
+    "engine_client": "FTPDX",
+    "direction": "download",
+    "phase": "scored",
+    "gui_marker_queries": [
+      {
+        "start_s": 24.619648400000187,
+        "end_s": 31.832498200000373,
+        "duration_s": 7.2128498000001855,
+        "marker_found": true
+      }
+    ],
+    "path_scan_count": 71,
+    "path_scan_total_s": 17.485735699998713,
+    "seconds_data_ready": 24.619257199999993,
+    "seconds_gui_complete": 31.832498200000373,
+    "status": "verified_gui",
+    "reason": "",
+    "actions": [
+      "Actual FTPDX desktop, explicit plain FTP, selected source pane, native transfer button"
+    ],
+    "terminal_marker": "[127.0.0.1 (127.0.0.1)] ダウンロード完了: 成功 5,000 / スキップ 0 / 失敗 0 (所要時間: 00:23)",
+    "terminal_state_validated": true,
+    "ranking_eligible": true,
+    "source_commit": "738ec0486cdcc4f51aadb77df403e3a47b092de3"
+  },
+  {
+    "run_id": "score-download-1-FFFTP",
+    "client": "FFFTP",
+    "engine_client": "FFFTP",
+    "direction": "download",
+    "phase": "scored",
+    "gui_marker_queries": [
+      {
+        "start_s": 59.01553269999977,
+        "end_s": 59.016308599999775,
+        "duration_s": 0.0007759000000078231,
+        "marker_found": true
+      }
+    ],
+    "path_scan_count": 177,
+    "path_scan_total_s": 41.148601099998814,
+    "seconds_data_ready": 59.015124600000036,
+    "seconds_gui_complete": 59.016308599999775,
+    "status": "verified_gui",
+    "reason": "",
+    "actions": [
+      "Actual FFFTP desktop, binary mode; remote path ready and transfer action enabled before timing"
+    ],
+    "terminal_marker": "Files in queue: 0",
+    "terminal_state_validated": true,
+    "ranking_eligible": true,
+    "source_commit": "c0347d1d6cdeccc4a58d7b0600488a456bacb4d3"
+  },
+  {
+    "run_id": "score-download-2-FTPDX-v1.8.1",
+    "client": "FTPDX-v1.8.1",
+    "engine_client": "FTPDX",
+    "direction": "download",
+    "phase": "scored",
+    "gui_marker_queries": [
+      {
+        "start_s": 25.117444499999692,
+        "end_s": 31.862850999999864,
+        "duration_s": 6.745406500000172,
+        "marker_found": true
+      }
+    ],
+    "path_scan_count": 71,
+    "path_scan_total_s": 17.98255849999896,
+    "seconds_data_ready": 25.116796499999964,
+    "seconds_gui_complete": 31.862850999999864,
+    "status": "verified_gui",
+    "reason": "",
+    "actions": [
+      "Actual FTPDX desktop, explicit plain FTP, selected source pane, native transfer button"
+    ],
+    "terminal_marker": "[127.0.0.1 (127.0.0.1)] ダウンロード完了: 成功 5,000 / スキップ 0 / 失敗 0 (所要時間: 00:24)",
+    "terminal_state_validated": true,
+    "ranking_eligible": true,
+    "source_commit": "14801340834c4c613c2d8e095e52c9e41c107231"
+  },
+  {
+    "run_id": "score-download-2-FFFTP",
+    "client": "FFFTP",
+    "engine_client": "FFFTP",
+    "direction": "download",
+    "phase": "scored",
+    "gui_marker_queries": [
+      {
+        "start_s": 59.689088300000094,
+        "end_s": 59.68988460000037,
+        "duration_s": 0.0007963000002746412,
+        "marker_found": true
+      }
+    ],
+    "path_scan_count": 178,
+    "path_scan_total_s": 41.72414190000109,
+    "seconds_data_ready": 59.688652300000285,
+    "seconds_gui_complete": 59.68988460000037,
+    "status": "verified_gui",
+    "reason": "",
+    "actions": [
+      "Actual FFFTP desktop, binary mode; remote path ready and transfer action enabled before timing"
+    ],
+    "terminal_marker": "Files in queue: 0",
+    "terminal_state_validated": true,
+    "ranking_eligible": true,
+    "source_commit": "c0347d1d6cdeccc4a58d7b0600488a456bacb4d3"
+  },
+  {
+    "run_id": "score-download-2-FTPDX-v1.9.0",
+    "client": "FTPDX-v1.9.0",
+    "engine_client": "FTPDX",
+    "direction": "download",
+    "phase": "scored",
+    "gui_marker_queries": [
+      {
+        "start_s": 24.741661999999906,
+        "end_s": 31.444312999999966,
+        "duration_s": 6.70265100000006,
+        "marker_found": true
+      }
+    ],
+    "path_scan_count": 70,
+    "path_scan_total_s": 17.703757000001588,
+    "seconds_data_ready": 24.741232599999876,
+    "seconds_gui_complete": 31.444312999999966,
+    "status": "verified_gui",
+    "reason": "",
+    "actions": [
+      "Actual FTPDX desktop, explicit plain FTP, selected source pane, native transfer button"
+    ],
+    "terminal_marker": "[127.0.0.1 (127.0.0.1)] ダウンロード完了: 成功 5,000 / スキップ 0 / 失敗 0 (所要時間: 00:23)",
+    "terminal_state_validated": true,
+    "ranking_eligible": true,
+    "source_commit": "738ec0486cdcc4f51aadb77df403e3a47b092de3"
+  },
+  {
+    "run_id": "score-download-3-FFFTP",
+    "client": "FFFTP",
+    "engine_client": "FFFTP",
+    "direction": "download",
+    "phase": "scored",
+    "gui_marker_queries": [
+      {
+        "start_s": 59.31663520000029,
+        "end_s": 59.31741009999996,
+        "duration_s": 0.0007748999996692874,
+        "marker_found": true
+      }
+    ],
+    "path_scan_count": 177,
+    "path_scan_total_s": 41.45747420000225,
+    "seconds_data_ready": 59.31614350000018,
+    "seconds_gui_complete": 59.31741009999996,
+    "status": "verified_gui",
+    "reason": "",
+    "actions": [
+      "Actual FFFTP desktop, binary mode; remote path ready and transfer action enabled before timing"
+    ],
+    "terminal_marker": "Files in queue: 0",
+    "terminal_state_validated": true,
+    "ranking_eligible": true,
+    "source_commit": "c0347d1d6cdeccc4a58d7b0600488a456bacb4d3"
+  },
+  {
+    "run_id": "score-download-3-FTPDX-v1.8.1",
+    "client": "FTPDX-v1.8.1",
+    "engine_client": "FTPDX",
+    "direction": "download",
+    "phase": "scored",
+    "gui_marker_queries": [
+      {
+        "start_s": 24.36188650000031,
+        "end_s": 31.026343700000325,
+        "duration_s": 6.664457200000015,
+        "marker_found": true
+      }
+    ],
+    "path_scan_count": 68,
+    "path_scan_total_s": 17.522945499998514,
+    "seconds_data_ready": 24.3615135,
+    "seconds_gui_complete": 31.026343700000325,
+    "status": "verified_gui",
+    "reason": "",
+    "actions": [
+      "Actual FTPDX desktop, explicit plain FTP, selected source pane, native transfer button"
+    ],
+    "terminal_marker": "[127.0.0.1 (127.0.0.1)] ダウンロード完了: 成功 5,000 / スキップ 0 / 失敗 0 (所要時間: 00:23)",
+    "terminal_state_validated": true,
+    "ranking_eligible": true,
+    "source_commit": "14801340834c4c613c2d8e095e52c9e41c107231"
+  },
+  {
+    "run_id": "score-download-3-FTPDX-v1.9.0",
+    "client": "FTPDX-v1.9.0",
+    "engine_client": "FTPDX",
+    "direction": "download",
+    "phase": "scored",
+    "gui_marker_queries": [
+      {
+        "start_s": 24.72694709999996,
+        "end_s": 31.531157699999767,
+        "duration_s": 6.804210599999806,
+        "marker_found": true
+      }
+    ],
+    "path_scan_count": 70,
+    "path_scan_total_s": 17.69009879999976,
+    "seconds_data_ready": 24.72644369999989,
+    "seconds_gui_complete": 31.531157699999767,
+    "status": "verified_gui",
+    "reason": "",
+    "actions": [
+      "Actual FTPDX desktop, explicit plain FTP, selected source pane, native transfer button"
+    ],
+    "terminal_marker": "[127.0.0.1 (127.0.0.1)] ダウンロード完了: 成功 5,000 / スキップ 0 / 失敗 0 (所要時間: 00:23)",
+    "terminal_state_validated": true,
+    "ranking_eligible": true,
+    "source_commit": "738ec0486cdcc4f51aadb77df403e3a47b092de3"
+  },
+  {
+    "run_id": "score-download-4-FFFTP",
+    "client": "FFFTP",
+    "engine_client": "FFFTP",
+    "direction": "download",
+    "phase": "scored",
+    "gui_marker_queries": [
+      {
+        "start_s": 59.87728090000019,
+        "end_s": 59.878075999999965,
+        "duration_s": 0.0007950999997774488,
+        "marker_found": true
+      }
+    ],
+    "path_scan_count": 178,
+    "path_scan_total_s": 41.910187800000585,
+    "seconds_data_ready": 59.87681810000004,
+    "seconds_gui_complete": 59.878075999999965,
+    "status": "verified_gui",
+    "reason": "",
+    "actions": [
+      "Actual FFFTP desktop, binary mode; remote path ready and transfer action enabled before timing"
+    ],
+    "terminal_marker": "Files in queue: 0",
+    "terminal_state_validated": true,
+    "ranking_eligible": true,
+    "source_commit": "c0347d1d6cdeccc4a58d7b0600488a456bacb4d3"
+  },
+  {
+    "run_id": "score-download-4-FTPDX-v1.9.0",
+    "client": "FTPDX-v1.9.0",
+    "engine_client": "FTPDX",
+    "direction": "download",
+    "phase": "scored",
+    "gui_marker_queries": [
+      {
+        "start_s": 24.027954500000305,
+        "end_s": 30.679366200000004,
+        "duration_s": 6.651411699999699,
+        "marker_found": true
+      }
+    ],
+    "path_scan_count": 67,
+    "path_scan_total_s": 17.294285099998888,
+    "seconds_data_ready": 24.027541100000235,
+    "seconds_gui_complete": 30.679366200000004,
+    "status": "verified_gui",
+    "reason": "",
+    "actions": [
+      "Actual FTPDX desktop, explicit plain FTP, selected source pane, native transfer button"
+    ],
+    "terminal_marker": "[127.0.0.1 (127.0.0.1)] ダウンロード完了: 成功 5,000 / スキップ 0 / 失敗 0 (所要時間: 00:22)",
+    "terminal_state_validated": true,
+    "ranking_eligible": true,
+    "source_commit": "738ec0486cdcc4f51aadb77df403e3a47b092de3"
+  },
+  {
+    "run_id": "score-download-4-FTPDX-v1.8.1",
+    "client": "FTPDX-v1.8.1",
+    "engine_client": "FTPDX",
+    "direction": "download",
+    "phase": "scored",
+    "gui_marker_queries": [
+      {
+        "start_s": 24.562027200000102,
+        "end_s": 31.404772500000036,
+        "duration_s": 6.842745299999933,
+        "marker_found": true
+      }
+    ],
+    "path_scan_count": 69,
+    "path_scan_total_s": 17.60548410000274,
+    "seconds_data_ready": 24.56157690000009,
+    "seconds_gui_complete": 31.404772500000036,
+    "status": "verified_gui",
+    "reason": "",
+    "actions": [
+      "Actual FTPDX desktop, explicit plain FTP, selected source pane, native transfer button"
+    ],
+    "terminal_marker": "[127.0.0.1 (127.0.0.1)] ダウンロード完了: 成功 5,000 / スキップ 0 / 失敗 0 (所要時間: 00:23)",
+    "terminal_state_validated": true,
+    "ranking_eligible": true,
+    "source_commit": "14801340834c4c613c2d8e095e52c9e41c107231"
+  },
+  {
+    "run_id": "score-download-5-FTPDX-v1.9.0",
+    "client": "FTPDX-v1.9.0",
+    "engine_client": "FTPDX",
+    "direction": "download",
+    "phase": "scored",
+    "gui_marker_queries": [
+      {
+        "start_s": 25.164128899999923,
+        "end_s": 32.03652779999993,
+        "duration_s": 6.872398900000007,
+        "marker_found": true
+      }
+    ],
+    "path_scan_count": 71,
+    "path_scan_total_s": 18.02612259999978,
+    "seconds_data_ready": 25.16369369999984,
+    "seconds_gui_complete": 32.03652779999993,
+    "status": "verified_gui",
+    "reason": "",
+    "actions": [
+      "Actual FTPDX desktop, explicit plain FTP, selected source pane, native transfer button"
+    ],
+    "terminal_marker": "[127.0.0.1 (127.0.0.1)] ダウンロード完了: 成功 5,000 / スキップ 0 / 失敗 0 (所要時間: 00:23)",
+    "terminal_state_validated": true,
+    "ranking_eligible": true,
+    "source_commit": "738ec0486cdcc4f51aadb77df403e3a47b092de3"
+  },
+  {
+    "run_id": "score-download-5-FFFTP",
+    "client": "FFFTP",
+    "engine_client": "FFFTP",
+    "direction": "download",
+    "phase": "scored",
+    "gui_marker_queries": [
+      {
+        "start_s": 59.61711400000013,
+        "end_s": 59.617835000000014,
+        "duration_s": 0.0007209999998849526,
+        "marker_found": true
+      }
+    ],
+    "path_scan_count": 178,
+    "path_scan_total_s": 41.64713569999503,
+    "seconds_data_ready": 59.61662849999993,
+    "seconds_gui_complete": 59.617835000000014,
+    "status": "verified_gui",
+    "reason": "",
+    "actions": [
+      "Actual FFFTP desktop, binary mode; remote path ready and transfer action enabled before timing"
+    ],
+    "terminal_marker": "Files in queue: 0",
+    "terminal_state_validated": true,
+    "ranking_eligible": true,
+    "source_commit": "c0347d1d6cdeccc4a58d7b0600488a456bacb4d3"
+  },
+  {
+    "run_id": "score-download-5-FTPDX-v1.8.1",
+    "client": "FTPDX-v1.8.1",
+    "engine_client": "FTPDX",
+    "direction": "download",
+    "phase": "scored",
+    "gui_marker_queries": [
+      {
+        "start_s": 24.42224690000012,
+        "end_s": 31.282317199999852,
+        "duration_s": 6.860070299999734,
+        "marker_found": true
+      }
+    ],
+    "path_scan_count": 71,
+    "path_scan_total_s": 17.287980999999945,
+    "seconds_data_ready": 24.42188390000001,
+    "seconds_gui_complete": 31.282317199999852,
+    "status": "verified_gui",
+    "reason": "",
+    "actions": [
+      "Actual FTPDX desktop, explicit plain FTP, selected source pane, native transfer button"
+    ],
+    "terminal_marker": "[127.0.0.1 (127.0.0.1)] ダウンロード完了: 成功 5,000 / スキップ 0 / 失敗 0 (所要時間: 00:23)",
+    "terminal_state_validated": true,
+    "ranking_eligible": true,
+    "source_commit": "14801340834c4c613c2d8e095e52c9e41c107231"
+  }
+]
