@@ -4,6 +4,12 @@
 
 An open, reproducible comparison project commissioned by the FTPDX developer and designed with AI assistance. Not independent certification or an endorsement by OpenAI.
 
+## FTPDX v1.9.0 — verified same-runner version comparison
+
+![FTPDX v1.8.1 vs v1.9.0](results/version-ab/v190.svg)
+
+Direct loopback FTP, same Windows runner, 525 files / 18 MB, five trials per version and direction: upload 10.718 to 8.819 s (17.7% shorter); download 5.270 to 5.341 s (1.3% longer; repeat needed). 20/20 scored trials verified. [Full results, trials and evidence](results/version-ab/README.md). No cross-run claim against historical FFFTP results.
+
 ## WAN v0.5 — verified Windows 30 ms added TCP stream delay
 
 [Verified graphs and report](results/wan/windows-49720386854-1/README.md) · [Actions evidence](https://github.com/salessystem-inc/ftpdx-benchmark/actions/runs/49720386854)
