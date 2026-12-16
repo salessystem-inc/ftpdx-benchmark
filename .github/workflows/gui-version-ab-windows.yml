@@ -1,0 +1,84 @@
+name: FTPDX version A/B Windows GUI (direct loopback)
+on:
+  workflow_dispatch:
+    inputs:
+      candidate_sha:
+        description: Exact released FTPDX candidate commit SHA (40 lowercase hex digits)
+        required: true
+        type: string
+        default: '15737b23f8c2de0332ba53ed0d219a5847c27887'
+  push:
+    branches: [main]
+    paths: ['.github/workflows/gui-version-ab-windows.yml']
+permissions:
+  contents: read
+env:
+  PYTHONUTF8: '1'
+  BASELINE_SHA: '14801340834c4c613c2d8e095e52c9e41c107231'
+  CANDIDATE_SHA: ${{ inputs.candidate_sha || '15737b23f8c2de0332ba53ed0d219a5847c27887' }}
+jobs:
+  compare:
+    runs-on: windows-2022
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Validate candidate revision
+        shell: pwsh
+        run: |
+          if ($env:CANDIDATE_SHA -cnotmatch '^[0-9a-f]{40}$' -or $env:CANDIDATE_SHA -eq $env:BASELINE_SHA) {
+            throw 'Two different exact commit SHAs are required'
+          }
+      - uses: actions/checkout@v4
+        with:
+          repository: salessystem-inc/ftpdx
+          ref: ${{ env.BASELINE_SHA }}
+          path: baseline
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: salessystem-inc/ftpdx
+          ref: ${{ env.CANDIDATE_SHA }}
+          path: candidate
+          persist-credentials: false
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '10.0.x'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Build both actual FTPDX GUI versions and record exact sources
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory evidence-version-ab | Out-Null
+          foreach ($label in @('baseline','candidate')) {
+            $expected = if ($label -eq 'baseline') { $env:BASELINE_SHA } else { $env:CANDIDATE_SHA }
+            $actual = git -C $label rev-parse HEAD
+            if ($LASTEXITCODE -ne 0 -or $actual -cne $expected) { throw 'Source identity mismatch' }
+            $actual | Out-File "evidence-version-ab/$label-source.txt"
+            dotnet build "$label/FTPDX.csproj" -c Release 2>&1 | Tee-Object "evidence-version-ab/$label-build.log"
+            if ($LASTEXITCODE -ne 0) { throw "$label build failed" }
+            git -C $label diff --exit-code
+            if ($LASTEXITCODE -ne 0) { throw "$label tracked source changed" }
+            Get-FileHash "$label/bin/Release/net10.0-windows/FTPDX.exe" -Algorithm SHA256 | Format-List | Out-File "evidence-version-ab/$label-binary.sha256.txt"
+          }
+      - name: Install isolated fixture and native GUI automation
+        run: python -m pip install pyftpdlib==2.0.1 pywinauto==0.6.9 pillow==11.3.0
+      - name: Actual native GUI comparison with alternating version order
+        run: python gui/windows_version_compare.py baseline/bin/Release/net10.0-windows/FTPDX.exe candidate/bin/Release/net10.0-windows/FTPDX.exe
+      - name: Revalidate evidence and display report
+        if: always()
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force evidence-version-ab | Out-Null
+          python tools/gui_report.py evidence-version-ab 'FTPDX baseline' 'FTPDX candidate'
+          $code = $LASTEXITCODE
+          Get-Content evidence-version-ab/REPORT.md | Add-Content $env:GITHUB_STEP_SUMMARY
+          exit $code
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ftpdx-version-ab-windows-evidence
+          path: evidence-version-ab/
+          retention-days: 90
