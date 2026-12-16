@@ -8,6 +8,13 @@ FTPDX開発元の依頼によりAI支援で設計した公開比較検証プロ�
 
 今後の各バージョンの性能検証では [WinSCP](https://winscp.net/eng/index.php)・[FFFTP](https://github.com/ffftp/ffftp)・[FileZilla Client](https://filezilla-project.org/) を固定比較対象とします。未成立の測定は明示し、別Runnerの過去値で代用しません。[比較方針・現在の成立状況](docs/competitor-comparison.md)。
 
+## v1.9.0 — 5,000ファイル・Case B正式比較
+
+![Upload](results/scaled/windows-49747063784-B-checkpoint/upload.svg)
+![Download](results/scaled/windows-49747063784-B-checkpoint/download.svg)
+
+同一Windows Runner・5,000件・180MBでv1.9.0はUpload 60.632秒、FFFTP 72.122秒、Download 31.531秒対59.618秒。v1.8.1比Upload 18.7%短縮。全30正式試行成功。WinSCP・FileZillaは本コホート未測定。[全試行・測定負荷・証跡](results/scaled/windows-49747063784-B-checkpoint/README.md)。
+
 ## v1.9.0 — 通常環境3ビルド比較・Case A
 
 ![Upload](results/scaled/windows-49747063784-A-checkpoint/upload.svg)
