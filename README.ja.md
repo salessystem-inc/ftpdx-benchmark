@@ -8,6 +8,13 @@ FTPDX開発元の依頼によりAI支援で設計した公開比較検証プロ�
 
 今後の各バージョンの性能検証では [WinSCP](https://winscp.net/eng/index.php)・[FFFTP](https://github.com/ffftp/ffftp)・[FileZilla Client](https://filezilla-project.org/) を固定比較対象とします。未成立の測定は明示し、別Runnerの過去値で代用しません。[比較方針・現在の成立状況](docs/competitor-comparison.md)。
 
+## FTPDX v1.9.0 — 30ms WAN正式比較
+
+![Upload](results/wan/windows-49744823044-1/upload.svg)
+![Download](results/wan/windows-49744823044-1/download.svg)
+
+同一Windows Runner・525ファイル・18MB・追加TCPストリーム遅延30msで、FFFTPに対しUpload約2.39倍（36.002対85.898秒）、Download約3.58倍（17.652対63.268秒）。全20正式試行成功。WinSCP・FileZillaは未成立。[全試行・校正・証跡](results/wan/windows-49744823044-1/README.md)。旧版WAN測定とは別Runnerです。
+
 ## FTPDX v1.9.0 — 新旧バージョンの正式GUI比較
 
 ![FTPDX v1.8.1 vs v1.9.0](results/version-ab/v190.svg)
