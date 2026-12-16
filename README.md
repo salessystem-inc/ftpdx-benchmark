@@ -10,7 +10,7 @@ Every FTPDX release-performance review accounts for [WinSCP](https://winscp.net/
 
 ### Latest qualification checkpoint
 
-- [Four-client same-runner measurement](https://github.com/salessystem-inc/ftpdx-benchmark/actions/runs/49757085090): running, no qualified ranking yet.
+- [Four-client comparison and qualification status](results/four-client/README.md): qualified Upload/Download charts are automatically featured at the top of this page.
 - [WAN results and calibration evidence](docs/wan-v0.5-followup.md): six qualified conditions through 100 ms for the fixed v1.8.1 cohort. At 100 ms, upload 3.26x and download 4.68x vs FFFTP within the same runner. 200 ms running.
 
 
