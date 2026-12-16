@@ -1,0 +1,59 @@
+{
+  "eligible": true,
+  "environment": {
+    "os": "Windows-2022Server-10.0.20348-SP0",
+    "cpu": "AMD64 Family 25 Model 17 Stepping 1, AuthenticAMD",
+    "logical_cpus": 4,
+    "run": "49719124467",
+    "commit": "1bf84412a18cfccbf2dff2043633d74fe3c45154",
+    "poll_seconds": 0.1,
+    "mode": "factory defaults except explicit isolated FTP and binary transfer",
+    "scope": "real GUI transfer; external timer from native command to full layout and terminal UI marker",
+    "network_profile": "direct loopback",
+    "target_added_latency_ms": 0
+  },
+  "source_evidence": {
+    "ffftp-source.txt": "c0347d1d6cdeccc4a58d7b0600488a456bacb4d3",
+    "binaries.sha256.txt": "Algorithm : SHA256\nHash      : 38345493C4ED09720804F6A0EF00BE91CF6BE38CEDEE18287CCF83CF8E7A95EC\nPath      : D:\\a\\ftpdx-benchmark\\ftpdx-benchmark\\upstream\\bin\\Release\\net10.0-windows\\FTPDX.exe\n\nAlgorithm : SHA256\nHash      : CA04F05653C1B238069CBF36A3DB5D9AD3E9C89FE78C1B6B4DEC1A3DE4E29CE0\nPath      : D:\\a\\ftpdx-benchmark\\ftpdx-benchmark\\upstream-ffftp\\Release\\x64\\ffftp.exe",
+    "ftpdx-source.txt": "14801340834c4c613c2d8e095e52c9e41c107231",
+    "ffftp-compiler-mode.txt": "/permissive (FFFTP compatibility retry)"
+  },
+  "summary": [
+    {
+      "client": "FTPDX",
+      "direction": "upload",
+      "attempts": 5,
+      "verified": 5,
+      "median_seconds": 7.842121299999917,
+      "min_seconds": 7.761589500000014,
+      "max_seconds": 7.979967299999998
+    },
+    {
+      "client": "FTPDX",
+      "direction": "download",
+      "attempts": 5,
+      "verified": 5,
+      "median_seconds": 4.2096517999999605,
+      "min_seconds": 3.9897336000000223,
+      "max_seconds": 4.7071770000000015
+    },
+    {
+      "client": "FFFTP",
+      "direction": "upload",
+      "attempts": 5,
+      "verified": 5,
+      "median_seconds": 6.966829699999948,
+      "min_seconds": 6.941834500000027,
+      "max_seconds": 7.00828469999999
+    },
+    {
+      "client": "FFFTP",
+      "direction": "download",
+      "attempts": 5,
+      "verified": 5,
+      "median_seconds": 5.315589499999987,
+      "min_seconds": 5.187123700000029,
+      "max_seconds": 5.331422900000007
+    }
+  ]
+}
