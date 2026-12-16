@@ -35,3 +35,13 @@ The [driver](../wan/run_windows_four_client_v2.py) adds an 80-file concurrent ST
 [New run 49852425873](https://github.com/salessystem-inc/ftpdx-benchmark/actions/runs/49852425873), harness `14036b8ade4216c64f3773ce6a067398f9be5439`. Publication pinned to this revision and requires selection evidence for all 12 FileZilla trials in addition to the unchanged 48-trial integrity and GUI gate, 65-port calibrations and 80-file stress evidence. Same 30 ms target for all four products. No formal WAN four-client ranking yet; no FTPDX product changes.
 
 日本語：今回は初回案内ダイアログがログイン後に遅れて現れ、選択・転送操作を阻害したことを画面とサーバーログで確認。通信校正・80件ストレス試験は成功。選択83フォルダの実表示を転送開始前の必須条件とし、リレーのタスク寿命も改善した。修正後の正式比較は再実行中。
+
+## Third failure: pre-run latency calibration — 2026-12-17 JST
+
+[Run 49852425873](https://github.com/salessystem-inc/ftpdx-benchmark/actions/runs/49852425873) stopped before any product trial. Downloaded [artifact 17025826898](https://github.com/salessystem-inc/ftpdx-benchmark/actions/runs/49852425873/artifacts/17025826898), SHA-256 `0c33bfbafe4b2c23eae33967168d3c629d5c9d563b3bd7ea13b281e0b1f02eae` matched, ZIP CRC passed. Target 30 ms, unchanged per-port median tolerance 24–36 ms. Actual min/median/max across 65 endpoints: 31.0882/34.9654/36.1385 ms; 61 passed, four failed (41000: 36.0015, 41005: 36.1385, 41011: 36.0118, 41029: 36.0877 ms). Some individual echo samples were around 18 ms, consistent with coarse/early timer wakeup; exact cause is not proven. No product transfer results or valid after-calibration exist.
+
+[Precision-clock relay correction](https://github.com/salessystem-inc/ftpdx-benchmark/commit/aa445d5bc54c68c3065775d38b9806dad91e6daa) uses perf_counter for per-chunk deadlines, rechecks deadlines after wakeups, matches the Windows Proactor event-loop clock/resolution to perf_counter and requests 1 ms timer resolution in the relay process. No deliberate busy wait, no relaxed thresholds, no per-client tuning, no change to half-close or byte-integrity gates. The early-wakeup regression is [added here](https://github.com/salessystem-inc/ftpdx-benchmark/commit/55c24a8803152836ec912beb8b4ad5b70ae59d9c).
+
+[New run 49854357969](https://github.com/salessystem-inc/ftpdx-benchmark/actions/runs/49854357969), harness `1de0e576747ac3cb4274bd4f6b82baaf51bd136b`. Publication pinned to this revision. [Regression checks](https://github.com/salessystem-inc/ftpdx-benchmark/actions/runs/49854357989). Both the precision-clock correction and the earlier FileZilla selection correction require live validation. No formal WAN ranking yet; no FTPDX product edits.
+
+日本語：今回の停止は転送前の校正不成立。61/65ポート成功、4ポートが上限36msを僅かに超過。精度改善を実装し再実行、許容範囲は維持。製品の測定は未実施、修正効果は未確定。
