@@ -39,3 +39,11 @@ FTPDX v1.8.1 upload ~1.65x, download ~3.00x FFFTP within this cohort. Before/aft
 Linux corrected direct loopback run [49744142109](https://github.com/salessystem-inc/ftpdx-benchmark/actions/runs/49744142109) did not qualify: FTPDX both directions mismatched, FileZilla upload login not observed, FileZilla download data ready but GUI marker not observed within 60 seconds. No scored trials. [Evidence artifact](https://github.com/salessystem-inc/ftpdx-benchmark/actions/runs/49744142109/artifacts/16973663941). Prior offline screenshot recognition did not establish live automation reliability. Further diagnosis required; not a product speed ranking. Linux NetEm rerun and Windows 50/100/200 ms remain incomplete at this checkpoint.
 
 [Separate verified version A/B report (v1.8.2, v1.9.0)](../results/version-ab/README.md).
+
+## Verified 50 ms cohort — 2026-12-16
+
+| Target | FTPDX v1.8.1 upload median (min–max) s | FFFTP upload median (min–max) s | FTPDX download median (min–max) s | FFFTP download median (min–max) s |
+|---:|---:|---:|---:|---:|
+| 50 ms | 50.302 (50.283–50.683) | 140.832 (140.777–140.937) | 26.145 (26.130–26.353) | 103.961 (103.641–104.150) |
+
+FTPDX v1.8.1 upload 2.800x and download 3.976x FFFTP within this cohort. Before/after median added stream echo delay 51.1050/51.1728 ms; all 65 ports qualified both times. All 4 preflights and 20 scored attempts verified. Original ZIP [artifact 16976123025](https://github.com/salessystem-inc/ftpdx-benchmark/actions/runs/49742457320/artifacts/16976123025) SHA-256 `801153ec08ac87cf6c4387536c4128d5c5c928c78815603f6cd69c1530798172` matched metadata; CRC passed; all 24 actual manifest records equal the 525-file, 18,000,000-byte expected manifest (paths, bytes and hashes). Windows Server 2022, Intel64 Family 6 Model 106 Stepping 6, 4 logical CPUs; source FTPDX `14801340834c4c613c2d8e095e52c9e41c107231`, FFFTP `c0347d1d6cdeccc4a58d7b0600488a456bacb4d3`, harness `d5a429c72d4aa845334ba8297178cb3ade0ffeb8`. [Matrix run](https://github.com/salessystem-inc/ftpdx-benchmark/actions/runs/49742457320) still executing 100/200 ms. Not a packet RTT or Internet speed claim. This is the old fixed-version matrix, not a v1.9.0 measurement. The separate [v1.9.0 30 ms report](../results/wan/windows-49744823044-1/README.md) remains unchanged.
