@@ -256,7 +256,7 @@ def main():
              run=os.environ["GITHUB_RUN_ID"],commit=os.environ["GITHUB_SHA"],
              poll_seconds=gui.POLL,mode="fresh profiles; foreground native GUI; isolated FTP and binary",
              scope="source-built FTPDX/FFFTP; pinned signed distribution WinSCP/FileZilla; GUI only",
-             network_profile="TCP stream latency via Toxiproxy",target_added_latency_ms=int(os.environ["BENCHMARK_LATENCY_MS"]))
+             network_profile="TCP stream latency via half-close relay",target_added_latency_ms=int(os.environ["BENCHMARK_LATENCY_MS"]))
     (OUT/"environment.json").write_text(json.dumps(env,indent=2),encoding="utf-8")
     clients=("FTPDX","FFFTP","WinSCP","FileZilla")
     exes=[Path(arg).resolve(strict=True) for arg in sys.argv[1:]]
