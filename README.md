@@ -4,6 +4,10 @@
 
 An open, reproducible comparison project commissioned by the FTPDX developer and designed with AI assistance. Not independent certification or an endorsement by OpenAI.
 
+## Fixed competitor coverage
+
+Every FTPDX release-performance review accounts for [WinSCP](https://winscp.net/eng/index.php), [FFFTP](https://github.com/ffftp/ffftp), and [FileZilla Client](https://filezilla-project.org/). Missing or unqualified results remain explicit; historical measurements from other runners are not substitutes. [Comparison policy and qualification status](docs/competitor-comparison.md).
+
 ## FTPDX v1.9.0 — verified same-runner version comparison
 
 ![FTPDX v1.8.1 vs v1.9.0](results/version-ab/v190.svg)
