@@ -1,0 +1,12 @@
+{
+  "os": "Windows-2022Server-10.0.20348-SP0",
+  "cpu": "AMD64 Family 25 Model 1 Stepping 1, AuthenticAMD",
+  "logical_cpus": 4,
+  "run": "49720386808",
+  "commit": "30a0cd68b9b536009a5e501bfc66b757c34c8654",
+  "poll_seconds": 0.1,
+  "mode": "factory defaults except explicit isolated FTP and binary transfer",
+  "scope": "real GUI transfer; external timer from native command to full layout and terminal UI marker",
+  "network_profile": "direct loopback",
+  "target_added_latency_ms": 0
+}

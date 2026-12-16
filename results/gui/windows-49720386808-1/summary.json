@@ -1,0 +1,59 @@
+{
+  "eligible": true,
+  "environment": {
+    "os": "Windows-2022Server-10.0.20348-SP0",
+    "cpu": "AMD64 Family 25 Model 1 Stepping 1, AuthenticAMD",
+    "logical_cpus": 4,
+    "run": "49720386808",
+    "commit": "30a0cd68b9b536009a5e501bfc66b757c34c8654",
+    "poll_seconds": 0.1,
+    "mode": "factory defaults except explicit isolated FTP and binary transfer",
+    "scope": "real GUI transfer; external timer from native command to full layout and terminal UI marker",
+    "network_profile": "direct loopback",
+    "target_added_latency_ms": 0
+  },
+  "source_evidence": {
+    "ffftp-source.txt": "c0347d1d6cdeccc4a58d7b0600488a456bacb4d3",
+    "binaries.sha256.txt": "Algorithm : SHA256\nHash      : 38345493C4ED09720804F6A0EF00BE91CF6BE38CEDEE18287CCF83CF8E7A95EC\nPath      : D:\\a\\ftpdx-benchmark\\ftpdx-benchmark\\upstream\\bin\\Release\\net10.0-windows\\FTPDX.exe\n\nAlgorithm : SHA256\nHash      : 9CFEFB6F60E79CB0D2E87315ED3C0553B266D6081435914A044F411A14450048\nPath      : D:\\a\\ftpdx-benchmark\\ftpdx-benchmark\\upstream-ffftp\\Release\\x64\\ffftp.exe",
+    "ftpdx-source.txt": "14801340834c4c613c2d8e095e52c9e41c107231",
+    "ffftp-compiler-mode.txt": "/permissive (FFFTP compatibility retry)"
+  },
+  "summary": [
+    {
+      "client": "FTPDX",
+      "direction": "upload",
+      "attempts": 5,
+      "verified": 5,
+      "median_seconds": 10.581470599999989,
+      "min_seconds": 10.537524400000052,
+      "max_seconds": 10.834607600000027
+    },
+    {
+      "client": "FTPDX",
+      "direction": "download",
+      "attempts": 5,
+      "verified": 5,
+      "median_seconds": 5.3602941999999985,
+      "min_seconds": 5.258770200000072,
+      "max_seconds": 5.460278199999948
+    },
+    {
+      "client": "FFFTP",
+      "direction": "upload",
+      "attempts": 5,
+      "verified": 5,
+      "median_seconds": 7.564952199999993,
+      "min_seconds": 7.381322599999976,
+      "max_seconds": 7.7715709999999945
+    },
+    {
+      "client": "FFFTP",
+      "direction": "download",
+      "attempts": 5,
+      "verified": 5,
+      "median_seconds": 6.639887199999976,
+      "min_seconds": 6.583842699999991,
+      "max_seconds": 6.829601799999978
+    }
+  ]
+}
