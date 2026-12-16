@@ -10,7 +10,7 @@ on:
         options: ['0','1','10','30','50','100','200']
   push:
     branches: [main]
-    paths: ['.github/workflows/wan-linux-gui.yml']
+    paths: ['.github/workflows/wan-linux-gui.yml', 'gui/linux_measure.py', 'gui/linux_access.py', 'wan/netem_gui.sh', 'wan/report_linux.py']
 permissions:
   contents: read
 jobs:
