@@ -8,6 +8,12 @@ FTPDX開発元の依頼によりAI支援で設計した公開比較検証プロ�
 
 今後の各バージョンの性能検証では [WinSCP](https://winscp.net/eng/index.php)・[FFFTP](https://github.com/ffftp/ffftp)・[FileZilla Client](https://filezilla-project.org/) を固定比較対象とします。未成立の測定は明示し、別Runnerの過去値で代用しません。[比較方針・現在の成立状況](docs/competitor-comparison.md)。
 
+### 最新の検証状況
+
+- [4製品の同一Runner正式測定](https://github.com/salessystem-inc/ftpdx-benchmark/actions/runs/49757085090)：実行中、正式順位未確定。
+- [WAN追加測定・校正証跡](docs/wan-v0.5-followup.md)：v1.8.1固定比較で100msまで6条件成立。100msでUpload 3.26倍、Download 4.68倍（対FFFTP、同一Runner）。200msは実行中。
+
+
 ## v1.9.0 — 5,000ファイル・Case B正式比較
 
 ![Upload](results/scaled/windows-49747063784-B-checkpoint/upload.svg)
