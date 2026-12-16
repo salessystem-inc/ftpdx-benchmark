@@ -54,6 +54,7 @@ jobs:
             echo "No qualified profile; no publication"
             exit 1
           fi
+          python3 tools/four_client_wan_index.py
           git config user.name github-actions[bot]
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           git add -- results/four-client-wan
