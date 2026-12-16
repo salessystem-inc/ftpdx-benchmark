@@ -1,5 +1,6 @@
 """Actual source-built Linux GUIs on a private loopback fixture, no CLI transfers."""
 import base64
+import zlib
 import json
 import os
 import platform
@@ -120,12 +121,15 @@ def prepare_ftpdx(w,local,port,password,log,direction):
     field(w,645,98,password)
     click(w,991,98)
     wait_log(log,"logged in")
-    time.sleep(.8)
-    field(w,210,284,str(local),True)
-    time.sleep(.6)
-    click(w,518 if direction=="upload" else 1153,320)
+    # The connected Japanese v1.8.1 layout adds a host/status row. The
+    # coordinates below are from the original NetEm capture (run 49720708966),
+    # relative to the 1280x800 client window, not the disconnected layout.
+    time.sleep(2)
+    field(w,210,308,str(local),True)
+    time.sleep(1)
+    click(w,518 if direction=="upload" else 1153,343)
     def trigger():
-        click(w,98 if direction=="upload" else 282,164)
+        click(w,98 if direction=="upload" else 282,193)
     return trigger
 
 def approve_ftpdx():
@@ -190,6 +194,51 @@ def sizes(root):
     except (FileNotFoundError,PermissionError):
         return None
 
+# Exact thresholded glyph templates from the two independently manifest-verified
+# FileZilla 3.66.5 NetEm preflights in run 49720708966, artifact 16969823755.
+# Both captures contain identical "Failed transfers" (no count),
+# "Successful transfers (525)" and "Queue: empty" text. This is a restricted
+# visual fallback for this pinned GUI/theme, not a general OCR or success guess.
+# A different theme, layout or count must fail closed.
+FZ_FOOTER_TEMPLATES = (
+    (160, 19, 349, 17, "eNrtl1ESwyAIRHn3v3Q7yWgBJa2SJp2OfESjUddlBSOy7A7jbUM8lKuxMoHyGCZfJXaeXO7UAXIKTE7dIDhHRuRynQozRHOCvyontdgrfC0scJkI7yT37Tmekg12uqKjZ4mSOFtH/bpUtqK+lL7aNMoNRjVOQ27BMgA5AybHXifrJ1QDmmZzdmsPfa0z6PaG3Pa80D1EDbkpmMaFXnrj5JqYawhG68jW+/uSYOTI4aFLI6PkzsIkijIklAv1jFFeY3KbXuxETAZqQnJxOYVPyE3BJFhnPA9ohEhfBjSP3m6JJJAjN86vMbk5mKGmp8jVyhUfspolCVBLklwRGwjDDIO7xXUjwThMjrhlilzZU6y5LaDaxdbV14JPACp2DtwWXnfJssrBNcHMq8HkYbpVzAXj+r+kv//7X7Zs2bJlv2wPu6oB6A=="),
+    (945, 44, 110, 19, "eNrtlOsOgCAIhfne/6VblhcUyTa7/JDN2NHwwAkSWbbsnwbMu2vknJfYSC7Tgk7jrJ0sxgGDKArsT5wCLDYbq/hIkxZG0Ahbz9fSN9mkzT6jwRasxUVTqXNpPTfYeulaF9sv0xVTC4XTYziB6A/rzFTUKbcTmFgHVLUVQReDwOw5Qx6lY3b642zw+d94AzF3AKw="),
+)
+def fz_footer_matches(raw,width,height):
+    if width!=1200 or not 850<=height<=980 or len(raw)!=width*height:
+        return False
+    masks=[(x,y,w,h,zlib.decompress(base64.b64decode(encoded)))
+           for x,y,w,h,encoded in FZ_FOOTER_TEMPLATES]
+    # Both labels must match exactly at a common offset near the bottom.
+    for dy in range(height-76,height-63):
+        for dx in range(-3,4):
+            ok=True
+            for x,y,w,h,mask in masks:
+                if x+dx<0 or x+dx+w>width or dy+y<0 or dy+y+h>height:
+                    ok=False;break
+                sample=b"".join(raw[(dy+y+j)*width+x+dx:(dy+y+j)*width+x+dx+w]
+                                for j in range(h))
+                if bytes(int(v<100) for v in sample)!=mask:
+                    ok=False;break
+            if ok:return True
+    return False
+
+def fz_visual_marker(w,ev):
+    # Read the actual visible window. Do not derive completion from files or
+    # server logs. Keep the exact screenshot which passed the text templates.
+    try:
+        capture=ev/"filezilla-terminal-candidate.png"
+        cmd("import","-window",w,str(capture))
+        width,height=map(int,cmd("identify","-format","%w %h",capture).split())
+        raw=subprocess.run(["convert",str(capture),"-colorspace","gray","-depth","8","gray:-"],
+                           capture_output=True,check=True,timeout=8).stdout
+        if fz_footer_matches(raw,width,height):
+            capture.rename(ev/"filezilla-terminal-verified.png")
+            return "Successful transfers (525); Queue: empty [exact GUI footer match]"
+    except (OSError,ValueError,subprocess.SubprocessError):
+        pass
+    return None
+
 def marker(client,w,direction,ev):
     if client=="FTPDX":
         text=read_clipboard(w,420,715)
@@ -199,11 +248,15 @@ def marker(client,w,direction,ev):
             (ev/"gui-log.txt").write_text(text,encoding="utf-8")
             return m.group(0)
     else:
-        output=cmd(sys.executable,str(ROOT/"gui/linux_access.py"),"status",check=False)
+        try:
+            output=cmd(sys.executable,str(ROOT/"gui/linux_access.py"),"status",check=False)
+        except subprocess.TimeoutExpired:
+            output=""
         (ev/"accessibility.txt").write_text(output,encoding="utf-8")
         if re.search(r"Successful transfers\s*\(525\)",output,re.I) and re.search(r"Queue:\s*empty",output,re.I):
             if not re.search(r"Failed transfers\s*\([1-9]",output,re.I):
                 return "Successful transfers (525); Queue: empty"
+        return fz_visual_marker(w,ev)
     return None
 
 def run_one(client,direction,n,scored,source,expected):
@@ -260,14 +313,20 @@ def run_one(client,direction,n,scored,source,expected):
             screen(ev/"before.png")
             start=time.perf_counter()
             trigger()
+            terminal_deadline=None
             while time.perf_counter()-start<(1500 if NETEM else 120):
                 if p.poll() is not None: raise RuntimeError("GUI exited")
                 if client=="FTPDX" and direction=="upload": approve_ftpdx()
                 if sizes(dst)=={x["path"]:x["bytes"] for x in expected}:
-                    if data_t is None: data_t=time.perf_counter()-start
+                    if data_t is None:
+                        data_t=time.perf_counter()-start
+                        terminal_deadline=time.perf_counter()+60
                     done=marker(client,w,direction,ev)
                     if done:
                         done_t=time.perf_counter()-start;break
+                    if terminal_deadline is not None and time.perf_counter()>terminal_deadline:
+                        reason="Destination ready; GUI terminal marker not observed within 60 seconds"
+                        break
                 time.sleep(.1)
             actual=manifest(dst)
             (ev/"actual-manifest.json").write_text(json.dumps(actual,indent=2))
