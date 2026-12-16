@@ -8,7 +8,7 @@ permissions:
   contents: read
 jobs:
   publish:
-    if: ${{ github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.head_repository.full_name == github.repository && github.event.workflow_run.head_branch == 'main' && github.event.workflow_run.head_sha == '14036b8ade4216c64f3773ce6a067398f9be5439' }}
+    if: ${{ github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.head_repository.full_name == github.repository && github.event.workflow_run.head_branch == 'main' && github.event.workflow_run.head_sha == '1de0e576747ac3cb4274bd4f6b82baaf51bd136b' }}
     runs-on: ubuntu-24.04
     permissions:
       actions: read
