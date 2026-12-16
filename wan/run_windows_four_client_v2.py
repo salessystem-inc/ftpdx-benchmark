@@ -11,6 +11,7 @@ import sys
 import tempfile
 from pathlib import Path
 from run_windows import ROOT, OUT, PORTS, calibrate, ftp_smoke, wait_until, stop
+from precalibration import qualify_before
 
 def stress_upload(target):
     # More than one complete passive-port pool of small files, two sessions,
@@ -78,7 +79,7 @@ def main():
                 return ready.is_file()
             wait_until(started)
             (OUT/"relay-config.json").write_text(json.dumps(dict(profile="TCP stream latency via half-close relay",target=target,ports=PORTS,upstream_ms=target//2,downstream_ms=target-target//2),indent=2),encoding="utf-8")
-            calibrate(target,"before")
+            qualify_before(OUT,target,calibrate,attempts=3)
             ftp_smoke(target)
             stress_upload(target)
             env=dict(os.environ,BENCHMARK_WAN="1",BENCHMARK_LATENCY_MS=str(target))
