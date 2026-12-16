@@ -1,0 +1,66 @@
+"""Test stream relay close semantics using ephemeral loopback sockets."""
+import asyncio
+import sys
+import unittest
+from pathlib import Path
+sys.path.insert(0,str(Path(__file__).resolve().parents[1]/"wan"))
+from halfclose_proxy import relay
+
+class HalfCloseTests(unittest.IsolatedAsyncioTestCase):
+    async def test_concurrent_half_close_preserves_payload_and_reply(self):
+        payload=bytes(range(256))*600
+        answer=b"complete:"+payload[::-1]
+        async def backend(r,w):
+            try:
+                got=await r.read()
+                if got==payload:
+                    w.write(answer)
+                    await w.drain()
+                w.write_eof()
+            finally:
+                w.close()
+                await w.wait_closed()
+        server=await asyncio.start_server(backend,"127.0.0.1",0)
+        port=server.sockets[0].getsockname()[1]
+        proxy=await asyncio.start_server(lambda r,w:relay(r,w,"127.0.0.1",port,.015,.015),"127.0.0.1",0)
+        endpoint=proxy.sockets[0].getsockname()[1]
+        async def client():
+            r,w=await asyncio.open_connection("127.0.0.1",endpoint)
+            try:
+                w.write(payload)
+                await w.drain()
+                w.write_eof()
+                self.assertEqual(await asyncio.wait_for(r.read(),5),answer)
+            finally:
+                w.close()
+                await w.wait_closed()
+        async with server,proxy:
+            await asyncio.gather(*(client() for _ in range(8)))
+
+    async def test_reverse_half_close_keeps_upload_open(self):
+        seen=asyncio.get_running_loop().create_future()
+        async def backend(r,w):
+            try:
+                w.write(b"server EOF")
+                await w.drain()
+                w.write_eof()
+                seen.set_result(await r.read())
+            finally:
+                w.close()
+                await w.wait_closed()
+        server=await asyncio.start_server(backend,"127.0.0.1",0)
+        port=server.sockets[0].getsockname()[1]
+        proxy=await asyncio.start_server(lambda r,w:relay(r,w,"127.0.0.1",port,.015,.015),"127.0.0.1",0)
+        async with server,proxy:
+            r,w=await asyncio.open_connection("127.0.0.1",proxy.sockets[0].getsockname()[1])
+            try:
+                self.assertEqual(await asyncio.wait_for(r.read(),5),b"server EOF")
+                w.write(b"client still sends")
+                await w.drain()
+                w.write_eof()
+                self.assertEqual(await asyncio.wait_for(seen,5),b"client still sends")
+            finally:
+                w.close()
+                await w.wait_closed()
+
+if __name__=="__main__":unittest.main()
