@@ -14,6 +14,7 @@ ROOT=Path(__file__).resolve().parents[1]
 HARNESS="1de0e576747ac3cb4274bd4f6b82baaf51bd136b"
 MATRIX_HARNESS="e95b5fd201ba54218306d94c3da7f11ff829bd6f"
 MATRIX_TARGETS=(10,50,100,200)
+RETRY_HARNESS="1a827c0cefe32eced85278c932814674f30d3f06"
 PORTS={40121,*range(41000,41064)}
 
 def calibration(ev,target):
@@ -42,27 +43,46 @@ def stress_gate(ev,target):
     require({r["file"] for r in s["records"]}==set(expected),"stress file identity mismatch")
     require(all((r["bytes"],r["sha256"])==expected[r["file"]] and r["port"] in PORTS-{40121} for r in s["records"]),"stress content mismatch")
 
+def prehistory_gate(ev,target):
+    history=read(ev/"calibration-before-history.json")
+    require(isinstance(history,list) and 1<=len(history)<=3,"invalid preflight history")
+    for i,item in enumerate(history,1):
+        name=f"calibration-before-attempt-{i}.json"
+        require(item["attempt"]==i and item["file"]==name and item["qualified"] is (i==len(history)),"invalid preflight attempt sequence")
+        record=read(ev/name)
+        ports=record["ports"]
+        require(record["stage"]==f"before-attempt-{i}" and record["target_added_stream_latency_ms"]==target and len(ports)==65 and {p["port"] for p in ports}==PORTS,"invalid attempt calibration identity")
+        valid=[math.isfinite(p["added_ms"]) and abs(p["added_ms"]-target)<=max(3,target*.2) for p in ports]
+        require(all(p["qualified"] is v for p,v in zip(ports,valid)) and record["qualified"] is all(valid) and item["qualified"] is all(valid),"attempt calibration inconsistency")
+    require(dict(record,stage="before")==read(ev/"calibration-before.json"),"final calibration differs from recorded sweep")
+    return ["calibration-before-history.json"]+[i["file"] for i in history]
+
 def main():
     ev=Path(sys.argv[1])
     run,sha,attempt=(os.environ[k] for k in ("SOURCE_RUN","SOURCE_SHA","SOURCE_ATTEMPT"))
-    require(run.isdigit() and attempt.isdigit() and sha in (HARNESS,MATRIX_HARNESS),"unexpected source")
+    require(run.isdigit() and attempt.isdigit() and sha in (HARNESS,MATRIX_HARNESS,RETRY_HARNESS),"unexpected source")
     target=read(ev/"environment.json")["target_added_latency_ms"]
     require(target in (10,30,50,100,200),"non-WAN profile")
     if sha==MATRIX_HARNESS:
         require(target in MATRIX_TARGETS and str(target)==os.environ.get("SOURCE_TARGET"),"matrix target mismatch")
+    history_files=[]
+    if sha==RETRY_HARNESS:
+        require(target==10,"unexpected retry profile")
+        history_files=prehistory_gate(ev,target)
     medians=calibration(ev,target)
     stress_gate(ev,target)
-    provenance,checks=qualify(ev,run,sha,network_profile="TCP stream latency via half-close relay",target=target,allowed_harnesses=(HARNESS,MATRIX_HARNESS))
+    provenance,checks=qualify(ev,run,sha,network_profile="TCP stream latency via half-close relay",target=target,allowed_harnesses=(HARNESS,MATRIX_HARNESS,RETRY_HARNESS))
     rows=read(ev/"results.json")
     fz=[r for r in rows if r["client"]=="FileZilla"]
     require(len(fz)==12 and all(r.get("selection_validated") is True and r.get("selection_marker")=="Selected 83 directories." for r in fz),"FileZilla selection evidence missing")
     subprocess.run([sys.executable,str(ROOT/"wan/report_four_client_v2.py"),str(ev)],check=True)
     require(read(ev/"eligibility.json")["eligible"] is True,"WAN gate failed")
-    suffix=f"-{target}ms" if sha==MATRIX_HARNESS else ""
+    suffix=f"-{target}ms" if sha in (MATRIX_HARNESS,RETRY_HARNESS) else ""
     dest=ROOT/"results/four-client-wan"/f"windows-{run}-{attempt}{suffix}"
     dest.mkdir(parents=True,exist_ok=False)
     for n in ("REPORT.md","summary.json","eligibility.json","environment.json","results.json","manifest.json","upload.svg","download.svg","index.html","provenance.json","ftpdx-source.txt","ffftp-source.txt","binaries.sha256.txt","calibration-before.json","calibration-after.json","calibration-ftp.json","relay-config.json","calibration-stress.json"):
         shutil.copy2(ev/n,dest/("README.md" if n=="REPORT.md" else n))
+    for n in history_files:shutil.copy2(ev/n,dest/n)
     (dest/"manifest-evidence-sha256.json").write_text(json.dumps(checks,indent=2),encoding="utf-8")
     for n in ("upload.svg","download.svg"):
         p=dest/n
