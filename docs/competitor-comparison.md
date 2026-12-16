@@ -52,3 +52,20 @@ The fixed-v1.8.1 WAN matrix has six qualified latency conditions; 200 ms remains
 ## WinSCP terminal observation correction — 2026-12-16
 
 The initial four-client run completed all eight exact manifests, but WinSCP's two GUI completion predicates failed; six other preflights passed. [Detailed current qualification checkpoint and evidence](../results/four-client/README.md). The corrected measurement [49759601032](https://github.com/salessystem-inc/ftpdx-benchmark/actions/runs/49759601032) is in progress. Production publication is pinned to its harness commit; the prior unsuccessful cohort correctly skipped publication. The integration test with real archived data and Git push passed. No official four-client timing ranking yet.
+
+## Qualified four-client results and automatic homepage publication — 2026-12-16
+
+[Measurement run 49759601032](https://github.com/salessystem-inc/ftpdx-benchmark/actions/runs/49759601032) and [publication run 49762804858](https://github.com/salessystem-inc/ftpdx-benchmark/actions/runs/49762804858) both succeeded. The automated commit [bd3f9238](https://github.com/salessystem-inc/ftpdx-benchmark/commit/bd3f9238a6cacc38bf743df7c0b270f5ec5fe9ee) published both root README charts and the [full report](../results/four-client/windows-49759601032-1/README.md). Both READMEs and both chart labels/values were read back from main.
+
+| Product | Upload GUI median s | Download GUI median s | Upload path/size-ready median s (diagnostic) | Download path/size-ready median s (diagnostic) |
+|---|---:|---:|---:|---:|
+| FTPDX v1.9.0 | 8.033 | 4.853 | 6.024 | 3.049 |
+| WinSCP 6.7.2 | 4.945 | 5.165 | 3.854 | 3.906 |
+| FFFTP | 7.297 | 6.113 | 7.296 | 6.112 |
+| FileZilla Client 3.72.1 | 4.333 | 4.251 | 3.761 | 3.639 |
+
+Same Windows runner, 525 files, 18 MB, direct loopback FTP. All 8 preflights and 40 scored trials passed. Downloaded [original ZIP](https://github.com/salessystem-inc/ftpdx-benchmark/actions/runs/49759601032/artifacts/16980368785), verified SHA-256 `37954717c73c549896e75ff83e40fef58fa22b5cb229b592038da0954cbe0598`, ZIP CRC, all 48 full manifest records, raw/aggregate trial equality, and every group's median/min/max. No independently repeated transfer is claimed. The path/size-ready observation is diagnostic, not hash-completion timing. Paired median GUI-minus-ready gaps for FTPDX are 2.003/1.878 s, WinSCP 1.083/1.203 s, FileZilla 0.572/0.601 s, FFFTP approximately 0.001 s (upload/download). Do not subtract observer time to re-rank. In this cohort FTPDX is fourth on official upload and second on official download. FileZilla is first in both. Mixed source/distribution provenance and version pins are disclosed. Future observer optimization and WAN/large-file four-client tests should preserve this baseline.
+
+The separate [10,000-file Case E](../results/scaled/windows-49747063784-1/E/README.md) also qualified and was automatically published in commit [350f922b](https://github.com/salessystem-inc/ftpdx-benchmark/commit/350f922b6c72d5e2bd37f3cce8ea28ca8c630cd7). FTPDX v1.9.0 upload 103.983 s versus v1.8.1 128.490 s and FFFTP 183.514 s; download 66.624 s versus 66.841 s and 113.750 s. Downloaded original artifact 16981946684: SHA-256 `bb53cbdde48680e9a4f43075bdd1acb2dab15ce77edc901e6bede0d4064f8e31`, CRC, all 36 full recorded manifests and all medians/ranges verified. This is a separate three-build cohort, not a four-client ranking.
+
+日本語：4製品の正式比較とトップページ自動公開が成立。通常環境ではFileZillaが両方向で最速、FTPDXはUpload 4位・Download 2位。測定値は補正せず公開。10,000件の3ビルド比較も自動公開成功。今後はWinSCP・FileZillaを含むWAN・大量ファイル比較と測定側負荷の改善が課題。
