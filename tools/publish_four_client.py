@@ -17,6 +17,7 @@ REVISIONS={"ftpdx-source.txt":"738ec0486cdcc4f51aadb77df403e3a47b092de3",
            "ffftp-source.txt":"c0347d1d6cdeccc4a58d7b0600488a456bacb4d3"}
 VERSIONS={"WinSCP":"6.7.2","FileZilla":"3.72.1"}
 HARNESS="496ac4bd70f3a294d53a5fa0047612934e848a8b"
+ACTIVE_HARNESS="b313d7819cc9ac3777c935c4d88d002867582186"
 
 def read(p):
     return json.loads(p.read_text(encoding="utf-8-sig"))
@@ -26,7 +27,7 @@ def require(ok,message):
 
 def qualify(ev,run,sha):
     env=read(ev/"environment.json")
-    require(sha==HARNESS and str(env["run"])==run and env["commit"]==sha,"unexpected run/commit")
+    require(sha in (HARNESS,ACTIVE_HARNESS) and str(env["run"])==run and env["commit"]==sha,"unexpected run/commit")
     require(env["network_profile"]=="direct loopback" and env["target_added_latency_ms"]==0,"unexpected network")
     for name,revision in REVISIONS.items():
         require((ev/name).read_text(encoding="utf-8-sig").strip()==revision,"source mismatch")
