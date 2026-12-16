@@ -1,0 +1,10 @@
+{
+  "qualified": true,
+  "target": 50,
+  "passive_ports_observed": [
+    41012,
+    41042,
+    41017
+  ],
+  "bytes": 4096
+}

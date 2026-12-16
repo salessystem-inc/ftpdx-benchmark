@@ -1,0 +1,12 @@
+{
+  "os": "Windows-2022Server-10.0.20348-SP0",
+  "cpu": "AMD64 Family 25 Model 17 Stepping 1, AuthenticAMD",
+  "logical_cpus": 4,
+  "run": "49867555328",
+  "commit": "e95b5fd201ba54218306d94c3da7f11ff829bd6f",
+  "poll_seconds": 0.1,
+  "mode": "fresh profiles; foreground native GUI; isolated FTP and binary",
+  "scope": "source-built FTPDX/FFFTP; pinned signed distribution WinSCP/FileZilla; GUI only",
+  "network_profile": "TCP stream latency via half-close relay",
+  "target_added_latency_ms": 50
+}

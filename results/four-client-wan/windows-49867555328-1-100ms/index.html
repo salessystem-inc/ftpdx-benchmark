@@ -1,0 +1,95 @@
+<!doctype html><html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>FTPDX GUI Benchmark</title><style>body{font:16px/1.65 system-ui,sans-serif;max-width:1080px;margin:40px auto;padding:0 20px;color:#17243a}h1{font-size:32px}table{border-collapse:collapse;width:100%}td,th{padding:12px;border-bottom:1px solid #dbe3ed;text-align:left}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#f4f6fa;padding:18px}a{color:#174fa2}.status{font-weight:700}.chart{margin:24px 0;padding:16px 0;border-top:1px solid #dbe3ed}.barrow{display:grid;grid-template-columns:minmax(84px,140px) 1fr 85px;gap:12px;align-items:center;margin:14px 0}.track{position:relative;height:26px;background:#edf1f6}.bar{height:100%;background:#376ba6}.range{position:absolute;top:12px;border-top:2px solid #17243a}.axis{display:flex;justify-content:space-between;margin-left:152px;margin-right:97px;font-size:12px}.small{font-size:13px;color:#526175}@media(max-width:560px){.barrow{grid-template-columns:80px 1fr 75px;gap:6px}.axis{margin-left:86px;margin-right:81px}}</style><h1>FTPDX four-client WAN comparison</h1><p>Added TCP stream latency: 100 ms — application echo calibrated, not packet RTT</p><p class="status">Validated / 検証成立</p><p>Actual GUI-to-GUI, same runner, fresh destination, loopback FTP, 525 files / 18,000,000 bytes. Five verified scored trials per product/direction. AI-authored, developer-commissioned test, not independent certification.</p><p>正式比較不成立時には速度数値・順位を表示しません。</p><p><a href="https://github.com/salessystem-inc/ftpdx-benchmark/actions/runs/49867555328">GitHub Actions evidence</a></p><section class="chart"><h2>アップロード / Upload</h2><p>中央値（秒） / Median seconds — shorter is better</p><div class="axis"><span>0</span><span>340.056 s</span></div><div class="barrow"><strong>FTPDX</strong><div class="track"><div class="bar" style="width:23.26154528%"></div><div class="range" style="left:23.14853018%;width:0.72023150%"></div></div><span>79.102 s</span></div><div class="barrow"><strong>FFFTP</strong><div class="track"><div class="bar" style="width:82.54891776%"></div><div class="range" style="left:82.47193491%;width:0.16725240%"></div></div><span>280.713 s</span></div><div class="barrow"><strong>WinSCP</strong><div class="track"><div class="bar" style="width:99.96588649%"></div><div class="range" style="left:99.85096759%;width:0.14903241%"></div></div><span>339.940 s</span></div><div class="barrow"><strong>FileZilla</strong><div class="track"><div class="bar" style="width:33.35152796%"></div><div class="range" style="left:33.29926169%;width:0.08596019%"></div></div><span>113.414 s</span></div><p class="small">細線：最小〜最大 / thin line: observed min–max</p></section><section class="chart"><h2>ダウンロード / Download</h2><p>中央値（秒） / Median seconds — shorter is better</p><div class="axis"><span>0</span><span>252.299 s</span></div><div class="barrow"><strong>FTPDX</strong><div class="track"><div class="bar" style="width:17.08245840%"></div><div class="range" style="left:17.05096277%;width:0.07348971%"></div></div><span>43.099 s</span></div><div class="barrow"><strong>FFFTP</strong><div class="track"><div class="bar" style="width:81.48718276%"></div><div class="range" style="left:81.42586805%;width:0.11928329%"></div></div><span>205.591 s</span></div><div class="barrow"><strong>WinSCP</strong><div class="track"><div class="bar" style="width:99.84880844%"></div><div class="range" style="left:99.68052594%;width:0.31947406%"></div></div><span>251.918 s</span></div><div class="barrow"><strong>FileZilla</strong><div class="track"><div class="bar" style="width:29.35208587%"></div><div class="range" style="left:29.32906874%;width:0.04959022%"></div></div><span>74.055 s</span></div><p class="small">細線：最小〜最大 / thin line: observed min–max</p></section><table><thead><tr><th>Client</th><th>Direction</th><th>Verified</th><th>Median (s)</th><th>Min</th><th>Max</th></tr></thead><tbody><tr><td>FTPDX</td><td>upload</td><td>5/5</td><td>79.102</td><td>78.718</td><td>81.167</td></tr><tr><td>FTPDX</td><td>download</td><td>5/5</td><td>43.099</td><td>43.019</td><td>43.205</td></tr><tr><td>FFFTP</td><td>upload</td><td>5/5</td><td>280.713</td><td>280.451</td><td>281.020</td></tr><tr><td>FFFTP</td><td>download</td><td>5/5</td><td>205.591</td><td>205.437</td><td>205.738</td></tr><tr><td>WinSCP</td><td>upload</td><td>5/5</td><td>339.940</td><td>339.549</td><td>340.056</td></tr><tr><td>WinSCP</td><td>download</td><td>5/5</td><td>251.918</td><td>251.493</td><td>252.299</td></tr><tr><td>FileZilla</td><td>upload</td><td>5/5</td><td>113.414</td><td>113.236</td><td>113.529</td></tr><tr><td>FileZilla</td><td>download</td><td>5/5</td><td>74.055</td><td>73.997</td><td>74.122</td></tr></tbody></table><h2>Verification / 証跡</h2><pre>{
+  &quot;eligible&quot;: true,
+  &quot;environment&quot;: {
+    &quot;os&quot;: &quot;Windows-2022Server-10.0.20348-SP0&quot;,
+    &quot;cpu&quot;: &quot;AMD64 Family 26 Model 2 Stepping 1, AuthenticAMD&quot;,
+    &quot;logical_cpus&quot;: 4,
+    &quot;run&quot;: &quot;49867555328&quot;,
+    &quot;commit&quot;: &quot;e95b5fd201ba54218306d94c3da7f11ff829bd6f&quot;,
+    &quot;poll_seconds&quot;: 0.1,
+    &quot;mode&quot;: &quot;fresh profiles; foreground native GUI; isolated FTP and binary&quot;,
+    &quot;scope&quot;: &quot;source-built FTPDX/FFFTP; pinned signed distribution WinSCP/FileZilla; GUI only&quot;,
+    &quot;network_profile&quot;: &quot;TCP stream latency via half-close relay&quot;,
+    &quot;target_added_latency_ms&quot;: 100
+  },
+  &quot;source_evidence&quot;: {
+    &quot;ffftp-source.txt&quot;: &quot;c0347d1d6cdeccc4a58d7b0600488a456bacb4d3&quot;,
+    &quot;binaries.sha256.txt&quot;: &quot;Algorithm : SHA256\nHash      : 6F3B9C94C1758A46A31F3733FE32818512A0DDE0E148FC3619706B68FC007045\nPath      : D:\\a\\ftpdx-benchmark\\ftpdx-benchmark\\upstream\\bin\\Release\\net10.0-windows\\FTPDX.exe\n\nAlgorithm : SHA256\nHash      : 379014F2A13B1A95DA828CCEAB31197E9C4EA50184AF76F1C37A161A312CAF95\nPath      : D:\\a\\ftpdx-benchmark\\ftpdx-benchmark\\upstream-ffftp\\Release\\x64\\ffftp.exe&quot;,
+    &quot;ftpdx-source.txt&quot;: &quot;738ec0486cdcc4f51aadb77df403e3a47b092de3&quot;,
+    &quot;ffftp-compiler-mode.txt&quot;: &quot;/permissive (FFFTP compatibility retry)&quot;
+  },
+  &quot;summary&quot;: [
+    {
+      &quot;client&quot;: &quot;FTPDX&quot;,
+      &quot;direction&quot;: &quot;upload&quot;,
+      &quot;attempts&quot;: 5,
+      &quot;verified&quot;: 5,
+      &quot;median_seconds&quot;: 79.10233440000002,
+      &quot;min_seconds&quot;: 78.71801950000008,
+      &quot;max_seconds&quot;: 81.16721159999997
+    },
+    {
+      &quot;client&quot;: &quot;FTPDX&quot;,
+      &quot;direction&quot;: &quot;download&quot;,
+      &quot;attempts&quot;: 5,
+      &quot;verified&quot;: 5,
+      &quot;median_seconds&quot;: 43.098895099999936,
+      &quot;min_seconds&quot;: 43.0194319000002,
+      &quot;max_seconds&quot;: 43.20484579999993
+    },
+    {
+      &quot;client&quot;: &quot;FFFTP&quot;,
+      &quot;direction&quot;: &quot;upload&quot;,
+      &quot;attempts&quot;: 5,
+      &quot;verified&quot;: 5,
+      &quot;median_seconds&quot;: 280.71273930000007,
+      &quot;min_seconds&quot;: 280.4509543000004,
+      &quot;max_seconds&quot;: 281.0197065000002
+    },
+    {
+      &quot;client&quot;: &quot;FFFTP&quot;,
+      &quot;direction&quot;: &quot;download&quot;,
+      &quot;attempts&quot;: 5,
+      &quot;verified&quot;: 5,
+      &quot;median_seconds&quot;: 205.5914588000005,
+      &quot;min_seconds&quot;: 205.43676229999983,
+      &quot;max_seconds&quot;: 205.73771300000044
+    },
+    {
+      &quot;client&quot;: &quot;WinSCP&quot;,
+      &quot;direction&quot;: &quot;upload&quot;,
+      &quot;attempts&quot;: 5,
+      &quot;verified&quot;: 5,
+      &quot;median_seconds&quot;: 339.9402269000002,
+      &quot;min_seconds&quot;: 339.549438,
+      &quot;max_seconds&quot;: 340.0562319999999
+    },
+    {
+      &quot;client&quot;: &quot;WinSCP&quot;,
+      &quot;direction&quot;: &quot;download&quot;,
+      &quot;attempts&quot;: 5,
+      &quot;verified&quot;: 5,
+      &quot;median_seconds&quot;: 251.9176819000004,
+      &quot;min_seconds&quot;: 251.49310659999992,
+      &quot;max_seconds&quot;: 252.29913690000012
+    },
+    {
+      &quot;client&quot;: &quot;FileZilla&quot;,
+      &quot;direction&quot;: &quot;upload&quot;,
+      &quot;attempts&quot;: 5,
+      &quot;verified&quot;: 5,
+      &quot;median_seconds&quot;: 113.41394930000024,
+      &quot;min_seconds&quot;: 113.23621460000004,
+      &quot;max_seconds&quot;: 113.52852760000042
+    },
+    {
+      &quot;client&quot;: &quot;FileZilla&quot;,
+      &quot;direction&quot;: &quot;download&quot;,
+      &quot;attempts&quot;: 5,
+      &quot;verified&quot;: 5,
+      &quot;median_seconds&quot;: 74.05505930000072,
+      &quot;min_seconds&quot;: 73.9969873,
+      &quot;max_seconds&quot;: 74.1221030000006
+    }
+  ]
+}</pre></html>
