@@ -10,7 +10,7 @@ FTPDX開発元の依頼によりAI支援で設計した公開比較検証プロ�
 
 ### 最新の検証状況
 
-- [4製品の同一Runner正式測定](https://github.com/salessystem-inc/ftpdx-benchmark/actions/runs/49757085090)：実行中、正式順位未確定。
+- [4製品の正式比較・検証状況](results/four-client/README.md)：正式比較成立時に本ページ上部へUpload／Download比較グラフを自動掲載。
 - [WAN追加測定・校正証跡](docs/wan-v0.5-followup.md)：v1.8.1固定比較で100msまで6条件成立。100msでUpload 3.26倍、Download 4.68倍（対FFFTP、同一Runner）。200msは実行中。
 
 
