@@ -26,3 +26,7 @@ From 2026-12-16, every FTPDX release-performance review must account for all thr
 - [Scaled-publication regression checks](https://github.com/salessystem-inc/ftpdx-benchmark/actions/runs/49747639192) passed; actual publication has not yet executed.
 
 日本語：毎回の速度検証でWinSCP・FFFTP・FileZilla Clientを固定比較対象に含める。未成立の場合は未測定・検証不成立と明示する。独自ソースビルドと配布版の比較は区別し、同じRunnerで全対象の実GUI測定が成立するまで4製品ランキングは掲載しない。
+
+## Preflight update (2026-12-16)
+
+Run 49748611134 acquired both pinned executables. Authenticode status was Valid for both. WinSCP product version 6.7.2.0; FileZilla product version `3, 72, 1, 0`. The latter was rejected solely by the dot-only version gate before any transfers. The exact component normalization was corrected in commit 3a22ab9bc65295a7e5f23c766e36d657085edef0 without weakening signature or version checks. [Original provenance artifact](https://github.com/salessystem-inc/ftpdx-benchmark/actions/runs/49748611134/artifacts/16975471774). No competitor timing claim. [New v1.9.0/FFFTP qualified 30 ms results](../results/wan/windows-49744823044-1/README.md).
