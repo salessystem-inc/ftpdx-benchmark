@@ -8,6 +8,13 @@ An open, reproducible comparison project commissioned by the FTPDX developer and
 
 Every FTPDX release-performance review accounts for [WinSCP](https://winscp.net/eng/index.php), [FFFTP](https://github.com/ffftp/ffftp), and [FileZilla Client](https://filezilla-project.org/). Missing or unqualified results remain explicit; historical measurements from other runners are not substitutes. [Comparison policy and qualification status](docs/competitor-comparison.md).
 
+## v1.9.0 — Case B, 5,000-file verified comparison
+
+![Upload](results/scaled/windows-49747063784-B-checkpoint/upload.svg)
+![Download](results/scaled/windows-49747063784-B-checkpoint/download.svg)
+
+Same Windows runner, 5,000 files / 180 MB: v1.9.0 vs FFFTP upload 60.632 vs 72.122 s; download 31.531 vs 59.618 s. Upload 18.7% shorter than v1.8.1. 30/30 scored verified. WinSCP/FileZilla not measured in this cohort. [Trials, observation costs and evidence](results/scaled/windows-49747063784-B-checkpoint/README.md).
+
 ## v1.9.0 — Case A direct-loopback three-build comparison
 
 ![Upload](results/scaled/windows-49747063784-A-checkpoint/upload.svg)
