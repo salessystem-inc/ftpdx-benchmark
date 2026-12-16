@@ -102,7 +102,7 @@ def main():
             section="\n".join([TOP_START,title,"",note,"",f"![Upload]({rel}/upload.svg)","",f"![Download]({rel}/download.svg)","",f"[Full report / 詳細]({rel}/README.md) · [Actions](https://github.com/salessystem-inc/ftpdx-benchmark/actions/runs/{run})",TOP_END])
             changes.append((p,replace_homepage(p.read_text(encoding="utf-8"),section)))
         for p,s in changes:p.write_text(s,encoding="utf-8")
-    root=dest.parent
-    (root/"README.md").write_text("# Qualified four-client WAN latency cohorts\n\n"+"\n".join(f"- [{p.name}]({p.name}/README.md)" for p in sorted(root.iterdir(),reverse=True) if p.is_dir() and (p/"README.md").exists())+"\n",encoding="utf-8")
+    from four_client_wan_index import update
+    update(dest.parent)
 
 if __name__=="__main__":main()
