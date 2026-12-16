@@ -12,6 +12,8 @@ from pathlib import Path
 from publish_four_client import qualify, read, require, replace_homepage, TOP_START, TOP_END, CLIENTS
 ROOT=Path(__file__).resolve().parents[1]
 HARNESS="1de0e576747ac3cb4274bd4f6b82baaf51bd136b"
+MATRIX_HARNESS="e95b5fd201ba54218306d94c3da7f11ff829bd6f"
+MATRIX_TARGETS=(10,50,100,200)
 PORTS={40121,*range(41000,41064)}
 
 def calibration(ev,target):
@@ -43,18 +45,21 @@ def stress_gate(ev,target):
 def main():
     ev=Path(sys.argv[1])
     run,sha,attempt=(os.environ[k] for k in ("SOURCE_RUN","SOURCE_SHA","SOURCE_ATTEMPT"))
-    require(run.isdigit() and attempt.isdigit() and sha==HARNESS,"unexpected source")
+    require(run.isdigit() and attempt.isdigit() and sha in (HARNESS,MATRIX_HARNESS),"unexpected source")
     target=read(ev/"environment.json")["target_added_latency_ms"]
     require(target in (10,30,50,100,200),"non-WAN profile")
+    if sha==MATRIX_HARNESS:
+        require(target in MATRIX_TARGETS and str(target)==os.environ.get("SOURCE_TARGET"),"matrix target mismatch")
     medians=calibration(ev,target)
     stress_gate(ev,target)
-    provenance,checks=qualify(ev,run,sha,network_profile="TCP stream latency via half-close relay",target=target,allowed_harnesses=(HARNESS,))
+    provenance,checks=qualify(ev,run,sha,network_profile="TCP stream latency via half-close relay",target=target,allowed_harnesses=(HARNESS,MATRIX_HARNESS))
     rows=read(ev/"results.json")
     fz=[r for r in rows if r["client"]=="FileZilla"]
     require(len(fz)==12 and all(r.get("selection_validated") is True and r.get("selection_marker")=="Selected 83 directories." for r in fz),"FileZilla selection evidence missing")
     subprocess.run([sys.executable,str(ROOT/"wan/report_four_client_v2.py"),str(ev)],check=True)
     require(read(ev/"eligibility.json")["eligible"] is True,"WAN gate failed")
-    dest=ROOT/"results/four-client-wan"/f"windows-{run}-{attempt}"
+    suffix=f"-{target}ms" if sha==MATRIX_HARNESS else ""
+    dest=ROOT/"results/four-client-wan"/f"windows-{run}-{attempt}{suffix}"
     dest.mkdir(parents=True,exist_ok=False)
     for n in ("REPORT.md","summary.json","eligibility.json","environment.json","results.json","manifest.json","upload.svg","download.svg","index.html","provenance.json","ftpdx-source.txt","ffftp-source.txt","binaries.sha256.txt","calibration-before.json","calibration-after.json","calibration-ftp.json","relay-config.json","calibration-stress.json"):
         shutil.copy2(ev/n,dest/("README.md" if n=="REPORT.md" else n))
