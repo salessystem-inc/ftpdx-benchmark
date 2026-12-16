@@ -80,6 +80,80 @@ def source_item(w,direction):
         except Exception:continue
     return items[0] if len(items)==1 else None
 
+def fz_unblocked(pid,w):
+    """Native main-window readiness; never click through an unknown modal."""
+    if not w.is_enabled():return False
+    for win in gui.windows(pid,"win32"):
+        if win.handle==w.handle or not win.is_visible():continue
+        rect=win.rectangle()
+        if rect.width()>100 and rect.height()>30 and win.class_name().lower() not in (
+                "tooltips_class32","thintwindow","ttbxhintwindow"):
+            return False
+    return not any(c.is_visible() and c.element_info.name.strip() in (
+        "Welcome to FileZilla","Insecure FTP connection")
+        for c in w.descendants(control_type="Window"))
+
+def fz_pane_status(w,direction,expected_text):
+    """Verify exact status in source pane, not just a visible first row."""
+    mid=(w.rectangle().left+w.rectangle().right)/2
+    matches=[]
+    for c in w.descendants(control_type="Text"):
+        if not c.is_visible() or not c.is_enabled():continue
+        if c.element_info.name.strip()!=expected_text:continue
+        if (c.rectangle().mid_point().x<mid)!=(direction=="upload"):continue
+        matches.append(c)
+    return len(matches)==1
+
+def fz_prepare_selection(pid,w,direction,port,ev):
+    # Welcome may be posted AFTER server login, even after listing completes.
+    # Startup acknowledgements and selection remain outside the measured interval.
+    deadline=time.monotonic()+60
+    stable=None
+    selected_text="Selected 83 directories."
+    while time.monotonic()<deadline:
+        if confirm_known(pid,"FileZilla",port):
+            stable=None
+            time.sleep(.25)
+            continue
+        if not fz_unblocked(pid,w):
+            stable=None
+            time.sleep(.25)
+            continue
+        if stable is None:stable=time.monotonic()
+        if time.monotonic()-stable<2:
+            time.sleep(.25)
+            continue
+        item=source_item(w,direction)
+        if item is None or not item.is_enabled():
+            time.sleep(.25)
+            continue
+        if not fz_pane_status(w,direction,"83 directories") and not fz_pane_status(w,direction,selected_text):
+            time.sleep(.25)
+            continue
+        # Check the opposite pane has completed its empty destination listing.
+        other="download" if direction=="upload" else "upload"
+        if not fz_pane_status(w,other,"Empty directory."):
+            time.sleep(.25)
+            continue
+        w.set_focus()
+        item.click_input()
+        gui.send_keys("^a")
+        time.sleep(.25)
+        if confirm_known(pid,"FileZilla",port) or not fz_unblocked(pid,w):
+            stable=None
+            continue
+        if not fz_pane_status(w,direction,selected_text):
+            stable=None
+            continue
+        snapshot(pid,ev,"selected")
+        # The screenshot/inventory may take time; verify again immediately.
+        if fz_unblocked(pid,w) and fz_pane_status(w,direction,selected_text):
+            item=source_item(w,direction)
+            if item is not None and item.is_enabled():
+                return item
+        stable=None
+    raise RuntimeError("FileZilla setup: source selection or modal readiness not validated")
+
 def terminal_state(pid,w,product,diagnostic=None):
     # Observe actual controls; a filesystem match alone is never sufficient.
     info={} if diagnostic is None else diagnostic
@@ -175,10 +249,15 @@ def run(product,exe,direction,source,expected,n,scored):
             except Exception:pass
             time.sleep(2)
             snapshot(p.pid,ev,"connected")
-            item=gui.wait_for(lambda:source_item(w,direction),timeout=20)
-            item.click_input()
-            gui.send_keys("^a")
-            snapshot(p.pid,ev,"selected")
+            if product=="FileZilla":
+                item=fz_prepare_selection(p.pid,w,direction,port,ev)
+                row["selection_validated"]=True
+                row["selection_marker"]="Selected 83 directories."
+            else:
+                item=gui.wait_for(lambda:source_item(w,direction),timeout=20)
+                item.click_input()
+                gui.send_keys("^a")
+                snapshot(p.pid,ev,"selected")
             start=time.perf_counter()
             if product=="WinSCP":
                 gui.send_keys("{F5}")
@@ -199,8 +278,18 @@ def run(product,exe,direction,source,expected,n,scored):
             sizes={x["path"]:x["bytes"] for x in expected}
             while time.perf_counter()<deadline:
                 if p.poll() is not None:raise RuntimeError("GUI exited")
+                if product=="FileZilla" and any(
+                    win.is_visible() and win.window_text().strip()=="Welcome to FileZilla"
+                    for win in gui.windows(p.pid,"win32")):
+                    raise RuntimeError("FileZilla startup modal appeared after timer start")
                 confirm_known(p.pid,product,port)
-                if gui.paths_and_sizes(dest)==sizes:
+                observed=gui.paths_and_sizes(dest)
+                if product=="FileZilla" and not observed and time.perf_counter()-start>60:
+                    # Distinguish a trigger failure from a long active transfer.
+                    traffic=log.read_text(encoding="utf-8",errors="replace")
+                    if not any(" "+cmd+" " in traffic for cmd in ("MKD","STOR","RETR")):
+                        raise RuntimeError("FileZilla transfer initiation not observed in 60 seconds")
+                if observed==sizes:
                     if row["seconds_data_ready"] is None:
                         row["seconds_data_ready"]=time.perf_counter()-start
                     q0=time.perf_counter()
@@ -225,6 +314,12 @@ def run(product,exe,direction,source,expected,n,scored):
             snapshot(p.pid,ev,"data-ready")
     except Exception as exc:
         row["reason"]=(type(exc).__name__+": "+str(exc)).replace(password,"[redacted]")
+        try:
+            partial=gui.manifest(dest)
+            (ev/"partial-manifest.json").write_text(json.dumps(partial,indent=2),encoding="utf-8")
+            row["partial_file_count"]=len(partial)
+        except Exception:
+            pass
         if p and p.poll() is None:
             try:snapshot(p.pid,ev,"error")
             except Exception:pass
