@@ -1,0 +1,89 @@
+name: Publication integration check (real archived evidence, no new ranking)
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/publication-integration-check.yml']
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    permissions:
+      actions: read
+      contents: write
+    concurrency:
+      group: wan-report-publication
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/download-artifact@v4
+        with:
+          name: windows-scaled-A-evidence
+          path: integration-evidence/A
+          github-token: ${{ github.token }}
+          run-id: 49747063784
+      - uses: actions/download-artifact@v4
+        with:
+          name: windows-scaled-B-evidence
+          path: integration-evidence/B
+          github-token: ${{ github.token }}
+          run-id: 49747063784
+      - uses: actions/download-artifact@v4
+        with:
+          name: four-client-windows-evidence
+          path: integration-evidence/rejected
+          github-token: ${{ github.token }}
+          run-id: 49757085090
+      - name: Run real evidence through production validators
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import json, os, sys
+          from pathlib import Path
+          sys.path.insert(0, "tools")
+          import publish_scaled as scaled
+          import publish_four_client as four
+          root=Path("integration-evidence")
+          for case in ("A","B"):
+              ev=root/case
+              checks=scaled.qualify(ev,case,"49747063784","d1b5f3bdcd9b3a79bebe4722389941b67f637dba")
+              assert len(checks)==36
+              assert json.loads((ev/"eligibility.json").read_text())["eligible"] is True
+              for name in ("upload.svg","download.svg","REPORT.md","summary.json"):
+                  assert (ev/name).stat().st_size>0
+              print(case, "qualified: 36 manifests, generated report and charts")
+          ev=root/"rejected"
+          try:
+              four.qualify(ev,"49757085090",four.HARNESS)
+          except ValueError as exc:
+              assert str(exc)=="incomplete cohort",str(exc)
+              print("Expected rejection:",exc)
+          else:
+              raise AssertionError("Unqualified cohort passed")
+          assert not (ev/"upload.svg").exists()
+          assert not (ev/"download.svg").exists()
+          dest=Path("results/publication-checks")
+          dest.mkdir(parents=True,exist_ok=True)
+          run=os.environ["GITHUB_RUN_ID"]
+          p=dest/(run+".md")
+          p.write_text("# Publication integration check / 自動公開統合検証\n\n"
+              "This is a publication test, not a new product speed benchmark.\n\n"
+              f"Actions: https://github.com/salessystem-inc/ftpdx-benchmark/actions/runs/{run}\n\n"
+              "- Actual archived Case A and B evidence: 36/36 manifests each, production validator accepted, reports and charts regenerated.\n"
+              "- Actual incomplete four-client evidence: correctly rejected, no speed charts.\n"
+              "- Only this diagnostic record is committed; historical rankings are unchanged.\n"
+              "- Successful automated Git commit/push is independently observable in repository history.\n",encoding="utf-8")
+          PY
+      - name: Verify real repository publication
+        run: |
+          set -euo pipefail
+          git config user.name github-actions[bot]
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -- "results/publication-checks/$GITHUB_RUN_ID.md"
+          git commit -m "Record real-evidence publication integration check $GITHUB_RUN_ID"
+          git push origin HEAD:main
+          git ls-remote origin refs/heads/main
