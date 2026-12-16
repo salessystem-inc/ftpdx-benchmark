@@ -4,6 +4,16 @@
 
 FTPDX開発元の依頼によりAI支援で設計した公開比較検証プロジェクトです。第三者機関の認証やOpenAIによる推奨ではありません。
 
+## 最新の正式GUI比較 — Windows、FTPDX v1.8.1
+
+[実測グラフ・詳細レポート](results/gui/windows-49719124467-1/README.md) ／ [Actions実測証跡](https://github.com/salessystem-inc/ftpdx-benchmark/actions/runs/49719124467)
+
+![アップロード所要時間](results/gui/windows-49719124467-1/upload.svg)
+
+![ダウンロード所要時間](results/gui/windows-49719124467-1/download.svg)
+
+正式測定20回すべてで全件照合成功。アップロードはFFFTP（6.967秒対7.842秒）、ダウンロードはFTPDX（4.210秒対5.316秒）が高速でした。v1.7.11との比較は別runnerのため、厳密なバージョン間比較ではありません。初回結果も以下にそのまま保存しています。
+
 ## 初回の正式GUI比較 — Windows
 
 [実測グラフ・詳細レポート](results/gui/windows-49632399840-1/README.md) ／ [全測定証跡のリリース](https://github.com/salessystem-inc/ftpdx-benchmark/releases/tag/gui-windows-49632399840-1)

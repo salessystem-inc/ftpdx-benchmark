@@ -1,0 +1,135 @@
+name: WAN v0.5 Linux packet-delay GUI benchmark
+on:
+  workflow_dispatch:
+    inputs:
+      latency_ms:
+        description: Added packet round-trip delay (ms)
+        type: choice
+        required: true
+        default: '30'
+        options: ['0','1','10','30','50','100','200']
+  push:
+    branches: [main]
+    paths: ['.github/workflows/wan-linux-gui.yml']
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 300
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: salessystem-inc/ftpdx
+          ref: 14801340834c4c613c2d8e095e52c9e41c107231
+          path: upstream
+          persist-credentials: false
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '10.0.x'
+      - name: Build FTPDX desktop
+        run: |
+          mkdir -p evidence-linux-source
+          set -o pipefail
+          dotnet build upstream/src/FTPDX.Desktop/FTPDX.Desktop.csproj -c Release 2>&1 | tee evidence-linux-source/ftpdx-build.log
+          git -C upstream rev-parse HEAD > evidence-linux-source/ftpdx-commit.txt
+          sha256sum upstream/src/FTPDX.Desktop/bin/Release/net10.0/FTPDX.dll > evidence-linux-source/ftpdx.sha256
+      - name: Enable signed Ubuntu source archives and build FileZilla
+        run: |
+          set -euo pipefail
+          sudo sed -i 's/^Types: deb$/Types: deb deb-src/' /etc/apt/sources.list.d/ubuntu.sources
+          sudo apt-get update
+          sudo apt-get install -y dpkg-dev fakeroot
+          sudo apt-get build-dep -y filezilla
+          mkdir -p filezilla-source
+          cd filezilla-source
+          apt-get source filezilla=3.66.5-2build2
+          sha256sum *.dsc *.tar.* > ../evidence-linux-source/filezilla-source.sha256
+          cd filezilla-3.66.5
+          DEB_BUILD_OPTIONS="parallel=4 nocheck" dpkg-buildpackage -b -us -uc 2>&1 | tee ../../evidence-linux-source/filezilla-build.log
+          cd ..
+          sha256sum *.deb > ../evidence-linux-source/filezilla-packages.sha256
+          sudo apt-get install -y ./filezilla-common_*.deb ./filezilla_*_amd64.deb xvfb xdotool openbox imagemagick x11-utils
+          sha256sum "$(command -v filezilla)" > ../evidence-linux-source/filezilla-binary.sha256
+      - name: Prepare actual Linux GUI automation
+        run: |
+          sudo apt-get install -y python3-pyatspi python3-venv at-spi2-core dbus-x11 xclip
+          /usr/bin/python3 -m venv --system-site-packages .gui-venv
+          .gui-venv/bin/python -m pip install pyftpdlib==2.0.1
+          mkdir -p evidence-linux-netem
+          cp evidence-linux-source/*.txt evidence-linux-source/*.sha256 evidence-linux-netem/
+          cp evidence-linux-source/filezilla-source.sha256 evidence-linux-netem/source-filezilla.sha256.txt
+          cp evidence-linux-source/ftpdx-commit.txt evidence-linux-netem/source-ftpdx.txt
+      - name: Calibrate dedicated packet network and perform GUI transfers
+        env:
+          BENCHMARK_LATENCY_MS: ${{ inputs.latency_ms || '30' }}
+        run: |
+          sudo apt-get install -y iproute2 iputils-ping
+          bash wan/netem_gui.sh
+      - name: Independently validate and render packet-delay GUI report
+        if: always()
+        run: |
+          mkdir -p evidence-linux-netem
+          set -o pipefail
+          python3 wan/report_linux.py evidence-linux-netem | tee -a "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: linux-netem-gui-evidence
+          path: evidence-linux-netem/
+          retention-days: 90
+
+  publish:
+    needs: build
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    concurrency:
+      group: wan-report-publication
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/download-artifact@v4
+        with:
+          name: linux-netem-gui-evidence
+          path: evidence-linux-netem
+      - name: Revalidate and publish qualified packet-delay GUI results
+        env:
+          RUN_ID: ${{ github.run_id }}
+          RUN_SHA: ${{ github.sha }}
+        run: |
+          set -euo pipefail
+          python3 wan/report_linux.py evidence-linux-netem
+          python3 - <<'PY'
+          import json,os
+          from pathlib import Path
+          e=json.loads(Path("evidence-linux-netem/environment.json").read_text())
+          assert str(e["run"])==os.environ["RUN_ID"] and e["commit"]==os.environ["RUN_SHA"]
+          PY
+          key="linux-netem-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
+          target="results/wan/$key"
+          mkdir -p "$target"
+          for f in REPORT.md summary.json eligibility.json index.html upload.svg download.svg results.json environment.json manifest.json calibration-before.json calibration-after.json; do
+            cp "evidence-linux-netem/$f" "$target/$f"
+          done
+          mv "$target/REPORT.md" "$target/README.md"
+          printf '\n[Full Actions evidence](https://github.com/%s/actions/runs/%s)\n' "$GITHUB_REPOSITORY" "$GITHUB_RUN_ID" >> "$target/README.md"
+          python3 - <<'PY'
+          from pathlib import Path
+          p=Path("results/wan/README.md")
+          old=p.read_text(encoding="utf-8")
+          # Retain diagnostic history and add a separate calibrated packet cohort.
+          import os
+          key=f"linux-netem-{os.environ['GITHUB_RUN_ID']}-{os.environ['GITHUB_RUN_ATTEMPT']}"
+          p.write_text(old+f"\n- [Linux NetEm packet-delay GUI report {key}]({key}/README.md)\n",encoding="utf-8")
+          PY
+          git config user.name github-actions[bot]
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add results/wan
+          git commit -m "Publish qualified Linux NetEm GUI graphs: $key"
+          git push origin HEAD:main

@@ -15,3 +15,6 @@ The initial push dispatches the 30 ms profile. Other profiles are selectable in 
 ## Linux packet calibration
 
 [NetEm workflow](https://github.com/salessystem-inc/ftpdx-benchmark/actions/workflows/wan-linux-calibration.yml): two isolated namespaces, symmetric delay and measured ICMP RTT for all seven profiles. Calibration only; no GUI transfer speed results. No global runner interface modifications. Windows reports use the separate [WAN results index](../results/wan/README.md).
+## Linux GUI packet-delay cohort
+
+The new [Linux NetEm GUI workflow](https://github.com/salessystem-inc/ftpdx-benchmark/actions/workflows/wan-linux-gui.yml) builds FTPDX v1.8.1 and FileZilla, then runs actual GUI clients as the runner user in a dedicated client network namespace. The FTP fixture is bound only inside a separate server namespace at 192.0.2.2. Both directions traverse a private veth with symmetric delay; no default routes or host qdisc changes. ICMP calibration before and after, route evidence, passive-only FTP and full GUI/SHA-256 eligibility are mandatory. This cohort is separate from Windows TCP stream emulation. Initial run is 30 ms; other profiles are selectable. Implementation is not a verified product result until Actions passes.

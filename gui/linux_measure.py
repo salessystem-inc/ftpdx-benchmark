@@ -18,6 +18,11 @@ sys.path.insert(0,str(ROOT/"tools"))
 from dataset import generate,manifest
 OUT=ROOT/"evidence-linux-gui"
 WORK=ROOT/"work/linux-gui"
+NETEM=os.getenv("BENCHMARK_NETEM")=="1"
+HOST="192.0.2.2" if NETEM else "127.0.0.1"
+if NETEM:
+    OUT=ROOT/"evidence-linux-netem"
+    WORK=ROOT/"work/linux-netem"
 
 def cmd(*a, timeout=8, check=True):
     return subprocess.run(list(map(str,a)),capture_output=True,text=True,timeout=timeout,check=check).stdout.strip()
@@ -74,7 +79,7 @@ def site_profile(home,port,password,local):
     root=ET.Element("FileZilla3")
     sites=ET.SubElement(root,"Servers")
     server=ET.SubElement(sites,"Server")
-    for k,v in {"Host":"127.0.0.1","Port":str(port),"Protocol":"6","Type":"0",
+    for k,v in {"Host":HOST,"Port":str(port),"Protocol":"6","Type":"0",
                 "User":"bench","Logontype":"1","Name":"Benchmark","LocalDir":str(local),
                 "PasvMode":"MODE_PASSIVE","EncodingType":"Auto","SyncBrowsing":"0","DirectoryComparison":"0"}.items():
         ET.SubElement(server,k).text=v
@@ -109,7 +114,7 @@ def prepare_ftpdx(w,local,port,password,log,direction):
     xd("windowactivate","--sync",w)
     click(w,88,98)
     key("Home","Down","Return") # explicit Plain FTP, not Auto fallback
-    field(w,260,98,"127.0.0.1")
+    field(w,260,98,HOST)
     field(w,376,98,str(port))
     field(w,518,98,"bench")
     field(w,645,98,password)
@@ -212,8 +217,11 @@ def run_one(client,direction,n,scored,source,expected):
     else: shutil.copytree(source,remote);local.mkdir()
     dst=remote if direction=="upload" else local
     password=secrets.token_hex(16)
-    with socket.socket() as s:
-        s.bind(("127.0.0.1",0));port=s.getsockname()[1]
+    if NETEM:
+        port=40121
+    else:
+        with socket.socket() as s:
+            s.bind(("127.0.0.1",0));port=s.getsockname()[1]
     env=dict(os.environ,HOME=str(home),XDG_CONFIG_HOME=str(home/"config"),
              XDG_DATA_HOME=str(home/"data"),XDG_CACHE_HOME=str(home/"cache"),
              BENCHMARK_PASSWORD=password,LANG="C.UTF-8",GTK_MODULES="gail:atk-bridge")
@@ -222,12 +230,21 @@ def run_one(client,direction,n,scored,source,expected):
     log=ev/"server.log"
     with log.open("w",encoding="utf-8") as sl,(ev/"client.log").open("w",encoding="utf-8") as cl:
         try:
-            server=subprocess.Popen([sys.executable,str(ROOT/"pilot/server.py"),str(remote),str(port)],env=env,stdout=sl,stderr=subprocess.STDOUT)
+            args=[sys.executable,str(ROOT/"pilot/server.py"),str(remote),str(port)]
+            if NETEM:
+                import getpass
+                ns=os.environ["BENCHMARK_NETEM_SERVER_NS"]
+                if not re.fullmatch(r"ftpdx-server-\d+",ns):
+                    raise RuntimeError("Invalid isolated server namespace")
+                args=["sudo","-n","ip","netns","exec",ns,"runuser","-u",getpass.getuser(),"--",
+                      "env","GITHUB_ACTIONS=true","BENCHMARK_NETEM=1","BENCHMARK_PASSWORD="+password,
+                      sys.executable,str(ROOT/"wan/netem_server.py"),str(remote),str(port)]
+            server=subprocess.Popen(args,env=env,stdout=sl,stderr=subprocess.STDOUT)
             deadline=time.monotonic()+10
             while True:
                 if time.monotonic()>deadline or server.poll() is not None: raise RuntimeError("Fixture start failed")
                 try:
-                    with socket.create_connection(("127.0.0.1",port),timeout=.2): break
+                    with socket.create_connection((HOST,port),timeout=.5): break
                 except OSError: time.sleep(.1)
             if client=="FileZilla":
                 site_profile(home,port,password,local)
@@ -243,7 +260,7 @@ def run_one(client,direction,n,scored,source,expected):
             screen(ev/"before.png")
             start=time.perf_counter()
             trigger()
-            while time.perf_counter()-start<120:
+            while time.perf_counter()-start<(1500 if NETEM else 120):
                 if p.poll() is not None: raise RuntimeError("GUI exited")
                 if client=="FTPDX" and direction=="upload": approve_ftpdx()
                 if sizes(dst)=={x["path"]:x["bytes"] for x in expected}:
@@ -283,7 +300,9 @@ def main():
     (OUT/"manifest.json").write_text(json.dumps(expected,indent=2))
     (OUT/"environment.json").write_text(json.dumps(dict(os=platform.platform(),cpu=os.cpu_count(),
         run=os.getenv("GITHUB_RUN_ID"),commit=os.getenv("GITHUB_SHA"),poll_seconds=.1,
-        mode="default concurrency, explicit loopback FTP, binary",scope="source-built real GUI only"),indent=2))
+        mode="default concurrency, isolated passive FTP, binary" if NETEM else "default concurrency, explicit loopback FTP, binary",scope="source-built real GUI only",
+        network_profile="Linux NetEm packet delay" if NETEM else "direct loopback",
+        target_added_latency_ms=int(os.environ["BENCHMARK_LATENCY_MS"]) if NETEM else 0),indent=2))
     clients=["FTPDX","FileZilla"];rows=[]
     for direction in ["upload","download"]:
         for client in clients:

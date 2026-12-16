@@ -4,6 +4,16 @@
 
 An open, reproducible comparison project commissioned by the FTPDX developer and designed with AI assistance. Not independent certification or an endorsement by OpenAI.
 
+## Latest verified GUI comparison — Windows, FTPDX v1.8.1
+
+[Full report](results/gui/windows-49719124467-1/README.md) · [Original Actions evidence](https://github.com/salessystem-inc/ftpdx-benchmark/actions/runs/49719124467)
+
+![Upload median](results/gui/windows-49719124467-1/upload.svg)
+
+![Download median](results/gui/windows-49719124467-1/download.svg)
+
+20/20 scored trials verified. FFFTP was faster on upload (6.967 vs 7.842 s); FTPDX was faster on download (4.210 vs 5.316 s). Separate runners were used for the earlier v1.7.11 and v1.8.1 comparisons; cross-run differences are not a controlled version comparison.
+
 ## First verified GUI comparison — Windows
 
 [Read the full measured report and charts](results/gui/windows-49632399840-1/README.md) · [Evidence release](https://github.com/salessystem-inc/ftpdx-benchmark/releases/tag/gui-windows-49632399840-1)
