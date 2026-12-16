@@ -5,11 +5,15 @@
 An open, reproducible comparison project commissioned by the FTPDX developer and designed with AI assistance. Not independent certification or an endorsement by OpenAI.
 
 <!-- four-client-latest:start -->
-## Four-client WAN-emulated speed comparison
+## Four-client WAN latency comparison — 30 ms
 
-FTPDX, WinSCP, FFFTP and FileZilla Client are compared under identical calibrated network conditions on the same Windows runner. WAN-emulated measurements take priority for headline comparisons. The direct-loopback four-client comparison is withdrawn from headline use and retained as an engineering record.
+Same Windows runner; 525 files / 18 MB; 30 ms added TCP stream delay. FTPDX v1.9.0, WinSCP 6.7.2, FFFTP pinned source, FileZilla Client 3.72.1. Five scored trials per direction, all 48 trials verified, 65 ports calibrated before and after. Not a full Internet emulation with bandwidth, loss or jitter.
 
-[WAN comparison method and qualification status](docs/four-client-wan.md) · [Archived direct-loopback diagnostic (not a headline comparison)](results/four-client/windows-49759601032-1/README.md)
+![Upload](results/four-client-wan/windows-49854357969-1/upload.svg)
+
+![Download](results/four-client-wan/windows-49854357969-1/download.svg)
+
+[Full report / 詳細](results/four-client-wan/windows-49854357969-1/README.md) · [Actions](https://github.com/salessystem-inc/ftpdx-benchmark/actions/runs/49854357969)
 <!-- four-client-latest:end -->
 
 ## Fixed competitor coverage

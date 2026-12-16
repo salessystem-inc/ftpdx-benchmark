@@ -5,11 +5,15 @@
 FTPDX開発元の依頼によりAI支援で設計した公開比較検証プロジェクトです。第三者機関の認証やOpenAIによる推奨ではありません。
 
 <!-- four-client-latest:start -->
-## 4製品のWAN再現速度比較
+## 4製品のWAN遅延再現速度比較 — 30ms
 
-FTPDX・WinSCP・FFFTP・FileZilla Clientを同一Windows環境・同一通信条件で比較します。正式比較は通信遅延を校正したWAN再現環境を優先します。ループバックの4製品比較は主比較から取り下げ、技術検証記録として保存しています。
+同一Windows Runner・525件・18MB・追加TCPストリーム遅延30ms。FTPDX v1.9.0、WinSCP 6.7.2、FFFTP（固定ソース）、FileZilla Client 3.72.1。各方向5回の中央値。全48試行成立、前後65ポート校正成功。帯域・損失・ジッターを含む実回線全体の再現ではありません。
 
-[WAN比較の測定方針・検証状況](docs/four-client-wan.md) ／ [ループバック技術検証記録（主比較対象外）](results/four-client/windows-49759601032-1/README.md)
+![Upload](results/four-client-wan/windows-49854357969-1/upload.svg)
+
+![Download](results/four-client-wan/windows-49854357969-1/download.svg)
+
+[Full report / 詳細](results/four-client-wan/windows-49854357969-1/README.md) · [Actions](https://github.com/salessystem-inc/ftpdx-benchmark/actions/runs/49854357969)
 <!-- four-client-latest:end -->
 
 ## 固定比較対象
