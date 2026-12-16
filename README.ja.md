@@ -4,6 +4,10 @@
 
 FTPDX開発元の依頼によりAI支援で設計した公開比較検証プロジェクトです。第三者機関の認証やOpenAIによる推奨ではありません。
 
+## 固定比較対象
+
+今後の各バージョンの性能検証では [WinSCP](https://winscp.net/eng/index.php)・[FFFTP](https://github.com/ffftp/ffftp)・[FileZilla Client](https://filezilla-project.org/) を固定比較対象とします。未成立の測定は明示し、別Runnerの過去値で代用しません。[比較方針・現在の成立状況](docs/competitor-comparison.md)。
+
 ## FTPDX v1.9.0 — 新旧バージョンの正式GUI比較
 
 ![FTPDX v1.8.1 vs v1.9.0](results/version-ab/v190.svg)
