@@ -4,6 +4,16 @@
 
 An open, reproducible comparison project commissioned by the FTPDX developer and designed with AI assistance. Not independent certification or an endorsement by OpenAI.
 
+## WAN v0.5 — verified Windows 30 ms added TCP stream delay
+
+[Verified graphs and report](results/wan/windows-49720386854-1/README.md) · [Actions evidence](https://github.com/salessystem-inc/ftpdx-benchmark/actions/runs/49720386854)
+
+![WAN upload](results/wan/windows-49720386854-1/upload.svg)
+
+![WAN download](results/wan/windows-49720386854-1/download.svg)
+
+FTPDX v1.8.1 versus FFFTP, same Windows runner, 525 files / 18 MB, five repetitions per client and direction, 20/20 verified scored trials. Upload 36.937 vs 87.038 s (2.36x); download 18.869 vs 64.408 s (3.41x). Calibrated Toxiproxy TCP stream delay, not packet RTT, actual Internet performance or a universal ranking. Retain direct-loopback results favoring FFFTP on upload. [Additional direct-loopback repeat](results/gui/windows-49720386808-1/README.md) · [Upload optimization research](docs/upload-performance-next.md)
+
 ## Latest verified GUI comparison — Windows, FTPDX v1.8.1
 
 [Full report](results/gui/windows-49719124467-1/README.md) · [Original Actions evidence](https://github.com/salessystem-inc/ftpdx-benchmark/actions/runs/49719124467)
