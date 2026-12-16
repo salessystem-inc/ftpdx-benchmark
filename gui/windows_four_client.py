@@ -80,29 +80,51 @@ def source_item(w,direction):
         except Exception:continue
     return items[0] if len(items)==1 else None
 
-def terminal_state(pid,w,product):
-    # Exact visible native UI state, never infer completion from the filesystem alone.
+def terminal_state(pid,w,product,diagnostic=None):
+    # Observe actual controls; a filesystem match alone is never sufficient.
+    info={} if diagnostic is None else diagnostic
     try:
-        if not w.is_enabled():return None
+        if not w.is_enabled():
+            info["reason"]="main window disabled";return None
         top=gui.windows(pid,"win32")
-        if any(x.handle!=w.handle and x.is_visible() and x.is_enabled() and x.rectangle().width()>100
-               for x in top):return None
+        # WinSCP may expose auxiliary top-level windows (including a zero-area
+        # application owner). Exclude only non-interactive or tooltip windows.
+        # A visible non-tooltip auxiliary window with a meaningful rectangle
+        # remains a blocker even when disabled.
+        windows=[]
+        for x in top:
+            rect=x.rectangle()
+            windows.append(dict(handle=x.handle,title=x.window_text(),
+                cls=x.class_name(),visible=x.is_visible(),enabled=x.is_enabled(),
+                width=rect.width(),height=rect.height()))
+        info["top_windows"]=windows
+        blockers=[x for x in windows if x["handle"]!=w.handle and x["visible"]
+                  and x["width"]>100 and x["height"]>30
+                  and x["cls"].lower() not in ("tooltips_class32","thintwindow","ttbxhintwindow")]
+        if blockers:
+            info["reason"]="other visible window";return None
         if product=="FileZilla":
-            # This exact status text was present in both successful adapter snapshots.
             for bar in w.descendants(control_type="StatusBar"):
-                if any(c.is_visible() and c.window_text().strip()=="Queue: empty" for c in bar.descendants()):
-                    return "Queue: empty"
-            return None
-        # WinSCP foreground transfer: completion returns to the enabled Commander
-        # main form with BOTH Refresh controls enabled, no modal/progress window.
-        # No background transfer is requested by the native F5 operation.
-        if w.element_info.class_name!="TScpCommanderForm":return None
+                if any(c.is_visible() and c.element_info.name.strip()=="Queue: empty" for c in bar.descendants()):
+                    info["reason"]="queue empty";return "Queue: empty"
+            info["reason"]="queue-empty text absent";return None
+        if w.element_info.class_name!="TScpCommanderForm":
+            info["reason"]="unexpected main class";return None
         refresh=[c for c in w.descendants(control_type="Button")
-                 if c.window_text()=="Refresh" and c.is_visible() and c.is_enabled()]
-        if len(refresh)==2 and len(top)==1:
+                 if c.element_info.name.strip()=="Refresh" and c.is_visible() and c.is_enabled()]
+        info["refresh_count"]=len(refresh)
+        # One enabled refresh in each pane, both actual directory lists enabled.
+        mid=(w.rectangle().left+w.rectangle().right)/2
+        panes=[c for c in w.descendants(control_type="List") if c.is_visible() and c.is_enabled()
+               and c.rectangle().width()>200 and c.rectangle().height()>200]
+        info["list_count"]=len(panes)
+        sides=lambda items: {c.rectangle().mid_point().x<mid for c in items}
+        if len(refresh)==2 and sides(refresh)=={True,False} and len(panes)==2 and sides(panes)=={True,False}:
+            info["reason"]="foreground idle"
             return "Commander foreground idle: both Refresh buttons enabled; no transfer dialog"
-    except Exception:
-        return None
+        info["reason"]="foreground controls not ready"
+    except Exception as exc:
+        info["reason"]=type(exc).__name__+": "+str(exc)
     return None
 
 def run(product,exe,direction,source,expected,n,scored):
@@ -183,8 +205,10 @@ def run(product,exe,direction,source,expected,n,scored):
                     if row["seconds_data_ready"] is None:
                         row["seconds_data_ready"]=time.perf_counter()-start
                     q0=time.perf_counter()
-                    marker=terminal_state(p.pid,w,product)
+                    diagnostic={}
+                    marker=terminal_state(p.pid,w,product,diagnostic)
                     q1=time.perf_counter()
+                    row["last_terminal_diagnostic"]=diagnostic
                     row["gui_marker_queries"].append(dict(start_s=q0-start,end_s=q1-start,duration_s=q1-q0,marker_found=bool(marker)))
                     if marker:
                         row["seconds_gui_complete"]=q1-start
