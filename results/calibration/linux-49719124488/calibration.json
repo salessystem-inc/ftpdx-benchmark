@@ -1,0 +1,65 @@
+[
+  {
+    "target_added_ms": 0,
+    "icmp_min_ms": 0.032,
+    "icmp_avg_ms": 0.045,
+    "icmp_max_ms": 0.056,
+    "icmp_mdev_ms": 0.006,
+    "measured_delta_ms": 0,
+    "qualified": true
+  },
+  {
+    "target_added_ms": 1,
+    "icmp_min_ms": 1.048,
+    "icmp_avg_ms": 1.068,
+    "icmp_max_ms": 1.086,
+    "icmp_mdev_ms": 0.009,
+    "measured_delta_ms": 1.0230000000000001,
+    "qualified": true
+  },
+  {
+    "target_added_ms": 10,
+    "icmp_min_ms": 10.039,
+    "icmp_avg_ms": 10.118,
+    "icmp_max_ms": 10.23,
+    "icmp_mdev_ms": 0.056,
+    "measured_delta_ms": 10.073,
+    "qualified": true
+  },
+  {
+    "target_added_ms": 30,
+    "icmp_min_ms": 30.037,
+    "icmp_avg_ms": 30.106,
+    "icmp_max_ms": 30.161,
+    "icmp_mdev_ms": 0.038,
+    "measured_delta_ms": 30.061,
+    "qualified": true
+  },
+  {
+    "target_added_ms": 50,
+    "icmp_min_ms": 50.073,
+    "icmp_avg_ms": 50.125,
+    "icmp_max_ms": 50.229,
+    "icmp_mdev_ms": 0.048,
+    "measured_delta_ms": 50.08,
+    "qualified": true
+  },
+  {
+    "target_added_ms": 100,
+    "icmp_min_ms": 100.087,
+    "icmp_avg_ms": 100.127,
+    "icmp_max_ms": 100.185,
+    "icmp_mdev_ms": 0.039,
+    "measured_delta_ms": 100.082,
+    "qualified": true
+  },
+  {
+    "target_added_ms": 200,
+    "icmp_min_ms": 200.078,
+    "icmp_avg_ms": 200.151,
+    "icmp_max_ms": 200.195,
+    "icmp_mdev_ms": 0.039,
+    "measured_delta_ms": 200.10600000000002,
+    "qualified": true
+  }
+]
