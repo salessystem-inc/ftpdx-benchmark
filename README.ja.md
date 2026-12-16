@@ -22,7 +22,7 @@ FTPDX開発元の依頼によりAI支援で設計した公開比較検証プロ�
 
 ### 最新の検証状況
 
-- [4製品の正式比較・検証状況](results/four-client/README.md)：WAN再現比較が成立した場合のみ主比較として掲載。
+- [4製品のWAN正式比較結果](results/four-client-wan/README.md)：30msで成立・自動公開済み。[10・50・100・200ms追加測定](https://github.com/salessystem-inc/ftpdx-benchmark/actions/runs/49867555328)。[ループバック技術資料](results/four-client/README.md)は別途保存。
 - [WAN追加測定・校正証跡](results/wan/matrix-windows-49742457320-1/README.md)：v1.8.1固定比較で0～200msの6条件成立（30msは[別測定](results/wan/windows-49720386854-1/README.md)）。200msでUpload約3.77倍、Download約5.52倍（対FFFTP、同一Runner）。
 
 
