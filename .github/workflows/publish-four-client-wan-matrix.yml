@@ -1,0 +1,55 @@
+name: Publish verified four-client WAN additional profiles
+on:
+  workflow_run:
+    workflows: ['Windows four-client WAN additional latency matrix (gated)']
+    types: [completed]
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  publish:
+    if: ${{ github.event.workflow_run.head_repository.full_name == github.repository && github.event.workflow_run.head_branch == 'main' && github.event.workflow_run.head_sha == 'e95b5fd201ba54218306d94c3da7f11ff829bd6f' }}
+    runs-on: ubuntu-24.04
+    permissions:
+      actions: read
+      contents: write
+    concurrency:
+      group: wan-report-publication
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: four-client-wan-evidence-*ms
+          path: matrix-evidence
+          github-token: ${{ github.token }}
+          run-id: ${{ github.event.workflow_run.id }}
+      - name: Independently validate and publish available complete profiles
+        env:
+          SOURCE_RUN: ${{ github.event.workflow_run.id }}
+          SOURCE_SHA: ${{ github.event.workflow_run.head_sha }}
+          SOURCE_ATTEMPT: ${{ github.event.workflow_run.run_attempt }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          qualified=0
+          for target in 10 50 100 200; do
+            if SOURCE_TARGET="$target" python3 tools/publish_four_client_wan.py "matrix-evidence/four-client-wan-evidence-${target}ms"; then
+              qualified=$((qualified+1))
+            else
+              echo "::warning::${target} ms did not qualify; no ranking published"
+              # Remove any partially assembled directory if publication failed after staging.
+              rm -rf -- "results/four-client-wan/windows-${SOURCE_RUN}-${SOURCE_ATTEMPT}-${target}ms"
+            fi
+          done
+          if [ "$qualified" -eq 0 ]; then
+            echo "No qualified profile; no publication"
+            exit 1
+          fi
+          git config user.name github-actions[bot]
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -- results/four-client-wan
+          git commit -m "Publish verified WAN matrix profiles for run $SOURCE_RUN attempt $SOURCE_ATTEMPT"
+          git push origin HEAD:main
