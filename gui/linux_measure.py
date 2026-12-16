@@ -95,7 +95,9 @@ def read_clipboard(w,x,y):
     key("ctrl+a","ctrl+c")
     time.sleep(.08)
     try:
-        return cmd("xclip","-selection","clipboard","-o",timeout=2,check=False)
+        text=cmd("xclip","-selection","clipboard","-o",timeout=2,check=False)
+        if text and text!="benchmark-empty":return text
+        return cmd("xclip","-selection","primary","-o",timeout=2,check=False)
     except subprocess.TimeoutExpired:
         return ""
 
@@ -135,18 +137,22 @@ def approve_ftpdx():
 def prepare_filezilla(w,local,log,direction):
     # The preconfigured connection is explicitly plain FTP to the isolated
     # loopback-only test server. Confirm only this known warning and never persist.
-    deadline=time.monotonic()+25
+    deadline=time.monotonic()+90
     while time.monotonic()<deadline:
         if log.exists() and "logged in" in log.read_text(errors="replace"): break
-        for dialog in search(".*"):
-            title=xd("getwindowname",dialog)
-            if title not in ("Welcome to FileZilla","Insecure FTP connection"): continue
-            width,height=geometry(dialog)
-            if 250<=width<=800 and 120<=height<=800:
-                xd("windowactivate","--sync",dialog)
-                # The welcome dialog has one OK button; the other prompt is
-                # restricted to the explicit loopback FTP fixture.
-                click(dialog,width-60,height-24)
+        # Match the modal itself, not the parent or an unrelated window.
+        for title in ("Welcome to FileZilla","Insecure FTP connection"):
+            for dialog in search("^"+title+"$"):
+                width,height=geometry(dialog)
+                if 250<=width<=800 and 120<=height<=800:
+                    xd("windowactivate","--sync",dialog)
+                    xd("windowfocus","--sync",dialog)
+                    if title=="Welcome to FileZilla":
+                        key("Return")
+                    else:
+                        # Explicit plain FTP is confined to the test fixture.
+                        click(dialog,width-60,height-24)
+                    time.sleep(.3)
         time.sleep(.2)
     wait_log(log,"logged in",2)
     time.sleep(1)
@@ -157,7 +163,7 @@ def prepare_filezilla(w,local,log,direction):
     # The captured FileZilla window has a stable 1200x~925 client geometry.
     # Select the first folder row below the parent entry, never the tree.
     # A geometry mismatch invalidates the trial rather than guessing.
-    if not (1170<=width<=1230 and 880<=height<=980):
+    if not (1100<=width<=1250 and 850<=height<=980):
         raise RuntimeError(f"FileZilla GUI geometry changed: {width}x{height}")
     x=65 if direction=="upload" else width//2+65
     y=330
@@ -226,7 +232,7 @@ def run_one(client,direction,n,scored,source,expected):
             if client=="FileZilla":
                 site_profile(home,port,password,local)
                 args=["filezilla","--site=0/Benchmark","--local="+str(local)]
-                title=r"FileZilla$"
+                title=r"^Benchmark - .*FileZilla$"
             else:
                 args=["dotnet",str(ROOT/"upstream/src/FTPDX.Desktop/bin/Release/net10.0/FTPDX.dll")]
                 title=r"^FTPDX v"

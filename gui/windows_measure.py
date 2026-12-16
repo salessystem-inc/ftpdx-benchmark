@@ -135,24 +135,45 @@ def ftpdx_prepare(proc, local, direction, password, port, log, actions):
 
 def ffftp_prepare(proc, local, direction, log, actions):
     w = main_window(proc.pid, r"FFFTP", "win32")
-    wait_for(lambda: logged_in(log))
+    wait_for(lambda: logged_in(log), timeout=120)
+    # Login precedes FEAT, path discovery and the initial directory listing.
+    # Wait for the actual remote path control before touching either pane.
+    def initial_listing_ready():
+        combos=sorted([x for x in w.descendants() if x.class_name()=="ComboBox" and x.is_visible()],
+                      key=lambda x:x.rectangle().left)
+        if len(combos)!=2 or not all(x.is_enabled() for x in combos):
+            return False
+        edit=next(x for x in combos[1].children() if x.class_name()=="Edit")
+        return edit.window_text().strip()=="/"
+    wait_for(initial_listing_ready,timeout=120)
     w.set_focus()
     try: w.maximize()
     except Exception: pass
-    # Native list controls and accelerators from upstream v5.8 GUI resource file.
     combos = [x for x in w.descendants() if x.class_name()=="ComboBox" and x.control_id()==40007]
     if len(combos)!=1: raise RuntimeError("Expected local path combo")
     edit = next(x for x in combos[0].children() if x.class_name()=="Edit")
     edit.set_edit_text(str(local))
     edit.type_keys("{ENTER}",set_foreground=True)
-    time.sleep(.7)
-    lists = sorted([x for x in w.descendants() if x.class_name()=="SysListView32Ex" and x.is_visible()],
-                   key=lambda x:x.rectangle().left)
-    if len(lists)!=2:
-        raise RuntimeError("Expected two FFFTP file panes")
-    lists[0 if direction=="upload" else 1].set_focus()
-    send_keys("^a")
-    actions.append("Actual FFFTP desktop, binary mode, native Ctrl+A and Ctrl+U/Ctrl+D")
+    def source_pane_ready():
+        panes=sorted([x for x in w.descendants() if x.class_name()=="SysListView32Ex" and x.is_visible()],
+                     key=lambda x:x.rectangle().left)
+        if len(panes)!=2 or not initial_listing_ready():
+            return None
+        if os.path.normcase(edit.window_text().rstrip("\\/"))!=os.path.normcase(str(local).rstrip("\\/")):
+            return None
+        return panes[0 if direction=="upload" else 1]
+    pane=wait_for(source_pane_ready,timeout=120)
+    # Select via the real GUI, not the transfer engine. Require the native
+    # toolbar to enable the corresponding transfer action before starting.
+    def selected():
+        pane.set_focus()
+        send_keys("^a")
+        name="Upload" if direction=="upload" else "Download"
+        ui=Desktop(backend="uia").window(handle=w.handle).wrapper_object()
+        return any(x.element_info.name==name and x.is_enabled()
+                   for x in ui.descendants(control_type="Button"))
+    wait_for(selected,timeout=30)
+    actions.append("Actual FFFTP desktop, binary mode; remote path ready and transfer action enabled before timing")
     return w, lambda: send_keys("^u" if direction=="upload" else "^d")
 
 def terminal_marker(client,w,direction,expected_count):
@@ -264,7 +285,7 @@ def run_one(client, exe, direction, source, expected, n, scored):
                 (ev/"terminal-controls.json").write_text(json.dumps(controls,ensure_ascii=False,indent=2),encoding="utf-8")
             except Exception: pass
         except Exception as e:
-            reason=str(e).replace(password,"[redacted]")
+            reason=(type(e).__name__+": "+str(e)).replace(password,"[redacted]")
             screenshot(ev/"error.png")
             if proc is not None and proc.poll() is None:
                 try:
