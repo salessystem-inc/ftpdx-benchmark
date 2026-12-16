@@ -94,7 +94,7 @@ jobs:
           "FILEZILLA_EXE=$($products.FileZilla)" | Add-Content $env:GITHUB_ENV
       - name: Install isolated fixture and GUI automation
         run: python -m pip install pyftpdlib==2.0.1 pywinauto==0.6.9 pillow==11.3.0
-      - name: Actual WAN GUI preflight and gated scored transfers
+      - name: Actual WAN GUI preflight and gated scored transfers (modal-safe selection)
         env:
           BENCHMARK_LATENCY_MS: ${{ inputs.latency_ms || '30' }}
         shell: pwsh
