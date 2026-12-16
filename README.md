@@ -8,6 +8,13 @@ An open, reproducible comparison project commissioned by the FTPDX developer and
 
 Every FTPDX release-performance review accounts for [WinSCP](https://winscp.net/eng/index.php), [FFFTP](https://github.com/ffftp/ffftp), and [FileZilla Client](https://filezilla-project.org/). Missing or unqualified results remain explicit; historical measurements from other runners are not substitutes. [Comparison policy and qualification status](docs/competitor-comparison.md).
 
+## FTPDX v1.9.0 — verified 30 ms WAN comparison
+
+![Upload](results/wan/windows-49744823044-1/upload.svg)
+![Download](results/wan/windows-49744823044-1/download.svg)
+
+Same Windows runner, 525 files / 18 MB, 30 ms added TCP stream delay: FTPDX vs FFFTP upload 36.002 vs 85.898 s (2.39x); download 17.652 vs 63.268 s (3.58x). All 20 scored trials verified. WinSCP and FileZilla not yet qualified. [Trials, calibration and evidence](results/wan/windows-49744823044-1/README.md). Earlier version WAN results use a different runner.
+
 ## FTPDX v1.9.0 — verified same-runner version comparison
 
 ![FTPDX v1.8.1 vs v1.9.0](results/version-ab/v190.svg)
