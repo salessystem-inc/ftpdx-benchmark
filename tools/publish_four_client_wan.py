@@ -11,7 +11,7 @@ from pathlib import Path
 
 from publish_four_client import qualify, read, require, replace_homepage, TOP_START, TOP_END, CLIENTS
 ROOT=Path(__file__).resolve().parents[1]
-HARNESS="b6e85117e159694e5872e78ecb29f13a892e9265"
+HARNESS="14036b8ade4216c64f3773ce6a067398f9be5439"
 PORTS={40121,*range(41000,41064)}
 
 def calibration(ev,target):
@@ -49,6 +49,9 @@ def main():
     medians=calibration(ev,target)
     stress_gate(ev,target)
     provenance,checks=qualify(ev,run,sha,network_profile="TCP stream latency via half-close relay",target=target,allowed_harnesses=(HARNESS,))
+    rows=read(ev/"results.json")
+    fz=[r for r in rows if r["client"]=="FileZilla"]
+    require(len(fz)==12 and all(r.get("selection_validated") is True and r.get("selection_marker")=="Selected 83 directories." for r in fz),"FileZilla selection evidence missing")
     subprocess.run([sys.executable,str(ROOT/"wan/report_four_client_v2.py"),str(ev)],check=True)
     require(read(ev/"eligibility.json")["eligible"] is True,"WAN gate failed")
     dest=ROOT/"results/four-client-wan"/f"windows-{run}-{attempt}"
