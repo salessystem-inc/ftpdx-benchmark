@@ -61,6 +61,64 @@ def qualify(ev,run,sha):
     require(read(ev/"eligibility.json")["eligible"] is True,"ineligible")
     return provenance,checks
 
+
+TOP_START="<!-- four-client-latest:start -->"
+TOP_END="<!-- four-client-latest:end -->"
+
+def homepage_section(dest,summary,run,ja):
+    """Render only the complete qualified cohort, never a partial ranking."""
+    require(summary.get("eligible") is True,"unqualified homepage")
+    groups=summary["summary"]
+    keys={(c,d) for c in CLIENTS for d in ("upload","download")}
+    require(len(groups)==8 and {(r["client"],r["direction"]) for r in groups}==keys,
+            "incomplete homepage cohort")
+    require(all(r["attempts"]==5 and r["verified"]==5 and
+                all(math.isfinite(r[k]) and r[k]>0 for k in ("median_seconds","min_seconds","max_seconds"))
+                and r["min_seconds"]<=r["median_seconds"]<=r["max_seconds"] for r in groups),
+            "unverified homepage timing")
+    require(all((dest/n).is_file() and (dest/n).stat().st_size>0 for n in ("upload.svg","download.svg","README.md")),
+            "missing homepage graphs/report")
+    rel="results/four-client/"+dest.name
+    title="## 最新の4製品速度比較 — Windows" if ja else "## Latest four-client speed comparison — Windows"
+    intro=("FTPDX v1.9.0・WinSCP 6.7.2・FFFTP（固定ソース）・FileZilla Client 3.72.1。"
+           "同一Windows Runner、525ファイル・18MB、直接ループバックFTP。各製品・各方向5回の中央値。短いほど高速。"
+           "事前8試行・正式40試行の全件検証成立。"
+           if ja else
+           "FTPDX v1.9.0, WinSCP 6.7.2, FFFTP (pinned source), and FileZilla Client 3.72.1. "
+           "Same Windows runner, 525 files / 18 MB, direct loopback FTP. Median of five per client/direction; shorter is better. "
+           "All 8 preflights and 40 scored trials verified.")
+    caveat=("FTPDX・FFFTPはソースビルド、WinSCP・FileZilla Clientは署名検証済み配布版。"
+            "実回線や全条件での速度を保証しません。"
+            if ja else "FTPDX/FFFTP are source builds; WinSCP/FileZilla Client are signature-validated distribution builds. "
+            "Not a claim about Internet speeds or all conditions.")
+    links=(f"[詳細・全試行・証跡]({rel}/README.md) ／ [Actions実測](https://github.com/salessystem-inc/ftpdx-benchmark/actions/runs/{run})"
+           if ja else f"[Full results and evidence]({rel}/README.md) · [Actions measurement](https://github.com/salessystem-inc/ftpdx-benchmark/actions/runs/{run})")
+    return "\n".join([TOP_START,title,"",intro,"",
+                      f"![Upload — four clients]({rel}/upload.svg)","",
+                      f"![Download — four clients]({rel}/download.svg)","",
+                      caveat,"",links,TOP_END])
+
+def replace_homepage(text,section):
+    if TOP_START in text or TOP_END in text:
+        require(text.count(TOP_START)==1 and text.count(TOP_END)==1 and text.index(TOP_START)<text.index(TOP_END),
+                "invalid homepage section markers")
+        a=text.index(TOP_START);b=text.index(TOP_END)+len(TOP_END)
+        return text[:a]+section+text[b:]
+    i=text.find("\n## ")
+    require(i>=0,"missing homepage section heading")
+    return text[:i]+"\n"+section+"\n"+text[i:]
+
+def update_homepages(root,dest,run):
+    summary=read(dest/"summary.json")
+    # Prepare both edits before touching either file. A failed gate never edits
+    # the existing README, and a repeated publication replaces only this block.
+    changes=[]
+    for name,ja in (("README.md",False),("README.ja.md",True)):
+        p=root/name
+        changes.append((p,replace_homepage(p.read_text(encoding="utf-8"),homepage_section(dest,summary,run,ja))))
+    for p,content in changes:
+        p.write_text(content,encoding="utf-8")
+
 def main():
     ev=Path(sys.argv[1])
     run,sha,attempt=(os.environ[k] for k in ("SOURCE_RUN","SOURCE_SHA","SOURCE_ATTEMPT"))
@@ -73,6 +131,14 @@ def main():
     (dest/"manifest-evidence-sha256.json").write_text(json.dumps(checks,indent=2),encoding="utf-8")
     p=dest/"README.md"
     p.write_text(p.read_text(encoding="utf-8")+"\n## Build provenance / 配布形態\n\nFTPDX v1.9.0 and FFFTP: pinned source builds. WinSCP 6.7.2 and FileZilla 3.72.1: pinned Authenticode-valid distributions. Mixed provenance, separate from the source-only cohorts. WinSCP uses observed foreground idle and FileZilla uses queue-empty state, plus exact destination manifest verification. GUI observer costs differ between products. Full evidence: Actions artifact (retention applies).\n\n"+ "\n".join(f"- {r['client']}: {r['version']}; SHA-256 `{r['sha256']}`; signer: {r['signer']}" for r in provenance)+"\n",encoding="utf-8")
+    # Use explicit public product names in the existing validated SVGs.
+    for n in ("upload.svg","download.svg"):
+        chart=dest/n
+        svg=chart.read_text(encoding="utf-8")
+        for client in CLIENTS:
+            require(">"+client+"</text>" in svg,"missing chart client")
+        chart.write_text(svg.replace(">FileZilla</text>",">FileZilla Client</text>").replace(">FTPDX</text>",">FTPDX v1.9.0</text>"),encoding="utf-8")
+    update_homepages(ROOT,dest,run)
     root=dest.parent
     (root/"README.md").write_text("# Qualified four-client comparisons\n\n"+ "\n".join(f"- [{p.name}]({p.name}/README.md)" for p in sorted(root.iterdir(),reverse=True) if p.is_dir() and (p/"README.md").exists())+"\n",encoding="utf-8")
 if __name__=="__main__":main()
