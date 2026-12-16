@@ -36,6 +36,6 @@ jobs:
           python3 tools/publish_four_client.py four-client-evidence
           git config user.name github-actions[bot]
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add -- results/four-client README.md README.ja.md
+          git add -- results/four-client
           git commit -m "Publish validated four-client GUI cohort for run $SOURCE_RUN attempt $SOURCE_ATTEMPT"
           git push origin HEAD:main
