@@ -4,6 +4,12 @@
 
 FTPDX開発元の依頼によりAI支援で設計した公開比較検証プロジェクトです。第三者機関の認証やOpenAIによる推奨ではありません。
 
+## FTPDX v1.9.0 — 新旧バージョンの正式GUI比較
+
+![FTPDX v1.8.1 vs v1.9.0](results/version-ab/v190.svg)
+
+同一Windows runnerの通常FTP環境（525ファイル・18MB、各5回）で、v1.9.0のアップロードは10.718秒から8.819秒へ17.7%短縮。ダウンロードは5.270秒から5.341秒へ1.3%増加（要再測定）。正式20試行全件検証成功。[詳細・全試行・証跡](results/version-ab/README.md)。過去のFFFTP結果との別Runner比較で新版の優劣は判定しません。
+
 ## WAN v0.5 — Windows・追加TCPストリーム遅延30msの正式比較
 
 [正式比較グラフ・レポート](results/wan/windows-49720386854-1/README.md) ／ [Actions実測証跡](https://github.com/salessystem-inc/ftpdx-benchmark/actions/runs/49720386854)
