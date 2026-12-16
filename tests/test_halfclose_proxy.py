@@ -1,10 +1,11 @@
 """Test stream relay close semantics using ephemeral loopback sockets."""
 import asyncio
+import gc
 import sys
 import unittest
 from pathlib import Path
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]/"wan"))
-from halfclose_proxy import relay
+from halfclose_proxy import relay, tracked_handler
 
 class HalfCloseTests(unittest.IsolatedAsyncioTestCase):
     async def test_concurrent_half_close_preserves_payload_and_reply(self):
@@ -62,5 +63,40 @@ class HalfCloseTests(unittest.IsolatedAsyncioTestCase):
             finally:
                 w.close()
                 await w.wait_closed()
+
+
+    async def test_idle_connection_survives_gc(self):
+        active=set()
+        async def backend(r,w):
+            try:
+                got=await r.read()
+                w.write(got)
+                await w.drain()
+                w.write_eof()
+            finally:
+                w.close()
+                await w.wait_closed()
+        server=await asyncio.start_server(backend,"127.0.0.1",0)
+        proxy=await asyncio.start_server(
+            tracked_handler(active,"127.0.0.1",server.sockets[0].getsockname()[1],.015,.015),
+            "127.0.0.1",0)
+        async with server,proxy:
+            r,w=await asyncio.open_connection("127.0.0.1",proxy.sockets[0].getsockname()[1])
+            try:
+                for _ in range(5):
+                    gc.collect()
+                    await asyncio.sleep(.03)
+                self.assertEqual(len(active),1)
+                w.write(b"after idle")
+                await w.drain()
+                w.write_eof()
+                self.assertEqual(await asyncio.wait_for(r.read(),5),b"after idle")
+            finally:
+                w.close()
+                await w.wait_closed()
+            for _ in range(100):
+                if not active:break
+                await asyncio.sleep(.02)
+            self.assertFalse(active)
 
 if __name__=="__main__":unittest.main()
