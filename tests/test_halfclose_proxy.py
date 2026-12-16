@@ -1,11 +1,13 @@
 """Test stream relay close semantics using ephemeral loopback sockets."""
 import asyncio
 import gc
+import time
+from unittest.mock import patch
 import sys
 import unittest
 from pathlib import Path
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]/"wan"))
-from halfclose_proxy import relay, tracked_handler
+from halfclose_proxy import relay, tracked_handler, wait_until_due
 
 class HalfCloseTests(unittest.IsolatedAsyncioTestCase):
     async def test_concurrent_half_close_preserves_payload_and_reply(self):
@@ -98,5 +100,23 @@ class HalfCloseTests(unittest.IsolatedAsyncioTestCase):
                 if not active:break
                 await asyncio.sleep(.02)
             self.assertFalse(active)
+
+
+    async def test_early_timer_wakeup_does_not_release_before_deadline(self):
+        # Deliberately wake the first sleep immediately. Subsequent sleeps
+        # use the real scheduler; the deadline must still be respected.
+        actual_sleep=asyncio.sleep
+        calls=[]
+        async def early(seconds):
+            calls.append(seconds)
+            if len(calls)==1:
+                await actual_sleep(0)
+            else:
+                await actual_sleep(seconds)
+        due=time.perf_counter()+.030
+        with patch("halfclose_proxy.asyncio.sleep",side_effect=early):
+            await wait_until_due(due)
+        self.assertGreaterEqual(time.perf_counter(),due)
+        self.assertGreaterEqual(len(calls),2)
 
 if __name__=="__main__":unittest.main()
