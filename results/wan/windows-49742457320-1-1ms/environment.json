@@ -1,0 +1,12 @@
+{
+  "os": "Windows-2022Server-10.0.20348-SP0",
+  "cpu": "AMD64 Family 25 Model 1 Stepping 1, AuthenticAMD",
+  "logical_cpus": 4,
+  "run": "49742457320",
+  "commit": "d5a429c72d4aa845334ba8297178cb3ade0ffeb8",
+  "poll_seconds": 0.1,
+  "mode": "factory defaults except explicit isolated FTP and binary transfer",
+  "scope": "real GUI transfer; external timer from native command to full layout and terminal UI marker",
+  "network_profile": "TCP stream latency via Toxiproxy",
+  "target_added_latency_ms": 1
+}

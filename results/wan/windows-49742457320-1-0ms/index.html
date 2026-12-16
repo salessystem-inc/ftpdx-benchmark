@@ -1,0 +1,60 @@
+<!doctype html><html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>FTPDX GUI Benchmark</title><style>body{font:16px/1.65 system-ui,sans-serif;max-width:1080px;margin:40px auto;padding:0 20px;color:#17243a}h1{font-size:32px}table{border-collapse:collapse;width:100%}td,th{padding:12px;border-bottom:1px solid #dbe3ed;text-align:left}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#f4f6fa;padding:18px}a{color:#174fa2}.status{font-weight:700}.chart{margin:24px 0;padding:16px 0;border-top:1px solid #dbe3ed}.barrow{display:grid;grid-template-columns:minmax(84px,140px) 1fr 85px;gap:12px;align-items:center;margin:14px 0}.track{position:relative;height:26px;background:#edf1f6}.bar{height:100%;background:#376ba6}.range{position:absolute;top:12px;border-top:2px solid #17243a}.axis{display:flex;justify-content:space-between;margin-left:152px;margin-right:97px;font-size:12px}.small{font-size:13px;color:#526175}@media(max-width:560px){.barrow{grid-template-columns:80px 1fr 75px;gap:6px}.axis{margin-left:86px;margin-right:81px}}</style><h1>FTPDX GUI WAN v0.5</h1><p>Added TCP stream latency: 0 ms — application echo calibrated, not packet RTT</p><p class="status">Validated / 検証成立</p><p>Actual GUI-to-GUI, same runner, fresh destination, loopback FTP, 525 files / 18,000,000 bytes. Five verified scored trials per product/direction. AI-authored, developer-commissioned test, not independent certification.</p><p>正式比較不成立時には速度数値・順位を表示しません。</p><p><a href="https://github.com/salessystem-inc/ftpdx-benchmark/actions/runs/49742457320">GitHub Actions evidence</a></p><section class="chart"><h2>アップロード / Upload</h2><p>中央値（秒） / Median seconds — shorter is better</p><div class="axis"><span>0</span><span>11.557 s</span></div><div class="barrow"><strong>FTPDX</strong><div class="track"><div class="bar" style="width:98.79162243%"></div><div class="range" style="left:98.34186437%;width:1.65813563%"></div></div><span>11.417 s</span></div><div class="barrow"><strong>FFFTP</strong><div class="track"><div class="bar" style="width:62.17507254%"></div><div class="range" style="left:61.74441422%;width:0.82123340%"></div></div><span>7.185 s</span></div><p class="small">細線：最小〜最大 / thin line: observed min–max</p></section><section class="chart"><h2>ダウンロード / Download</h2><p>中央値（秒） / Median seconds — shorter is better</p><div class="axis"><span>0</span><span>6.376 s</span></div><div class="barrow"><strong>FTPDX</strong><div class="track"><div class="bar" style="width:87.77144218%"></div><div class="range" style="left:86.72388664%;width:1.45724899%"></div></div><span>5.596 s</span></div><div class="barrow"><strong>FFFTP</strong><div class="track"><div class="bar" style="width:99.26388282%"></div><div class="range" style="left:98.74035914%;width:1.25964086%"></div></div><span>6.329 s</span></div><p class="small">細線：最小〜最大 / thin line: observed min–max</p></section><table><thead><tr><th>Client</th><th>Direction</th><th>Verified</th><th>Median (s)</th><th>Min</th><th>Max</th></tr></thead><tbody><tr><td>FTPDX</td><td>upload</td><td>5/5</td><td>11.417</td><td>11.365</td><td>11.557</td></tr><tr><td>FTPDX</td><td>download</td><td>5/5</td><td>5.596</td><td>5.529</td><td>5.622</td></tr><tr><td>FFFTP</td><td>upload</td><td>5/5</td><td>7.185</td><td>7.136</td><td>7.231</td></tr><tr><td>FFFTP</td><td>download</td><td>5/5</td><td>6.329</td><td>6.295</td><td>6.376</td></tr></tbody></table><h2>Verification / 証跡</h2><pre>{
+  &quot;eligible&quot;: true,
+  &quot;environment&quot;: {
+    &quot;os&quot;: &quot;Windows-2022Server-10.0.20348-SP0&quot;,
+    &quot;cpu&quot;: &quot;AMD64 Family 25 Model 1 Stepping 1, AuthenticAMD&quot;,
+    &quot;logical_cpus&quot;: 4,
+    &quot;run&quot;: &quot;49742457320&quot;,
+    &quot;commit&quot;: &quot;d5a429c72d4aa845334ba8297178cb3ade0ffeb8&quot;,
+    &quot;poll_seconds&quot;: 0.1,
+    &quot;mode&quot;: &quot;factory defaults except explicit isolated FTP and binary transfer&quot;,
+    &quot;scope&quot;: &quot;real GUI transfer; external timer from native command to full layout and terminal UI marker&quot;,
+    &quot;network_profile&quot;: &quot;TCP stream latency via Toxiproxy&quot;,
+    &quot;target_added_latency_ms&quot;: 0
+  },
+  &quot;source_evidence&quot;: {
+    &quot;ffftp-source.txt&quot;: &quot;c0347d1d6cdeccc4a58d7b0600488a456bacb4d3&quot;,
+    &quot;binaries.sha256.txt&quot;: &quot;Algorithm : SHA256\nHash      : 38345493C4ED09720804F6A0EF00BE91CF6BE38CEDEE18287CCF83CF8E7A95EC\nPath      : D:\\a\\ftpdx-benchmark\\ftpdx-benchmark\\upstream\\bin\\Release\\net10.0-windows\\FTPDX.exe\n\nAlgorithm : SHA256\nHash      : 26BB0EE5E80953121949AC162606185CB5381FD3EB67C7AEB070FD9F6BA58CB6\nPath      : D:\\a\\ftpdx-benchmark\\ftpdx-benchmark\\upstream-ffftp\\Release\\x64\\ffftp.exe&quot;,
+    &quot;ftpdx-source.txt&quot;: &quot;14801340834c4c613c2d8e095e52c9e41c107231&quot;,
+    &quot;ffftp-compiler-mode.txt&quot;: &quot;/permissive (FFFTP compatibility retry)&quot;,
+    &quot;toxiproxy-binary.sha256.txt&quot;: &quot;E32F4CB58E62E844D4B5D47613525A5BDEEA15C39FA22C9F413C756275AC0BA8&quot;
+  },
+  &quot;summary&quot;: [
+    {
+      &quot;client&quot;: &quot;FTPDX&quot;,
+      &quot;direction&quot;: &quot;upload&quot;,
+      &quot;attempts&quot;: 5,
+      &quot;verified&quot;: 5,
+      &quot;median_seconds&quot;: 11.417053800000076,
+      &quot;min_seconds&quot;: 11.365076600000066,
+      &quot;max_seconds&quot;: 11.55670239999995
+    },
+    {
+      &quot;client&quot;: &quot;FTPDX&quot;,
+      &quot;direction&quot;: &quot;download&quot;,
+      &quot;attempts&quot;: 5,
+      &quot;verified&quot;: 5,
+      &quot;median_seconds&quot;: 5.595909899999924,
+      &quot;min_seconds&quot;: 5.529122500000085,
+      &quot;max_seconds&quot;: 5.6220301000000745
+    },
+    {
+      &quot;client&quot;: &quot;FFFTP&quot;,
+      &quot;direction&quot;: &quot;upload&quot;,
+      &quot;attempts&quot;: 5,
+      &quot;verified&quot;: 5,
+      &quot;median_seconds&quot;: 7.185388100000182,
+      &quot;min_seconds&quot;: 7.1356181999999535,
+      &quot;max_seconds&quot;: 7.230525700000044
+    },
+    {
+      &quot;client&quot;: &quot;FFFTP&quot;,
+      &quot;direction&quot;: &quot;download&quot;,
+      &quot;attempts&quot;: 5,
+      &quot;verified&quot;: 5,
+      &quot;median_seconds&quot;: 6.328615899999932,
+      &quot;min_seconds&quot;: 6.2952384000000166,
+      &quot;max_seconds&quot;: 6.3755473999999595
+    }
+  ]
+}</pre></html>

@@ -1,0 +1,60 @@
+{
+  "eligible": true,
+  "environment": {
+    "os": "Windows-2022Server-10.0.20348-SP0",
+    "cpu": "AMD64 Family 25 Model 1 Stepping 1, AuthenticAMD",
+    "logical_cpus": 4,
+    "run": "49742457320",
+    "commit": "d5a429c72d4aa845334ba8297178cb3ade0ffeb8",
+    "poll_seconds": 0.1,
+    "mode": "factory defaults except explicit isolated FTP and binary transfer",
+    "scope": "real GUI transfer; external timer from native command to full layout and terminal UI marker",
+    "network_profile": "TCP stream latency via Toxiproxy",
+    "target_added_latency_ms": 0
+  },
+  "source_evidence": {
+    "ffftp-source.txt": "c0347d1d6cdeccc4a58d7b0600488a456bacb4d3",
+    "binaries.sha256.txt": "Algorithm : SHA256\nHash      : 38345493C4ED09720804F6A0EF00BE91CF6BE38CEDEE18287CCF83CF8E7A95EC\nPath      : D:\\a\\ftpdx-benchmark\\ftpdx-benchmark\\upstream\\bin\\Release\\net10.0-windows\\FTPDX.exe\n\nAlgorithm : SHA256\nHash      : 26BB0EE5E80953121949AC162606185CB5381FD3EB67C7AEB070FD9F6BA58CB6\nPath      : D:\\a\\ftpdx-benchmark\\ftpdx-benchmark\\upstream-ffftp\\Release\\x64\\ffftp.exe",
+    "ftpdx-source.txt": "14801340834c4c613c2d8e095e52c9e41c107231",
+    "ffftp-compiler-mode.txt": "/permissive (FFFTP compatibility retry)",
+    "toxiproxy-binary.sha256.txt": "E32F4CB58E62E844D4B5D47613525A5BDEEA15C39FA22C9F413C756275AC0BA8"
+  },
+  "summary": [
+    {
+      "client": "FTPDX",
+      "direction": "upload",
+      "attempts": 5,
+      "verified": 5,
+      "median_seconds": 11.417053800000076,
+      "min_seconds": 11.365076600000066,
+      "max_seconds": 11.55670239999995
+    },
+    {
+      "client": "FTPDX",
+      "direction": "download",
+      "attempts": 5,
+      "verified": 5,
+      "median_seconds": 5.595909899999924,
+      "min_seconds": 5.529122500000085,
+      "max_seconds": 5.6220301000000745
+    },
+    {
+      "client": "FFFTP",
+      "direction": "upload",
+      "attempts": 5,
+      "verified": 5,
+      "median_seconds": 7.185388100000182,
+      "min_seconds": 7.1356181999999535,
+      "max_seconds": 7.230525700000044
+    },
+    {
+      "client": "FFFTP",
+      "direction": "download",
+      "attempts": 5,
+      "verified": 5,
+      "median_seconds": 6.328615899999932,
+      "min_seconds": 6.2952384000000166,
+      "max_seconds": 6.3755473999999595
+    }
+  ]
+}
