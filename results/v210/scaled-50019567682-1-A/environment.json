@@ -1,0 +1,19 @@
+{
+  "os": "Windows-2022Server-10.0.20348-SP0",
+  "cpu": "Intel64 Family 6 Model 173 Stepping 1, GenuineIntel",
+  "logical_cpus": 4,
+  "run": "50019567682",
+  "commit": "dfa76d14eb35a1733512b62cbb86ac8c642b8fd2",
+  "poll_seconds": 0.1,
+  "mode": "fresh profiles, factory defaults except explicit isolated FTP and binary",
+  "scope": "native GUI; timing instrumentation of existing marker query; no extra GUI queries",
+  "network_profile": "direct loopback",
+  "target_added_latency_ms": 0,
+  "dataset_case": "A",
+  "source_revisions": {
+    "FTPDX-v2.0.0": "7ce605882ce3a1cd97fe8bd6df0d65506484392a",
+    "FTPDX-v2.1.0": "4af96c62939cfda75f2d6c757770b18065d61703",
+    "FFFTP": "c0347d1d6cdeccc4a58d7b0600488a456bacb4d3"
+  },
+  "trial_timeout_s": 900
+}
