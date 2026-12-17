@@ -43,7 +43,8 @@ def stop(p):
         try: p.wait(timeout=8)
         except subprocess.TimeoutExpired: p.kill();p.wait()
 
-def echo_measure(port):
+def echo_measure(port,samples=5):
+    if samples not in (5,21):raise ValueError("Unsupported fixed sample count")
     # Test the actual control/data proxy listeners individually, with a temporary
     # local echo endpoint. No scored FTP clients or remote systems are involved.
     with socket.socket() as server:
@@ -58,7 +59,7 @@ def echo_measure(port):
                     with conn:
                         conn.settimeout(5)
                         conn.setsockopt(socket.IPPROTO_TCP,socket.TCP_NODELAY,1)
-                        for _ in range(5):
+                        for _ in range(samples):
                             b=conn.recv(1)
                             if b!=b"x": raise RuntimeError("Echo payload mismatch")
                             conn.sendall(b)
@@ -69,7 +70,7 @@ def echo_measure(port):
             values=[]
             with socket.create_connection((addr,port),timeout=5) as c:
                 c.setsockopt(socket.IPPROTO_TCP,socket.TCP_NODELAY,1)
-                for _ in range(5):
+                for _ in range(samples):
                     start=time.perf_counter_ns()
                     c.sendall(b"x")
                     if c.recv(1)!=b"x":raise RuntimeError("Echo mismatch")
@@ -87,16 +88,16 @@ def passes(target,delta):
     if target==1:return .5<=delta<=2
     return abs(delta-target)<=max(3,target*.2)
 
-def calibrate(target,stage):
+def calibrate(target,stage,samples=5):
     ports=[]
     for port in PORTS:
-        r=echo_measure(port)
+        r=echo_measure(port,samples)
         r["qualified"]=passes(target,r["added_ms"])
         ports.append(r)
     record={"stage":stage,"target_added_stream_latency_ms":target,
             "upstream_ms":target//2,"downstream_ms":target-target//2,
             "metric":"application echo round-trip delta, not packet or handshake RTT",
-            "ports":ports,"qualified":all(x["qualified"] for x in ports)}
+            "samples_per_path":samples,"ports":ports,"qualified":all(x["qualified"] for x in ports)}
     (OUT/f"calibration-{stage}.json").write_text(json.dumps(record,indent=2))
     print(stage,"qualified",record["qualified"],"ports",len(ports),flush=True)
     if not record["qualified"]:raise RuntimeError("Latency calibration outside tolerance")
