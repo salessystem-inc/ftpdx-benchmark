@@ -73,6 +73,8 @@ FTPDX v1.8.1とFFFTPの同一Windows runner比較。525ファイル・18MB、各
 
 ## 検証資料
 
+- [FileZillaとの高速化ロジック分析（技術資料）](docs/filezilla-performance-research.md)
+
 - [WAN v0.5通信遅延再現・校正](docs/wan-v0.5.md)
 - [WAN実測結果](results/wan/README.md)
 - [v0.6安定性試験の校正](docs/reliability-v0.6.md)
