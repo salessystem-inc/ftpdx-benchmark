@@ -1,0 +1,57 @@
+name: v2.0.0 publication evidence integration check
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/check-v200-publication.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: windows-scaled-v200-*-evidence
+          path: release-evidence
+          github-token: ${{ github.token }}
+          run-id: '49978261134'
+      - name: Validate actual archived A and B and reject altered source annotation
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          import json,sys
+          from pathlib import Path
+          sys.path.insert(0,"tools")
+          from publish_v200 import scaled,SCALED_SHA
+          for case in ("A","B"):
+              ev=Path("release-evidence")/f"windows-scaled-v200-{case}-evidence"
+              checks=scaled(ev,"49978261134",SCALED_SHA,case)
+              assert len(checks)==36
+              p=ev/"results.json"
+              original=p.read_bytes()
+              try:
+                  rows=json.loads(original.decode("utf-8-sig"))
+                  rows[0]["source_commit"]="0"*40
+                  p.write_text(json.dumps(rows),encoding="utf-8")
+                  try:scaled(ev,"49978261134",SCALED_SHA,case)
+                  except ValueError:pass
+                  else:raise AssertionError("Altered source annotation accepted")
+              finally:p.write_bytes(original)
+              print(f"{case}: actual 36 trial evidence accepted; altered revision rejected")
+          PY
+      - name: Exercise archive rendering (no Git push)
+        env:
+          SOURCE_RUN: '49978261134'
+          SOURCE_SHA: '1b583e6e96996b594a63093d2a4e3bbadd5c95de'
+          SOURCE_ATTEMPT: '1'
+        run: |
+          python3 tools/publish_v200.py release-evidence scaled
+          test -s results/v200/scaled-49978261134-1-A/upload.svg
+          test -s results/v200/scaled-49978261134-1-B/download.svg
+          test -s results/v200/README.md
+          git diff --exit-code -- README.md README.ja.md results/four-client-wan
