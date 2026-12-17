@@ -70,3 +70,30 @@ Additional fixed 10/50/100/200 ms profiles use the same successful measurement c
 [Dedicated 10 ms requalification run 49871811469](https://github.com/salessystem-inc/ftpdx-benchmark/actions/runs/49871811469) uses a fresh runner and unchanged delay implementation and thresholds. Before any product trials, allow at most three complete 65-port sweeps, with a two-second pause between failed sweeps. Preserve every attempt and independently validate the sequence and exact final sweep at publication. No per-port selection, no retries of failed product scores or post-measurement calibration, no changed target/tolerance. A broken fixture without a completed failed sweep is not retried. [Tests](../tests/test_precalibration.py). This is infrastructure requalification, not a claim that timer accuracy has been fixed. The 50/100/200 ms jobs of the original matrix continue independently; the verified 30 ms headline is unchanged. No FTPDX source changes.
 
 日本語：10ms条件のみ校正不成立（63/65）。新規Runnerで測定前の全ポート校正を最大3回まで試行し、全試行を保存・公開検証する。測定後の校正や正式測定はやり直して成功値だけ選ばない。許容範囲は維持。30ms結果は変更なし。
+
+## 50 and 100 ms qualified; remaining 10 and 200 ms — 2026-12-17 JST
+
+[Additional matrix run 49867555328](https://github.com/salessystem-inc/ftpdx-benchmark/actions/runs/49867555328) successfully measured and automatically published the 50 and 100 ms cohorts in commit `67d712ee2ecedd1460e9ea1435baad86d588cfee`. The [combined index](../results/four-client-wan/README.md) now reports 3/5 qualified profiles. The 30 ms headline remains unchanged.
+
+| Target | FTPDX upload/download s | FileZilla upload/download s | FFFTP upload/download s | WinSCP upload/download s |
+|---|---:|---:|---:|---:|
+| 50 ms | 49.183 / 26.553 | 59.822 / 39.578 | 145.605 / 106.427 | 181.233 / 130.720 |
+| 100 ms | 79.102 / 43.099 | 113.414 / 74.055 | 280.713 / 205.591 | 339.940 / 251.918 |
+
+Downloaded original 50 ms artifact 17040122818 (SHA-256 `110dd3b2b815df3613c7cbf145e81282c7c49656b5bf703de94d971af96bef19`) and 100 ms artifact 17045968327 (SHA-256 `55681609d23748f79cbb8c8ca9626db11c46e646613754d92bded4381d178dd7`). Both archive digests matched, ZIP CRC passed, all 48 raw/aggregate records and exact 525-file manifests matched in each archive, and all eight group median/min/max values recomputed exactly. Calibration median before/after: 51.8912/51.5409 ms and 101.6359/101.4205 ms respectively, all ports qualified. FTPDX has the shortest observed medians in both directions at both conditions; these are separate same-runner cohorts, not live Internet or all-use-case rankings.
+
+### Remaining 10 ms
+
+[Run 49871811469](https://github.com/salessystem-inc/ftpdx-benchmark/actions/runs/49871811469), artifact 17035659291, SHA-256 `6a6a74373d59cfef61f3d3fcdb2cd918dc19fdc024373c4cc96b9dcf992556a4`: CRC passed; all 48 GUI trials, raw records and exact manifests matched. Before calibration passed (median 11.9537 ms). After calibration failed at port 41022 (13.4149 ms, upper bound 13 ms); median 11.9606 ms. The entire cohort remains ineligible. No post-run resampling, no publication of its timings.
+
+For a new independent run, fix the echo sample count to 21 per direct/proxied path at 10 ms, both before and after, using all observations and the same median-delta limits. Other targets keep five samples. The fixed count is chosen before any new trials; this reduces sensitivity to isolated scheduler outliers, not proof that the timing error itself is eliminated. Preserve every pre-sweep; recompute each raw sample median in publication validation. No change to tolerance, no per-port cherry-picking, single post-run sweep.
+
+### Remaining 200 ms
+
+Original 200 ms artifact 17045291452, SHA-256 `96aadbc06fecd7d75219007b0057651d567967affd985c18bc1fb79cad39ac60`: CRC passed, seven of eight preflights verified (all seven exact manifests), raw records matched; both 65-port calibrations passed (median 201.7566/201.6416 ms). WinSCP download failed before transfer initiation: screenshot shows an unmaximized Commander window with the remote `TUnixDirView` listing and `dir-0000` visible, but the harness's whole-window source-item lookup returned no candidate. Server log shows login then disconnect, no RETR. Exact UIA failure mechanism remains unproven.
+
+The new native pane selector resolves the current enabled Commander and source pane by its verified class (`TDirView` / `TUnixDirView`), intersects the visible named row with the actual source pane, clicks within its name column, and requires native selection count 83 before timing. Selection is independently rechecked at publication. No change to product settings or scoring. Set 350-minute Windows job limit for the remaining high-latency cohort.
+
+[Remaining profile run 49968062593](https://github.com/salessystem-inc/ftpdx-benchmark/actions/runs/49968062593), harness `121968837baf9f95a00f0729fe92a3dcd8075976`, measures only 10 and 200 ms. Automatic publication uses the pinned revision and independently qualified cohorts; the prior 30/50/100 ms archives remain unchanged. The new selection and calibration protocol need live validation. No FTPDX source edits.
+
+日本語：50・100msが成立し、両方向ともFTPDXの中央値が最短。10msは全48試行成功したが測定後1ポート校正不成立のため非公開。200msはWinSCPのGUI選択失敗。残り2条件だけ再測定し、校正サンプル数固定とネイティブペイン選択を追加した。許容範囲・完全性基準を変更しない。
