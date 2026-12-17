@@ -69,6 +69,8 @@ FTPDX v1.8.1とFFFTPの同一Windows runner比較。525ファイル・18MB、各
 
 ## ローカル環境の技術検証（主比較対象外）
 
+[v2.0.0の性能検証・新旧比較（525件・5,000件）](docs/v200-performance-review.md)：ループバックの実測、測定範囲、証跡、旧版10ms WAN成立記録。v2.0.0のWAN正式比較は検証後、別バージョンの結果として扱います。
+
 [4製品・ループバック](results/four-client/windows-49759601032-1/README.md) ／ [525件・5,000件・10,000件](results/scaled/windows-49747063784-1/README.md) ／ [新旧バージョン](results/version-ab/README.md) ／ [過去のGUI比較](results/gui/README.md)。不利な結果も含め、測定記録は保持します。
 
 ## 検証資料
