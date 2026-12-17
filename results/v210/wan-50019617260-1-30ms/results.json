@@ -1,0 +1,1418 @@
+[
+  {
+    "run_id": "preflight-upload-0-FTPDX",
+    "client": "FTPDX",
+    "direction": "upload",
+    "phase": "preflight",
+    "seconds_data_ready": 29.784668599999975,
+    "seconds_gui_complete": 31.508046200000024,
+    "status": "verified_gui",
+    "reason": "",
+    "actions": [
+      "Actual FTPDX desktop, explicit plain FTP, selected source pane, native transfer button",
+      "Confirmed explicit upload to isolated fixture"
+    ],
+    "terminal_marker": "[127.0.0.1 (127.0.0.1)] アップロード完了: 成功 525 / スキップ 0 / 失敗 0 (所要時間: 00:29)",
+    "terminal_state_validated": true,
+    "ranking_eligible": false
+  },
+  {
+    "run_id": "preflight-upload-0-FFFTP",
+    "client": "FFFTP",
+    "direction": "upload",
+    "phase": "preflight",
+    "seconds_data_ready": 91.5343411,
+    "seconds_gui_complete": 91.53506129999994,
+    "status": "verified_gui",
+    "reason": "",
+    "actions": [
+      "Actual FFFTP desktop, binary mode; remote path ready and transfer action enabled before timing"
+    ],
+    "terminal_marker": "Files in queue: 0",
+    "terminal_state_validated": true,
+    "ranking_eligible": false
+  },
+  {
+    "run_id": "preflight-upload-0-WinSCP",
+    "client": "WinSCP",
+    "direction": "upload",
+    "phase": "preflight",
+    "status": "verified_gui",
+    "reason": "",
+    "seconds_data_ready": 111.51460010000005,
+    "seconds_gui_complete": 112.48343820000002,
+    "terminal_marker": "Commander foreground idle: both Refresh buttons enabled; no transfer dialog",
+    "terminal_state_validated": true,
+    "ranking_eligible": false,
+    "gui_marker_queries": [
+      {
+        "start_s": 111.51460159999999,
+        "end_s": 111.51670560000002,
+        "duration_s": 0.002104000000031192,
+        "marker_found": false
+      },
+      {
+        "start_s": 111.66720080000005,
+        "end_s": 112.48343820000002,
+        "duration_s": 0.8162373999999772,
+        "marker_found": true
+      }
+    ],
+    "last_terminal_diagnostic": {
+      "top_windows": [
+        {
+          "handle": 590438,
+          "title": "source – bench@127.0.0.1 – WinSCP",
+          "cls": "TScpCommanderForm",
+          "visible": true,
+          "enabled": true,
+          "width": 1040,
+          "height": 744
+        },
+        {
+          "handle": 655786,
+          "title": "",
+          "cls": "TApplication",
+          "visible": true,
+          "enabled": true,
+          "width": 0,
+          "height": 0
+        }
+      ],
+      "refresh_count": 2,
+      "list_count": 2,
+      "reason": "foreground idle"
+    }
+  },
+  {
+    "run_id": "preflight-upload-0-FileZilla",
+    "client": "FileZilla",
+    "direction": "upload",
+    "phase": "preflight",
+    "status": "verified_gui",
+    "reason": "",
+    "seconds_data_ready": 37.47227510000005,
+    "seconds_gui_complete": 37.966365999999994,
+    "terminal_marker": "Queue: empty",
+    "terminal_state_validated": true,
+    "ranking_eligible": false,
+    "gui_marker_queries": [
+      {
+        "start_s": 37.4722759,
+        "end_s": 37.966365999999994,
+        "duration_s": 0.494090099999994,
+        "marker_found": true
+      }
+    ],
+    "selection_validated": true,
+    "selection_marker": "Selected 83 directories.",
+    "last_terminal_diagnostic": {
+      "top_windows": [
+        {
+          "handle": 393636,
+          "title": "Benchmark - ftp://bench@127.0.0.1:40121 - FileZilla",
+          "cls": "wxWindowNR",
+          "visible": true,
+          "enabled": true,
+          "width": 1040,
+          "height": 744
+        }
+      ],
+      "reason": "queue empty"
+    }
+  },
+  {
+    "run_id": "preflight-download-0-FTPDX",
+    "client": "FTPDX",
+    "direction": "download",
+    "phase": "preflight",
+    "seconds_data_ready": 18.0422049,
+    "seconds_gui_complete": 19.3231088,
+    "status": "verified_gui",
+    "reason": "",
+    "actions": [
+      "Actual FTPDX desktop, explicit plain FTP, selected source pane, native transfer button"
+    ],
+    "terminal_marker": "[127.0.0.1 (127.0.0.1)] ダウンロード完了: 成功 525 / スキップ 0 / 失敗 0 (所要時間: 00:17)",
+    "terminal_state_validated": true,
+    "ranking_eligible": false
+  },
+  {
+    "run_id": "preflight-download-0-FFFTP",
+    "client": "FFFTP",
+    "direction": "download",
+    "phase": "preflight",
+    "seconds_data_ready": 66.35128229999998,
+    "seconds_gui_complete": 66.351947,
+    "status": "verified_gui",
+    "reason": "",
+    "actions": [
+      "Actual FFFTP desktop, binary mode; remote path ready and transfer action enabled before timing"
+    ],
+    "terminal_marker": "Files in queue: 0",
+    "terminal_state_validated": true,
+    "ranking_eligible": false
+  },
+  {
+    "run_id": "preflight-download-0-WinSCP",
+    "client": "WinSCP",
+    "direction": "download",
+    "phase": "preflight",
+    "status": "verified_gui",
+    "reason": "",
+    "seconds_data_ready": 80.89574249999998,
+    "seconds_gui_complete": 81.96570080000004,
+    "terminal_marker": "Commander foreground idle: both Refresh buttons enabled; no transfer dialog",
+    "terminal_state_validated": true,
+    "ranking_eligible": false,
+    "gui_marker_queries": [
+      {
+        "start_s": 80.89574340000001,
+        "end_s": 81.96570080000004,
+        "duration_s": 1.0699574000000212,
+        "marker_found": true
+      }
+    ],
+    "last_terminal_diagnostic": {
+      "top_windows": [
+        {
+          "handle": 1049192,
+          "title": "/ – bench@127.0.0.1 – WinSCP",
+          "cls": "TScpCommanderForm",
+          "visible": true,
+          "enabled": true,
+          "width": 1040,
+          "height": 744
+        },
+        {
+          "handle": 852276,
+          "title": "",
+          "cls": "TApplication",
+          "visible": true,
+          "enabled": true,
+          "width": 0,
+          "height": 0
+        }
+      ],
+      "refresh_count": 2,
+      "list_count": 2,
+      "reason": "foreground idle"
+    }
+  },
+  {
+    "run_id": "preflight-download-0-FileZilla",
+    "client": "FileZilla",
+    "direction": "download",
+    "phase": "preflight",
+    "status": "verified_gui",
+    "reason": "",
+    "seconds_data_ready": 24.933828900000094,
+    "seconds_gui_complete": 25.3898018000001,
+    "terminal_marker": "Queue: empty",
+    "terminal_state_validated": true,
+    "ranking_eligible": false,
+    "gui_marker_queries": [
+      {
+        "start_s": 24.933829500000115,
+        "end_s": 25.3898018000001,
+        "duration_s": 0.4559722999999849,
+        "marker_found": true
+      }
+    ],
+    "selection_validated": true,
+    "selection_marker": "Selected 83 directories.",
+    "last_terminal_diagnostic": {
+      "top_windows": [
+        {
+          "handle": 590246,
+          "title": "Benchmark - ftp://bench@127.0.0.1:40121 - FileZilla",
+          "cls": "wxWindowNR",
+          "visible": true,
+          "enabled": true,
+          "width": 1040,
+          "height": 744
+        }
+      ],
+      "reason": "queue empty"
+    }
+  },
+  {
+    "run_id": "score-upload-1-FTPDX",
+    "client": "FTPDX",
+    "direction": "upload",
+    "phase": "scored",
+    "seconds_data_ready": 29.78602409999985,
+    "seconds_gui_complete": 31.74622959999988,
+    "status": "verified_gui",
+    "reason": "",
+    "actions": [
+      "Actual FTPDX desktop, explicit plain FTP, selected source pane, native transfer button",
+      "Confirmed explicit upload to isolated fixture"
+    ],
+    "terminal_marker": "[127.0.0.1 (127.0.0.1)] アップロード完了: 成功 525 / スキップ 0 / 失敗 0 (所要時間: 00:29)",
+    "terminal_state_validated": true,
+    "ranking_eligible": true
+  },
+  {
+    "run_id": "score-upload-1-FFFTP",
+    "client": "FFFTP",
+    "direction": "upload",
+    "phase": "scored",
+    "seconds_data_ready": 90.88553560000014,
+    "seconds_gui_complete": 91.04544020000003,
+    "status": "verified_gui",
+    "reason": "",
+    "actions": [
+      "Actual FFFTP desktop, binary mode; remote path ready and transfer action enabled before timing"
+    ],
+    "terminal_marker": "Files in queue: 0",
+    "terminal_state_validated": true,
+    "ranking_eligible": true
+  },
+  {
+    "run_id": "score-upload-1-WinSCP",
+    "client": "WinSCP",
+    "direction": "upload",
+    "phase": "scored",
+    "status": "verified_gui",
+    "reason": "",
+    "seconds_data_ready": 110.34417129999997,
+    "seconds_gui_complete": 111.4369694999998,
+    "terminal_marker": "Commander foreground idle: both Refresh buttons enabled; no transfer dialog",
+    "terminal_state_validated": true,
+    "ranking_eligible": true,
+    "gui_marker_queries": [
+      {
+        "start_s": 110.34417179999991,
+        "end_s": 110.42751109999995,
+        "duration_s": 0.0833393000000342,
+        "marker_found": false
+      },
+      {
+        "start_s": 110.62114469999983,
+        "end_s": 111.4369694999998,
+        "duration_s": 0.815824799999973,
+        "marker_found": true
+      }
+    ],
+    "last_terminal_diagnostic": {
+      "top_windows": [
+        {
+          "handle": 1114730,
+          "title": "source – bench@127.0.0.1 – WinSCP",
+          "cls": "TScpCommanderForm",
+          "visible": true,
+          "enabled": true,
+          "width": 1040,
+          "height": 744
+        },
+        {
+          "handle": 786840,
+          "title": "",
+          "cls": "TApplication",
+          "visible": true,
+          "enabled": true,
+          "width": 0,
+          "height": 0
+        }
+      ],
+      "refresh_count": 2,
+      "list_count": 2,
+      "reason": "foreground idle"
+    }
+  },
+  {
+    "run_id": "score-upload-1-FileZilla",
+    "client": "FileZilla",
+    "direction": "upload",
+    "phase": "scored",
+    "status": "verified_gui",
+    "reason": "",
+    "seconds_data_ready": 37.46043540000005,
+    "seconds_gui_complete": 37.92179890000011,
+    "terminal_marker": "Queue: empty",
+    "terminal_state_validated": true,
+    "ranking_eligible": true,
+    "gui_marker_queries": [
+      {
+        "start_s": 37.46043580000014,
+        "end_s": 37.92179890000011,
+        "duration_s": 0.4613630999999714,
+        "marker_found": true
+      }
+    ],
+    "selection_validated": true,
+    "selection_marker": "Selected 83 directories.",
+    "last_terminal_diagnostic": {
+      "top_windows": [
+        {
+          "handle": 917928,
+          "title": "Benchmark - ftp://bench@127.0.0.1:40121 - FileZilla",
+          "cls": "wxWindowNR",
+          "visible": true,
+          "enabled": true,
+          "width": 1040,
+          "height": 744
+        }
+      ],
+      "reason": "queue empty"
+    }
+  },
+  {
+    "run_id": "score-upload-2-FTPDX",
+    "client": "FTPDX",
+    "direction": "upload",
+    "phase": "scored",
+    "seconds_data_ready": 29.787825399999974,
+    "seconds_gui_complete": 31.379598299999998,
+    "status": "verified_gui",
+    "reason": "",
+    "actions": [
+      "Actual FTPDX desktop, explicit plain FTP, selected source pane, native transfer button",
+      "Confirmed explicit upload to isolated fixture"
+    ],
+    "terminal_marker": "[127.0.0.1 (127.0.0.1)] アップロード完了: 成功 525 / スキップ 0 / 失敗 0 (所要時間: 00:29)",
+    "terminal_state_validated": true,
+    "ranking_eligible": true
+  },
+  {
+    "run_id": "score-upload-2-FileZilla",
+    "client": "FileZilla",
+    "direction": "upload",
+    "phase": "scored",
+    "status": "verified_gui",
+    "reason": "",
+    "seconds_data_ready": 37.47302380000019,
+    "seconds_gui_complete": 37.92915340000013,
+    "terminal_marker": "Queue: empty",
+    "terminal_state_validated": true,
+    "ranking_eligible": true,
+    "gui_marker_queries": [
+      {
+        "start_s": 37.473024099999975,
+        "end_s": 37.92915340000013,
+        "duration_s": 0.45612930000015695,
+        "marker_found": true
+      }
+    ],
+    "selection_validated": true,
+    "selection_marker": "Selected 83 directories.",
+    "last_terminal_diagnostic": {
+      "top_windows": [
+        {
+          "handle": 1376734,
+          "title": "Benchmark - ftp://bench@127.0.0.1:40121 - FileZilla",
+          "cls": "wxWindowNR",
+          "visible": true,
+          "enabled": true,
+          "width": 1040,
+          "height": 744
+        }
+      ],
+      "reason": "queue empty"
+    }
+  },
+  {
+    "run_id": "score-upload-2-WinSCP",
+    "client": "WinSCP",
+    "direction": "upload",
+    "phase": "scored",
+    "status": "verified_gui",
+    "reason": "",
+    "seconds_data_ready": 110.58132069999988,
+    "seconds_gui_complete": 111.64742359999991,
+    "terminal_marker": "Commander foreground idle: both Refresh buttons enabled; no transfer dialog",
+    "terminal_state_validated": true,
+    "ranking_eligible": true,
+    "gui_marker_queries": [
+      {
+        "start_s": 110.58132109999997,
+        "end_s": 110.58642579999992,
+        "duration_s": 0.005104699999947115,
+        "marker_found": false
+      },
+      {
+        "start_s": 110.83214780000003,
+        "end_s": 111.64742359999991,
+        "duration_s": 0.8152757999998812,
+        "marker_found": true
+      }
+    ],
+    "last_terminal_diagnostic": {
+      "top_windows": [
+        {
+          "handle": 1573480,
+          "title": "source – bench@127.0.0.1 – WinSCP",
+          "cls": "TScpCommanderForm",
+          "visible": true,
+          "enabled": true,
+          "width": 1040,
+          "height": 744
+        },
+        {
+          "handle": 1442270,
+          "title": "",
+          "cls": "TApplication",
+          "visible": true,
+          "enabled": true,
+          "width": 0,
+          "height": 0
+        }
+      ],
+      "refresh_count": 2,
+      "list_count": 2,
+      "reason": "foreground idle"
+    }
+  },
+  {
+    "run_id": "score-upload-2-FFFTP",
+    "client": "FFFTP",
+    "direction": "upload",
+    "phase": "scored",
+    "seconds_data_ready": 90.9211155999999,
+    "seconds_gui_complete": 90.92186279999987,
+    "status": "verified_gui",
+    "reason": "",
+    "actions": [
+      "Actual FFFTP desktop, binary mode; remote path ready and transfer action enabled before timing"
+    ],
+    "terminal_marker": "Files in queue: 0",
+    "terminal_state_validated": true,
+    "ranking_eligible": true
+  },
+  {
+    "run_id": "score-upload-3-WinSCP",
+    "client": "WinSCP",
+    "direction": "upload",
+    "phase": "scored",
+    "status": "verified_gui",
+    "reason": "",
+    "seconds_data_ready": 110.43863310000006,
+    "seconds_gui_complete": 111.5195427000001,
+    "terminal_marker": "Commander foreground idle: both Refresh buttons enabled; no transfer dialog",
+    "terminal_state_validated": true,
+    "ranking_eligible": true,
+    "gui_marker_queries": [
+      {
+        "start_s": 110.4386336,
+        "end_s": 110.53649719999999,
+        "duration_s": 0.0978635999999824,
+        "marker_found": false
+      },
+      {
+        "start_s": 110.71056070000009,
+        "end_s": 111.5195427000001,
+        "duration_s": 0.8089820000000145,
+        "marker_found": true
+      }
+    ],
+    "last_terminal_diagnostic": {
+      "top_windows": [
+        {
+          "handle": 2032218,
+          "title": "source – bench@127.0.0.1 – WinSCP",
+          "cls": "TScpCommanderForm",
+          "visible": true,
+          "enabled": true,
+          "width": 1040,
+          "height": 744
+        },
+        {
+          "handle": 1310870,
+          "title": "",
+          "cls": "TApplication",
+          "visible": true,
+          "enabled": true,
+          "width": 0,
+          "height": 0
+        }
+      ],
+      "refresh_count": 2,
+      "list_count": 2,
+      "reason": "foreground idle"
+    }
+  },
+  {
+    "run_id": "score-upload-3-FileZilla",
+    "client": "FileZilla",
+    "direction": "upload",
+    "phase": "scored",
+    "status": "verified_gui",
+    "reason": "",
+    "seconds_data_ready": 37.47669649999989,
+    "seconds_gui_complete": 37.947693999999956,
+    "terminal_marker": "Queue: empty",
+    "terminal_state_validated": true,
+    "ranking_eligible": true,
+    "gui_marker_queries": [
+      {
+        "start_s": 37.47669789999986,
+        "end_s": 37.947693999999956,
+        "duration_s": 0.47099610000009307,
+        "marker_found": true
+      }
+    ],
+    "selection_validated": true,
+    "selection_marker": "Selected 83 directories.",
+    "last_terminal_diagnostic": {
+      "top_windows": [
+        {
+          "handle": 1835338,
+          "title": "Benchmark - ftp://bench@127.0.0.1:40121 - FileZilla",
+          "cls": "wxWindowNR",
+          "visible": true,
+          "enabled": true,
+          "width": 1040,
+          "height": 744
+        }
+      ],
+      "reason": "queue empty"
+    }
+  },
+  {
+    "run_id": "score-upload-3-FTPDX",
+    "client": "FTPDX",
+    "direction": "upload",
+    "phase": "scored",
+    "seconds_data_ready": 29.66203819999987,
+    "seconds_gui_complete": 31.03330649999998,
+    "status": "verified_gui",
+    "reason": "",
+    "actions": [
+      "Actual FTPDX desktop, explicit plain FTP, selected source pane, native transfer button",
+      "Confirmed explicit upload to isolated fixture"
+    ],
+    "terminal_marker": "[127.0.0.1 (127.0.0.1)] アップロード完了: 成功 525 / スキップ 0 / 失敗 0 (所要時間: 00:28)",
+    "terminal_state_validated": true,
+    "ranking_eligible": true
+  },
+  {
+    "run_id": "score-upload-3-FFFTP",
+    "client": "FFFTP",
+    "direction": "upload",
+    "phase": "scored",
+    "seconds_data_ready": 90.93794509999998,
+    "seconds_gui_complete": 91.09999210000001,
+    "status": "verified_gui",
+    "reason": "",
+    "actions": [
+      "Actual FFFTP desktop, binary mode; remote path ready and transfer action enabled before timing"
+    ],
+    "terminal_marker": "Files in queue: 0",
+    "terminal_state_validated": true,
+    "ranking_eligible": true
+  },
+  {
+    "run_id": "score-upload-4-WinSCP",
+    "client": "WinSCP",
+    "direction": "upload",
+    "phase": "scored",
+    "status": "verified_gui",
+    "reason": "",
+    "seconds_data_ready": 111.65341780000017,
+    "seconds_gui_complete": 112.4961444999999,
+    "terminal_marker": "Commander foreground idle: both Refresh buttons enabled; no transfer dialog",
+    "terminal_state_validated": true,
+    "ranking_eligible": true,
+    "gui_marker_queries": [
+      {
+        "start_s": 111.65341820000003,
+        "end_s": 112.4961444999999,
+        "duration_s": 0.8427262999998675,
+        "marker_found": true
+      }
+    ],
+    "last_terminal_diagnostic": {
+      "top_windows": [
+        {
+          "handle": 2032232,
+          "title": "source – bench@127.0.0.1 – WinSCP",
+          "cls": "TScpCommanderForm",
+          "visible": true,
+          "enabled": true,
+          "width": 1040,
+          "height": 744
+        },
+        {
+          "handle": 1442212,
+          "title": "",
+          "cls": "TApplication",
+          "visible": true,
+          "enabled": true,
+          "width": 0,
+          "height": 0
+        }
+      ],
+      "refresh_count": 2,
+      "list_count": 2,
+      "reason": "foreground idle"
+    }
+  },
+  {
+    "run_id": "score-upload-4-FFFTP",
+    "client": "FFFTP",
+    "direction": "upload",
+    "phase": "scored",
+    "seconds_data_ready": 91.83209969999962,
+    "seconds_gui_complete": 91.83276380000007,
+    "status": "verified_gui",
+    "reason": "",
+    "actions": [
+      "Actual FFFTP desktop, binary mode; remote path ready and transfer action enabled before timing"
+    ],
+    "terminal_marker": "Files in queue: 0",
+    "terminal_state_validated": true,
+    "ranking_eligible": true
+  },
+  {
+    "run_id": "score-upload-4-FTPDX",
+    "client": "FTPDX",
+    "direction": "upload",
+    "phase": "scored",
+    "seconds_data_ready": 29.792226799999753,
+    "seconds_gui_complete": 31.507070999999996,
+    "status": "verified_gui",
+    "reason": "",
+    "actions": [
+      "Actual FTPDX desktop, explicit plain FTP, selected source pane, native transfer button",
+      "Confirmed explicit upload to isolated fixture"
+    ],
+    "terminal_marker": "[127.0.0.1 (127.0.0.1)] アップロード完了: 成功 525 / スキップ 0 / 失敗 0 (所要時間: 00:29)",
+    "terminal_state_validated": true,
+    "ranking_eligible": true
+  },
+  {
+    "run_id": "score-upload-4-FileZilla",
+    "client": "FileZilla",
+    "direction": "upload",
+    "phase": "scored",
+    "status": "verified_gui",
+    "reason": "",
+    "seconds_data_ready": 37.55015890000004,
+    "seconds_gui_complete": 38.011468799999875,
+    "terminal_marker": "Queue: empty",
+    "terminal_state_validated": true,
+    "ranking_eligible": true,
+    "gui_marker_queries": [
+      {
+        "start_s": 37.550159299999905,
+        "end_s": 38.011468799999875,
+        "duration_s": 0.4613094999999703,
+        "marker_found": true
+      }
+    ],
+    "selection_validated": true,
+    "selection_marker": "Selected 83 directories.",
+    "last_terminal_diagnostic": {
+      "top_windows": [
+        {
+          "handle": 1900972,
+          "title": "Benchmark - ftp://bench@127.0.0.1:40121 - FileZilla",
+          "cls": "wxWindowNR",
+          "visible": true,
+          "enabled": true,
+          "width": 1040,
+          "height": 744
+        }
+      ],
+      "reason": "queue empty"
+    }
+  },
+  {
+    "run_id": "score-upload-5-FTPDX",
+    "client": "FTPDX",
+    "direction": "upload",
+    "phase": "scored",
+    "seconds_data_ready": 29.84076449999975,
+    "seconds_gui_complete": 31.588783700000022,
+    "status": "verified_gui",
+    "reason": "",
+    "actions": [
+      "Actual FTPDX desktop, explicit plain FTP, selected source pane, native transfer button",
+      "Confirmed explicit upload to isolated fixture"
+    ],
+    "terminal_marker": "[127.0.0.1 (127.0.0.1)] アップロード完了: 成功 525 / スキップ 0 / 失敗 0 (所要時間: 00:29)",
+    "terminal_state_validated": true,
+    "ranking_eligible": true
+  },
+  {
+    "run_id": "score-upload-5-FFFTP",
+    "client": "FFFTP",
+    "direction": "upload",
+    "phase": "scored",
+    "seconds_data_ready": 91.21941969999989,
+    "seconds_gui_complete": 91.22001119999959,
+    "status": "verified_gui",
+    "reason": "",
+    "actions": [
+      "Actual FFFTP desktop, binary mode; remote path ready and transfer action enabled before timing"
+    ],
+    "terminal_marker": "Files in queue: 0",
+    "terminal_state_validated": true,
+    "ranking_eligible": true
+  },
+  {
+    "run_id": "score-upload-5-WinSCP",
+    "client": "WinSCP",
+    "direction": "upload",
+    "phase": "scored",
+    "status": "verified_gui",
+    "reason": "",
+    "seconds_data_ready": 110.96514049999996,
+    "seconds_gui_complete": 111.9301902000002,
+    "terminal_marker": "Commander foreground idle: both Refresh buttons enabled; no transfer dialog",
+    "terminal_state_validated": true,
+    "ranking_eligible": true,
+    "gui_marker_queries": [
+      {
+        "start_s": 110.96514089999982,
+        "end_s": 110.97158799999988,
+        "duration_s": 0.006447100000059436,
+        "marker_found": false
+      },
+      {
+        "start_s": 111.12352120000014,
+        "end_s": 111.9301902000002,
+        "duration_s": 0.8066690000000563,
+        "marker_found": true
+      }
+    ],
+    "last_terminal_diagnostic": {
+      "top_windows": [
+        {
+          "handle": 2425468,
+          "title": "source – bench@127.0.0.1 – WinSCP",
+          "cls": "TScpCommanderForm",
+          "visible": true,
+          "enabled": true,
+          "width": 1040,
+          "height": 744
+        },
+        {
+          "handle": 1835416,
+          "title": "",
+          "cls": "TApplication",
+          "visible": true,
+          "enabled": true,
+          "width": 0,
+          "height": 0
+        }
+      ],
+      "refresh_count": 2,
+      "list_count": 2,
+      "reason": "foreground idle"
+    }
+  },
+  {
+    "run_id": "score-upload-5-FileZilla",
+    "client": "FileZilla",
+    "direction": "upload",
+    "phase": "scored",
+    "status": "verified_gui",
+    "reason": "",
+    "seconds_data_ready": 37.46192969999993,
+    "seconds_gui_complete": 37.91909309999983,
+    "terminal_marker": "Queue: empty",
+    "terminal_state_validated": true,
+    "ranking_eligible": true,
+    "gui_marker_queries": [
+      {
+        "start_s": 37.46193009999979,
+        "end_s": 37.91909309999983,
+        "duration_s": 0.45716300000003685,
+        "marker_found": true
+      }
+    ],
+    "selection_validated": true,
+    "selection_marker": "Selected 83 directories.",
+    "last_terminal_diagnostic": {
+      "top_windows": [
+        {
+          "handle": 1900968,
+          "title": "Benchmark - ftp://bench@127.0.0.1:40121 - FileZilla",
+          "cls": "wxWindowNR",
+          "visible": true,
+          "enabled": true,
+          "width": 1040,
+          "height": 744
+        }
+      ],
+      "reason": "queue empty"
+    }
+  },
+  {
+    "run_id": "score-download-1-FTPDX",
+    "client": "FTPDX",
+    "direction": "download",
+    "phase": "scored",
+    "seconds_data_ready": 17.78886190000003,
+    "seconds_gui_complete": 19.093114700000115,
+    "status": "verified_gui",
+    "reason": "",
+    "actions": [
+      "Actual FTPDX desktop, explicit plain FTP, selected source pane, native transfer button"
+    ],
+    "terminal_marker": "[127.0.0.1 (127.0.0.1)] ダウンロード完了: 成功 525 / スキップ 0 / 失敗 0 (所要時間: 00:17)",
+    "terminal_state_validated": true,
+    "ranking_eligible": true
+  },
+  {
+    "run_id": "score-download-1-FFFTP",
+    "client": "FFFTP",
+    "direction": "download",
+    "phase": "scored",
+    "seconds_data_ready": 66.47225589999971,
+    "seconds_gui_complete": 66.4728755000001,
+    "status": "verified_gui",
+    "reason": "",
+    "actions": [
+      "Actual FFFTP desktop, binary mode; remote path ready and transfer action enabled before timing"
+    ],
+    "terminal_marker": "Files in queue: 0",
+    "terminal_state_validated": true,
+    "ranking_eligible": true
+  },
+  {
+    "run_id": "score-download-1-WinSCP",
+    "client": "WinSCP",
+    "direction": "download",
+    "phase": "scored",
+    "status": "verified_gui",
+    "reason": "",
+    "seconds_data_ready": 81.6321568000003,
+    "seconds_gui_complete": 82.65715730000011,
+    "terminal_marker": "Commander foreground idle: both Refresh buttons enabled; no transfer dialog",
+    "terminal_state_validated": true,
+    "ranking_eligible": true,
+    "gui_marker_queries": [
+      {
+        "start_s": 81.63215740000032,
+        "end_s": 82.65715730000011,
+        "duration_s": 1.0249998999997842,
+        "marker_found": true
+      }
+    ],
+    "last_terminal_diagnostic": {
+      "top_windows": [
+        {
+          "handle": 3015262,
+          "title": "/ – bench@127.0.0.1 – WinSCP",
+          "cls": "TScpCommanderForm",
+          "visible": true,
+          "enabled": true,
+          "width": 1040,
+          "height": 744
+        },
+        {
+          "handle": 2097576,
+          "title": "",
+          "cls": "TApplication",
+          "visible": true,
+          "enabled": true,
+          "width": 0,
+          "height": 0
+        }
+      ],
+      "refresh_count": 2,
+      "list_count": 2,
+      "reason": "foreground idle"
+    }
+  },
+  {
+    "run_id": "score-download-1-FileZilla",
+    "client": "FileZilla",
+    "direction": "download",
+    "phase": "scored",
+    "status": "verified_gui",
+    "reason": "",
+    "seconds_data_ready": 24.93218139999999,
+    "seconds_gui_complete": 25.39595129999998,
+    "terminal_marker": "Queue: empty",
+    "terminal_state_validated": true,
+    "ranking_eligible": true,
+    "gui_marker_queries": [
+      {
+        "start_s": 24.932182199999716,
+        "end_s": 25.39595129999998,
+        "duration_s": 0.4637691000002633,
+        "marker_found": true
+      }
+    ],
+    "selection_validated": true,
+    "selection_marker": "Selected 83 directories.",
+    "last_terminal_diagnostic": {
+      "top_windows": [
+        {
+          "handle": 1966500,
+          "title": "Benchmark - ftp://bench@127.0.0.1:40121 - FileZilla",
+          "cls": "wxWindowNR",
+          "visible": true,
+          "enabled": true,
+          "width": 1040,
+          "height": 744
+        }
+      ],
+      "reason": "queue empty"
+    }
+  },
+  {
+    "run_id": "score-download-2-FTPDX",
+    "client": "FTPDX",
+    "direction": "download",
+    "phase": "scored",
+    "seconds_data_ready": 17.82635620000019,
+    "seconds_gui_complete": 19.091754700000365,
+    "status": "verified_gui",
+    "reason": "",
+    "actions": [
+      "Actual FTPDX desktop, explicit plain FTP, selected source pane, native transfer button"
+    ],
+    "terminal_marker": "[127.0.0.1 (127.0.0.1)] ダウンロード完了: 成功 525 / スキップ 0 / 失敗 0 (所要時間: 00:17)",
+    "terminal_state_validated": true,
+    "ranking_eligible": true
+  },
+  {
+    "run_id": "score-download-2-FileZilla",
+    "client": "FileZilla",
+    "direction": "download",
+    "phase": "scored",
+    "status": "verified_gui",
+    "reason": "",
+    "seconds_data_ready": 24.870005599999786,
+    "seconds_gui_complete": 25.36681879999969,
+    "terminal_marker": "Queue: empty",
+    "terminal_state_validated": true,
+    "ranking_eligible": true,
+    "gui_marker_queries": [
+      {
+        "start_s": 24.87000599999965,
+        "end_s": 25.36681879999969,
+        "duration_s": 0.49681280000004335,
+        "marker_found": true
+      }
+    ],
+    "selection_validated": true,
+    "selection_marker": "Selected 83 directories.",
+    "last_terminal_diagnostic": {
+      "top_windows": [
+        {
+          "handle": 3146240,
+          "title": "Benchmark - ftp://bench@127.0.0.1:40121 - FileZilla",
+          "cls": "wxWindowNR",
+          "visible": true,
+          "enabled": true,
+          "width": 1040,
+          "height": 744
+        }
+      ],
+      "reason": "queue empty"
+    }
+  },
+  {
+    "run_id": "score-download-2-WinSCP",
+    "client": "WinSCP",
+    "direction": "download",
+    "phase": "scored",
+    "status": "verified_gui",
+    "reason": "",
+    "seconds_data_ready": 80.97416430000021,
+    "seconds_gui_complete": 82.02972420000015,
+    "terminal_marker": "Commander foreground idle: both Refresh buttons enabled; no transfer dialog",
+    "terminal_state_validated": true,
+    "ranking_eligible": true,
+    "gui_marker_queries": [
+      {
+        "start_s": 80.97416489999978,
+        "end_s": 82.02972420000015,
+        "duration_s": 1.0555593000003682,
+        "marker_found": true
+      }
+    ],
+    "last_terminal_diagnostic": {
+      "top_windows": [
+        {
+          "handle": 3211890,
+          "title": "/ – bench@127.0.0.1 – WinSCP",
+          "cls": "TScpCommanderForm",
+          "visible": true,
+          "enabled": true,
+          "width": 1040,
+          "height": 744
+        },
+        {
+          "handle": 2163128,
+          "title": "",
+          "cls": "TApplication",
+          "visible": true,
+          "enabled": true,
+          "width": 0,
+          "height": 0
+        }
+      ],
+      "refresh_count": 2,
+      "list_count": 2,
+      "reason": "foreground idle"
+    }
+  },
+  {
+    "run_id": "score-download-2-FFFTP",
+    "client": "FFFTP",
+    "direction": "download",
+    "phase": "scored",
+    "seconds_data_ready": 66.09289810000018,
+    "seconds_gui_complete": 66.09349740000016,
+    "status": "verified_gui",
+    "reason": "",
+    "actions": [
+      "Actual FFFTP desktop, binary mode; remote path ready and transfer action enabled before timing"
+    ],
+    "terminal_marker": "Files in queue: 0",
+    "terminal_state_validated": true,
+    "ranking_eligible": true
+  },
+  {
+    "run_id": "score-download-3-WinSCP",
+    "client": "WinSCP",
+    "direction": "download",
+    "phase": "scored",
+    "status": "verified_gui",
+    "reason": "",
+    "seconds_data_ready": 80.90800070000023,
+    "seconds_gui_complete": 81.92603690000033,
+    "terminal_marker": "Commander foreground idle: both Refresh buttons enabled; no transfer dialog",
+    "terminal_state_validated": true,
+    "ranking_eligible": true,
+    "gui_marker_queries": [
+      {
+        "start_s": 80.9080012000004,
+        "end_s": 81.92603690000033,
+        "duration_s": 1.0180356999999276,
+        "marker_found": true
+      }
+    ],
+    "last_terminal_diagnostic": {
+      "top_windows": [
+        {
+          "handle": 3211920,
+          "title": "/ – bench@127.0.0.1 – WinSCP",
+          "cls": "TScpCommanderForm",
+          "visible": true,
+          "enabled": true,
+          "width": 1040,
+          "height": 744
+        },
+        {
+          "handle": 3014986,
+          "title": "",
+          "cls": "TApplication",
+          "visible": true,
+          "enabled": true,
+          "width": 0,
+          "height": 0
+        }
+      ],
+      "refresh_count": 2,
+      "list_count": 2,
+      "reason": "foreground idle"
+    }
+  },
+  {
+    "run_id": "score-download-3-FileZilla",
+    "client": "FileZilla",
+    "direction": "download",
+    "phase": "scored",
+    "status": "verified_gui",
+    "reason": "",
+    "seconds_data_ready": 24.94097290000036,
+    "seconds_gui_complete": 25.404572900000403,
+    "terminal_marker": "Queue: empty",
+    "terminal_state_validated": true,
+    "ranking_eligible": true,
+    "gui_marker_queries": [
+      {
+        "start_s": 24.940973300000223,
+        "end_s": 25.404572900000403,
+        "duration_s": 0.46359960000017963,
+        "marker_found": true
+      }
+    ],
+    "selection_validated": true,
+    "selection_marker": "Selected 83 directories.",
+    "last_terminal_diagnostic": {
+      "top_windows": [
+        {
+          "handle": 1835430,
+          "title": "Benchmark - ftp://bench@127.0.0.1:40121 - FileZilla",
+          "cls": "wxWindowNR",
+          "visible": true,
+          "enabled": true,
+          "width": 1040,
+          "height": 744
+        }
+      ],
+      "reason": "queue empty"
+    }
+  },
+  {
+    "run_id": "score-download-3-FTPDX",
+    "client": "FTPDX",
+    "direction": "download",
+    "phase": "scored",
+    "seconds_data_ready": 17.514777100000174,
+    "seconds_gui_complete": 18.906052400000135,
+    "status": "verified_gui",
+    "reason": "",
+    "actions": [
+      "Actual FTPDX desktop, explicit plain FTP, selected source pane, native transfer button"
+    ],
+    "terminal_marker": "[127.0.0.1 (127.0.0.1)] ダウンロード完了: 成功 525 / スキップ 0 / 失敗 0 (所要時間: 00:17)",
+    "terminal_state_validated": true,
+    "ranking_eligible": true
+  },
+  {
+    "run_id": "score-download-3-FFFTP",
+    "client": "FFFTP",
+    "direction": "download",
+    "phase": "scored",
+    "seconds_data_ready": 66.26567239999986,
+    "seconds_gui_complete": 66.26625030000014,
+    "status": "verified_gui",
+    "reason": "",
+    "actions": [
+      "Actual FFFTP desktop, binary mode; remote path ready and transfer action enabled before timing"
+    ],
+    "terminal_marker": "Files in queue: 0",
+    "terminal_state_validated": true,
+    "ranking_eligible": true
+  },
+  {
+    "run_id": "score-download-4-WinSCP",
+    "client": "WinSCP",
+    "direction": "download",
+    "phase": "scored",
+    "status": "verified_gui",
+    "reason": "",
+    "seconds_data_ready": 80.71593840000014,
+    "seconds_gui_complete": 81.69316900000013,
+    "terminal_marker": "Commander foreground idle: both Refresh buttons enabled; no transfer dialog",
+    "terminal_state_validated": true,
+    "ranking_eligible": true,
+    "gui_marker_queries": [
+      {
+        "start_s": 80.71593889999986,
+        "end_s": 81.69316900000013,
+        "duration_s": 0.9772301000002699,
+        "marker_found": true
+      }
+    ],
+    "last_terminal_diagnostic": {
+      "top_windows": [
+        {
+          "handle": 2818670,
+          "title": "/ – bench@127.0.0.1 – WinSCP",
+          "cls": "TScpCommanderForm",
+          "visible": true,
+          "enabled": true,
+          "width": 1040,
+          "height": 744
+        },
+        {
+          "handle": 2556212,
+          "title": "",
+          "cls": "TApplication",
+          "visible": true,
+          "enabled": true,
+          "width": 0,
+          "height": 0
+        }
+      ],
+      "refresh_count": 2,
+      "list_count": 2,
+      "reason": "foreground idle"
+    }
+  },
+  {
+    "run_id": "score-download-4-FFFTP",
+    "client": "FFFTP",
+    "direction": "download",
+    "phase": "scored",
+    "seconds_data_ready": 66.02798829999983,
+    "seconds_gui_complete": 66.03553950000014,
+    "status": "verified_gui",
+    "reason": "",
+    "actions": [
+      "Actual FFFTP desktop, binary mode; remote path ready and transfer action enabled before timing"
+    ],
+    "terminal_marker": "Files in queue: 0",
+    "terminal_state_validated": true,
+    "ranking_eligible": true
+  },
+  {
+    "run_id": "score-download-4-FTPDX",
+    "client": "FTPDX",
+    "direction": "download",
+    "phase": "scored",
+    "seconds_data_ready": 17.5341827000002,
+    "seconds_gui_complete": 18.82563130000017,
+    "status": "verified_gui",
+    "reason": "",
+    "actions": [
+      "Actual FTPDX desktop, explicit plain FTP, selected source pane, native transfer button"
+    ],
+    "terminal_marker": "[127.0.0.1 (127.0.0.1)] ダウンロード完了: 成功 525 / スキップ 0 / 失敗 0 (所要時間: 00:17)",
+    "terminal_state_validated": true,
+    "ranking_eligible": true
+  },
+  {
+    "run_id": "score-download-4-FileZilla",
+    "client": "FileZilla",
+    "direction": "download",
+    "phase": "scored",
+    "status": "verified_gui",
+    "reason": "",
+    "seconds_data_ready": 24.848199900000054,
+    "seconds_gui_complete": 25.316532599999846,
+    "terminal_marker": "Queue: empty",
+    "terminal_state_validated": true,
+    "ranking_eligible": true,
+    "gui_marker_queries": [
+      {
+        "start_s": 24.848200299999917,
+        "end_s": 25.316532599999846,
+        "duration_s": 0.4683322999999291,
+        "marker_found": true
+      }
+    ],
+    "selection_validated": true,
+    "selection_marker": "Selected 83 directories.",
+    "last_terminal_diagnostic": {
+      "top_windows": [
+        {
+          "handle": 2818472,
+          "title": "Benchmark - ftp://bench@127.0.0.1:40121 - FileZilla",
+          "cls": "wxWindowNR",
+          "visible": true,
+          "enabled": true,
+          "width": 1040,
+          "height": 744
+        }
+      ],
+      "reason": "queue empty"
+    }
+  },
+  {
+    "run_id": "score-download-5-FTPDX",
+    "client": "FTPDX",
+    "direction": "download",
+    "phase": "scored",
+    "seconds_data_ready": 17.74267289999989,
+    "seconds_gui_complete": 19.064142400000037,
+    "status": "verified_gui",
+    "reason": "",
+    "actions": [
+      "Actual FTPDX desktop, explicit plain FTP, selected source pane, native transfer button"
+    ],
+    "terminal_marker": "[127.0.0.1 (127.0.0.1)] ダウンロード完了: 成功 525 / スキップ 0 / 失敗 0 (所要時間: 00:17)",
+    "terminal_state_validated": true,
+    "ranking_eligible": true
+  },
+  {
+    "run_id": "score-download-5-FFFTP",
+    "client": "FFFTP",
+    "direction": "download",
+    "phase": "scored",
+    "seconds_data_ready": 66.26003309999987,
+    "seconds_gui_complete": 66.26063059999979,
+    "status": "verified_gui",
+    "reason": "",
+    "actions": [
+      "Actual FFFTP desktop, binary mode; remote path ready and transfer action enabled before timing"
+    ],
+    "terminal_marker": "Files in queue: 0",
+    "terminal_state_validated": true,
+    "ranking_eligible": true
+  },
+  {
+    "run_id": "score-download-5-WinSCP",
+    "client": "WinSCP",
+    "direction": "download",
+    "phase": "scored",
+    "status": "verified_gui",
+    "reason": "",
+    "seconds_data_ready": 80.64896150000004,
+    "seconds_gui_complete": 81.70126010000013,
+    "terminal_marker": "Commander foreground idle: both Refresh buttons enabled; no transfer dialog",
+    "terminal_state_validated": true,
+    "ranking_eligible": true,
+    "gui_marker_queries": [
+      {
+        "start_s": 80.64896200000021,
+        "end_s": 81.70126010000013,
+        "duration_s": 1.0522980999999163,
+        "marker_found": true
+      }
+    ],
+    "last_terminal_diagnostic": {
+      "top_windows": [
+        {
+          "handle": 3015276,
+          "title": "/ – bench@127.0.0.1 – WinSCP",
+          "cls": "TScpCommanderForm",
+          "visible": true,
+          "enabled": true,
+          "width": 1040,
+          "height": 744
+        },
+        {
+          "handle": 3080500,
+          "title": "",
+          "cls": "TApplication",
+          "visible": true,
+          "enabled": true,
+          "width": 0,
+          "height": 0
+        }
+      ],
+      "refresh_count": 2,
+      "list_count": 2,
+      "reason": "foreground idle"
+    }
+  },
+  {
+    "run_id": "score-download-5-FileZilla",
+    "client": "FileZilla",
+    "direction": "download",
+    "phase": "scored",
+    "status": "verified_gui",
+    "reason": "",
+    "seconds_data_ready": 24.94800720000012,
+    "seconds_gui_complete": 25.416684799999985,
+    "terminal_marker": "Queue: empty",
+    "terminal_state_validated": true,
+    "ranking_eligible": true,
+    "gui_marker_queries": [
+      {
+        "start_s": 24.94800770000029,
+        "end_s": 25.416684799999985,
+        "duration_s": 0.4686770999996952,
+        "marker_found": true
+      }
+    ],
+    "selection_validated": true,
+    "selection_marker": "Selected 83 directories.",
+    "last_terminal_diagnostic": {
+      "top_windows": [
+        {
+          "handle": 2425254,
+          "title": "Benchmark - ftp://bench@127.0.0.1:40121 - FileZilla",
+          "cls": "wxWindowNR",
+          "visible": true,
+          "enabled": true,
+          "width": 1040,
+          "height": 744
+        }
+      ],
+      "reason": "queue empty"
+    }
+  }
+]
