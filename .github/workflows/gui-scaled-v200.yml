@@ -8,6 +8,9 @@ env:
   PYTHONUTF8: '1'
 permissions:
   contents: read
+concurrency:
+  group: v200-scaled-diagnostics
+  cancel-in-progress: true
 jobs:
   same-runner:
     strategy:
