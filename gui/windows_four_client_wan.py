@@ -154,6 +154,75 @@ def fz_prepare_selection(pid,w,direction,port,ev):
         stable=None
     raise RuntimeError("FileZilla setup: source selection or modal readiness not validated")
 
+def winscp_pane_selection(pid,direction,ev):
+    """Resolve the current real directory control, not whole-window geometry."""
+    import ctypes
+    from ctypes import wintypes
+    user32=ctypes.WinDLL("user32",use_last_error=True)
+    send=user32.SendMessageTimeoutW
+    send.argtypes=[wintypes.HWND,wintypes.UINT,wintypes.WPARAM,wintypes.LPARAM,
+                   wintypes.UINT,wintypes.UINT,ctypes.POINTER(ctypes.c_size_t)]
+    send.restype=wintypes.LPARAM
+    def query(handle,message):
+        result=ctypes.c_size_t()
+        if not send(handle,message,0,0,2,2000,ctypes.byref(result)):
+            raise RuntimeError("WinSCP native directory list query timed out")
+        return result.value
+    target_class="TDirView" if direction=="upload" else "TUnixDirView"
+    deadline=time.monotonic()+120
+    last={}
+    while time.monotonic()<deadline:
+        try:
+            mains=[w for w in gui.windows(pid) if w.element_info.class_name=="TScpCommanderForm" and w.is_enabled()]
+            if len(mains)!=1:
+                last={"reason":"main not uniquely enabled","count":len(mains)}
+                time.sleep(.3);continue
+            w=mains[0]
+            panes=[c for c in w.descendants(control_type="List") if c.element_info.class_name==target_class and c.is_visible() and c.is_enabled()]
+            if len(panes)!=1:
+                last={"reason":"source pane not unique","count":len(panes)}
+                time.sleep(.3);continue
+            pane=panes[0]
+            rect=pane.rectangle()
+            items=[]
+            for c in w.descendants(control_type="ListItem"):
+                if c.element_info.name.strip()!="dir-0000" or not c.is_visible() or not c.is_enabled():continue
+                rr=c.rectangle()
+                if rr.top>=rect.top and rr.bottom<=rect.bottom and rect.left<=rr.left<rect.right:
+                    items.append(c)
+            if len(items)!=1:
+                last={"reason":"visible row not unique in source pane","count":len(items)}
+                time.sleep(.3);continue
+            # Native common-control list item count includes the parent entry.
+            count=query(pane.handle,0x1004)
+            last={"reason":"source listing count","item_count":count,"class":target_class}
+            if count not in (83,84):
+                time.sleep(.3);continue
+            item=items[0]
+            rr=item.rectangle()
+            # Click the name column inside the actual pane, even if UIA reports
+            # a row extending beyond the clipped window. No coordinate guessing.
+            x=min(rect.right-3,max(rect.left+3,rr.left+18))
+            y=(rr.top+rr.bottom)//2
+            w.set_focus()
+            from pywinauto import mouse
+            mouse.click(coords=(x,y))
+            gui.send_keys("^a")
+            time.sleep(.25)
+            selected=query(pane.handle,0x1032)
+            last={"reason":"native selected count","selected":selected,"item_count":count,"class":target_class}
+            if selected==83 and w.is_enabled():
+                snapshot(pid,ev,"selected")
+                if query(pane.handle,0x1032)==83 and w.is_enabled():
+                    (ev/"selection-evidence.json").write_text(json.dumps(last,indent=2),encoding="utf-8")
+                    return w
+        except Exception as exc:
+            last={"reason":type(exc).__name__+": "+str(exc)}
+        time.sleep(.3)
+    (ev/"selection-evidence.json").write_text(json.dumps(last,indent=2),encoding="utf-8")
+    raise RuntimeError("WinSCP native source pane selection not validated: "+str(last))
+
+
 def terminal_state(pid,w,product,diagnostic=None):
     # Observe actual controls; a filesystem match alone is never sufficient.
     info={} if diagnostic is None else diagnostic
@@ -254,10 +323,9 @@ def run(product,exe,direction,source,expected,n,scored):
                 row["selection_validated"]=True
                 row["selection_marker"]="Selected 83 directories."
             else:
-                item=gui.wait_for(lambda:source_item(w,direction),timeout=20)
-                item.click_input()
-                gui.send_keys("^a")
-                snapshot(p.pid,ev,"selected")
+                w=winscp_pane_selection(p.pid,direction,ev)
+                row["selection_validated"]=True
+                row["selection_marker"]="WinSCP native selected count: 83"
             start=time.perf_counter()
             if product=="WinSCP":
                 gui.send_keys("{F5}")
