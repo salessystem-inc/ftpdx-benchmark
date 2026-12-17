@@ -79,12 +79,14 @@ def main():
                 return ready.is_file()
             wait_until(started)
             (OUT/"relay-config.json").write_text(json.dumps(dict(profile="TCP stream latency via half-close relay",target=target,ports=PORTS,upstream_ms=target//2,downstream_ms=target-target//2),indent=2),encoding="utf-8")
-            qualify_before(OUT,target,calibrate,attempts=3)
+            samples=21 if target==10 else 5
+            def fixed_sweep(t,stage):return calibrate(t,stage,samples=samples)
+            qualify_before(OUT,target,fixed_sweep,attempts=3)
             ftp_smoke(target)
             stress_upload(target)
             env=dict(os.environ,BENCHMARK_WAN="1",BENCHMARK_LATENCY_MS=str(target))
             code=subprocess.run([sys.executable,str(ROOT/"gui/windows_four_client_wan.py"),*sys.argv[1:]],env=env).returncode
-            calibrate(target,"after")
+            fixed_sweep(target,"after")
             return code
         finally:stop(p)
 if __name__=="__main__":raise SystemExit(main())
