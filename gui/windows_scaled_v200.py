@@ -19,7 +19,7 @@ from PIL import ImageGrab
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "tools"))
 from dataset import generate, manifest, CASES
-from gui_report_cases import report
+from gui_report_cases_v200 import report
 
 OUT = ROOT / "evidence-windows-scaled"
 WORK = ROOT / "work/windows-scaled"
