@@ -16,13 +16,37 @@ FTPDX開発元の依頼によりAI支援で設計した公開比較検証プロ�
 [Full report / 詳細](results/four-client-wan/windows-49854357969-1/README.md) · [Actions](https://github.com/salessystem-inc/ftpdx-benchmark/actions/runs/49854357969)
 <!-- four-client-latest:end -->
 
+## WAN遅延別の4製品比較 — 50ms・100ms
+
+30msの主比較に加え、50ms・100msでも全48試行が成立しました。両条件でFTPDX v1.9.0はアップロード・ダウンロードともに4製品中最短の中央値を記録しました。
+
+| 追加遅延 | FTPDX Upload / Download | FileZilla Client | FFFTP | WinSCP |
+|---:|---:|---:|---:|---:|
+| 30ms | 37.997 / 18.951秒 | 37.922 / 25.326秒 | 90.830 / 66.085秒 | 111.407 / 81.824秒 |
+| 50ms | **49.183 / 26.553秒** | 59.822 / 39.578秒 | 145.605 / 106.427秒 | 181.233 / 130.720秒 |
+| 100ms | **79.102 / 43.099秒** | 113.414 / 74.055秒 | 280.713 / 205.591秒 | 339.940 / 251.918秒 |
+
+### 50ms
+![Upload 50ms](results/four-client-wan/windows-49867555328-1-50ms/upload.svg)
+![Download 50ms](results/four-client-wan/windows-49867555328-1-50ms/download.svg)
+
+### 100ms
+![Upload 100ms](results/four-client-wan/windows-49867555328-1-100ms/upload.svg)
+![Download 100ms](results/four-client-wan/windows-49867555328-1-100ms/download.svg)
+
+100ms条件でのFTPDXの相対速度：FileZilla比 Upload 1.43倍 / Download 1.72倍、FFFTP比 3.55倍 / 4.77倍、WinSCP比 4.30倍 / 5.85倍。
+
+各条件内は同一Runner・525件・18MB・各方向5回の中央値。条件間ではRunnerが異なります。TCPストリーム遅延再現であり、実回線速度や全環境での順位を保証しません。30msのUploadではFileZillaが僅差で最短です。
+
+[50msの証跡](results/four-client-wan/windows-49867555328-1-50ms/README.md) ／ [100msの証跡](results/four-client-wan/windows-49867555328-1-100ms/README.md) ／ [全条件の比較](results/four-client-wan/README.md) ／ [残り10・200msの検証](https://github.com/salessystem-inc/ftpdx-benchmark/actions/runs/49968062593)
+
 ## 固定比較対象
 
 今後の各バージョンの性能検証では [WinSCP](https://winscp.net/eng/index.php)・[FFFTP](https://github.com/ffftp/ffftp)・[FileZilla Client](https://filezilla-project.org/) を固定比較対象とします。未成立の測定は明示し、別Runnerの過去値で代用しません。[比較方針・現在の成立状況](docs/competitor-comparison.md)。
 
 ### 最新の検証状況
 
-- [4製品のWAN正式比較結果](results/four-client-wan/README.md)：30msで成立・自動公開済み。[10・50・100・200ms追加測定](https://github.com/salessystem-inc/ftpdx-benchmark/actions/runs/49867555328)。[ループバック技術資料](results/four-client/README.md)は別途保存。
+- [4製品のWAN正式比較結果](results/four-client-wan/README.md)：30・50・100ms成立・自動公開済み。[10・50・100・200ms追加測定](https://github.com/salessystem-inc/ftpdx-benchmark/actions/runs/49867555328)。[ループバック技術資料](results/four-client/README.md)は別途保存。
 - [WAN追加測定・校正証跡](results/wan/matrix-windows-49742457320-1/README.md)：v1.8.1固定比較で0～200msの6条件成立（30msは[別測定](results/wan/windows-49720386854-1/README.md)）。200msでUpload約3.77倍、Download約5.52倍（対FFFTP、同一Runner）。
 
 
@@ -31,7 +55,7 @@ FTPDX開発元の依頼によりAI支援で設計した公開比較検証プロ�
 ![Upload](results/wan/windows-49744823044-1/upload.svg)
 ![Download](results/wan/windows-49744823044-1/download.svg)
 
-同一Windows Runner・525ファイル・18MB・追加TCPストリーム遅延30msで、FFFTPに対しUpload約2.39倍（36.002対85.898秒）、Download約3.58倍（17.652対63.268秒）。全20正式試行成功。WinSCP・FileZillaは未成立。[全試行・校正・証跡](results/wan/windows-49744823044-1/README.md)。旧版WAN測定とは別Runnerです。
+同一Windows Runner・525ファイル・18MB・追加TCPストリーム遅延30msで、FFFTPに対しUpload約2.39倍（36.002対85.898秒）、Download約3.58倍（17.652対63.268秒）。全20正式試行成功。この旧測定にはWinSCP・FileZillaは含まれません。[全試行・校正・証跡](results/wan/windows-49744823044-1/README.md)。旧版WAN測定とは別Runnerです。
 
 ## WAN v0.5 — Windows・追加TCPストリーム遅延30msの正式比較
 
