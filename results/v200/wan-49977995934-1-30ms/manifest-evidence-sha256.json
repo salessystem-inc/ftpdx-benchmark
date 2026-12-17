@@ -1,0 +1,197 @@
+{
+  "expected_manifest_sha256": "b57d892048d0586ecd7bce3d0aa8f8c11b22a6148c45654808722ce2b403d1d1",
+  "trials": [
+    {
+      "run_id": "preflight-upload-0-FTPDX",
+      "actual_manifest_sha256": "b57d892048d0586ecd7bce3d0aa8f8c11b22a6148c45654808722ce2b403d1d1"
+    },
+    {
+      "run_id": "preflight-upload-0-FFFTP",
+      "actual_manifest_sha256": "b57d892048d0586ecd7bce3d0aa8f8c11b22a6148c45654808722ce2b403d1d1"
+    },
+    {
+      "run_id": "preflight-upload-0-WinSCP",
+      "actual_manifest_sha256": "b57d892048d0586ecd7bce3d0aa8f8c11b22a6148c45654808722ce2b403d1d1"
+    },
+    {
+      "run_id": "preflight-upload-0-FileZilla",
+      "actual_manifest_sha256": "b57d892048d0586ecd7bce3d0aa8f8c11b22a6148c45654808722ce2b403d1d1"
+    },
+    {
+      "run_id": "preflight-download-0-FTPDX",
+      "actual_manifest_sha256": "b57d892048d0586ecd7bce3d0aa8f8c11b22a6148c45654808722ce2b403d1d1"
+    },
+    {
+      "run_id": "preflight-download-0-FFFTP",
+      "actual_manifest_sha256": "b57d892048d0586ecd7bce3d0aa8f8c11b22a6148c45654808722ce2b403d1d1"
+    },
+    {
+      "run_id": "preflight-download-0-WinSCP",
+      "actual_manifest_sha256": "b57d892048d0586ecd7bce3d0aa8f8c11b22a6148c45654808722ce2b403d1d1"
+    },
+    {
+      "run_id": "preflight-download-0-FileZilla",
+      "actual_manifest_sha256": "b57d892048d0586ecd7bce3d0aa8f8c11b22a6148c45654808722ce2b403d1d1"
+    },
+    {
+      "run_id": "score-upload-1-FTPDX",
+      "actual_manifest_sha256": "b57d892048d0586ecd7bce3d0aa8f8c11b22a6148c45654808722ce2b403d1d1"
+    },
+    {
+      "run_id": "score-upload-1-FFFTP",
+      "actual_manifest_sha256": "b57d892048d0586ecd7bce3d0aa8f8c11b22a6148c45654808722ce2b403d1d1"
+    },
+    {
+      "run_id": "score-upload-1-WinSCP",
+      "actual_manifest_sha256": "b57d892048d0586ecd7bce3d0aa8f8c11b22a6148c45654808722ce2b403d1d1"
+    },
+    {
+      "run_id": "score-upload-1-FileZilla",
+      "actual_manifest_sha256": "b57d892048d0586ecd7bce3d0aa8f8c11b22a6148c45654808722ce2b403d1d1"
+    },
+    {
+      "run_id": "score-upload-2-FTPDX",
+      "actual_manifest_sha256": "b57d892048d0586ecd7bce3d0aa8f8c11b22a6148c45654808722ce2b403d1d1"
+    },
+    {
+      "run_id": "score-upload-2-FileZilla",
+      "actual_manifest_sha256": "b57d892048d0586ecd7bce3d0aa8f8c11b22a6148c45654808722ce2b403d1d1"
+    },
+    {
+      "run_id": "score-upload-2-WinSCP",
+      "actual_manifest_sha256": "b57d892048d0586ecd7bce3d0aa8f8c11b22a6148c45654808722ce2b403d1d1"
+    },
+    {
+      "run_id": "score-upload-2-FFFTP",
+      "actual_manifest_sha256": "b57d892048d0586ecd7bce3d0aa8f8c11b22a6148c45654808722ce2b403d1d1"
+    },
+    {
+      "run_id": "score-upload-3-WinSCP",
+      "actual_manifest_sha256": "b57d892048d0586ecd7bce3d0aa8f8c11b22a6148c45654808722ce2b403d1d1"
+    },
+    {
+      "run_id": "score-upload-3-FileZilla",
+      "actual_manifest_sha256": "b57d892048d0586ecd7bce3d0aa8f8c11b22a6148c45654808722ce2b403d1d1"
+    },
+    {
+      "run_id": "score-upload-3-FTPDX",
+      "actual_manifest_sha256": "b57d892048d0586ecd7bce3d0aa8f8c11b22a6148c45654808722ce2b403d1d1"
+    },
+    {
+      "run_id": "score-upload-3-FFFTP",
+      "actual_manifest_sha256": "b57d892048d0586ecd7bce3d0aa8f8c11b22a6148c45654808722ce2b403d1d1"
+    },
+    {
+      "run_id": "score-upload-4-WinSCP",
+      "actual_manifest_sha256": "b57d892048d0586ecd7bce3d0aa8f8c11b22a6148c45654808722ce2b403d1d1"
+    },
+    {
+      "run_id": "score-upload-4-FFFTP",
+      "actual_manifest_sha256": "b57d892048d0586ecd7bce3d0aa8f8c11b22a6148c45654808722ce2b403d1d1"
+    },
+    {
+      "run_id": "score-upload-4-FTPDX",
+      "actual_manifest_sha256": "b57d892048d0586ecd7bce3d0aa8f8c11b22a6148c45654808722ce2b403d1d1"
+    },
+    {
+      "run_id": "score-upload-4-FileZilla",
+      "actual_manifest_sha256": "b57d892048d0586ecd7bce3d0aa8f8c11b22a6148c45654808722ce2b403d1d1"
+    },
+    {
+      "run_id": "score-upload-5-FTPDX",
+      "actual_manifest_sha256": "b57d892048d0586ecd7bce3d0aa8f8c11b22a6148c45654808722ce2b403d1d1"
+    },
+    {
+      "run_id": "score-upload-5-FFFTP",
+      "actual_manifest_sha256": "b57d892048d0586ecd7bce3d0aa8f8c11b22a6148c45654808722ce2b403d1d1"
+    },
+    {
+      "run_id": "score-upload-5-WinSCP",
+      "actual_manifest_sha256": "b57d892048d0586ecd7bce3d0aa8f8c11b22a6148c45654808722ce2b403d1d1"
+    },
+    {
+      "run_id": "score-upload-5-FileZilla",
+      "actual_manifest_sha256": "b57d892048d0586ecd7bce3d0aa8f8c11b22a6148c45654808722ce2b403d1d1"
+    },
+    {
+      "run_id": "score-download-1-FTPDX",
+      "actual_manifest_sha256": "b57d892048d0586ecd7bce3d0aa8f8c11b22a6148c45654808722ce2b403d1d1"
+    },
+    {
+      "run_id": "score-download-1-FFFTP",
+      "actual_manifest_sha256": "b57d892048d0586ecd7bce3d0aa8f8c11b22a6148c45654808722ce2b403d1d1"
+    },
+    {
+      "run_id": "score-download-1-WinSCP",
+      "actual_manifest_sha256": "b57d892048d0586ecd7bce3d0aa8f8c11b22a6148c45654808722ce2b403d1d1"
+    },
+    {
+      "run_id": "score-download-1-FileZilla",
+      "actual_manifest_sha256": "b57d892048d0586ecd7bce3d0aa8f8c11b22a6148c45654808722ce2b403d1d1"
+    },
+    {
+      "run_id": "score-download-2-FTPDX",
+      "actual_manifest_sha256": "b57d892048d0586ecd7bce3d0aa8f8c11b22a6148c45654808722ce2b403d1d1"
+    },
+    {
+      "run_id": "score-download-2-FileZilla",
+      "actual_manifest_sha256": "b57d892048d0586ecd7bce3d0aa8f8c11b22a6148c45654808722ce2b403d1d1"
+    },
+    {
+      "run_id": "score-download-2-WinSCP",
+      "actual_manifest_sha256": "b57d892048d0586ecd7bce3d0aa8f8c11b22a6148c45654808722ce2b403d1d1"
+    },
+    {
+      "run_id": "score-download-2-FFFTP",
+      "actual_manifest_sha256": "b57d892048d0586ecd7bce3d0aa8f8c11b22a6148c45654808722ce2b403d1d1"
+    },
+    {
+      "run_id": "score-download-3-WinSCP",
+      "actual_manifest_sha256": "b57d892048d0586ecd7bce3d0aa8f8c11b22a6148c45654808722ce2b403d1d1"
+    },
+    {
+      "run_id": "score-download-3-FileZilla",
+      "actual_manifest_sha256": "b57d892048d0586ecd7bce3d0aa8f8c11b22a6148c45654808722ce2b403d1d1"
+    },
+    {
+      "run_id": "score-download-3-FTPDX",
+      "actual_manifest_sha256": "b57d892048d0586ecd7bce3d0aa8f8c11b22a6148c45654808722ce2b403d1d1"
+    },
+    {
+      "run_id": "score-download-3-FFFTP",
+      "actual_manifest_sha256": "b57d892048d0586ecd7bce3d0aa8f8c11b22a6148c45654808722ce2b403d1d1"
+    },
+    {
+      "run_id": "score-download-4-WinSCP",
+      "actual_manifest_sha256": "b57d892048d0586ecd7bce3d0aa8f8c11b22a6148c45654808722ce2b403d1d1"
+    },
+    {
+      "run_id": "score-download-4-FFFTP",
+      "actual_manifest_sha256": "b57d892048d0586ecd7bce3d0aa8f8c11b22a6148c45654808722ce2b403d1d1"
+    },
+    {
+      "run_id": "score-download-4-FTPDX",
+      "actual_manifest_sha256": "b57d892048d0586ecd7bce3d0aa8f8c11b22a6148c45654808722ce2b403d1d1"
+    },
+    {
+      "run_id": "score-download-4-FileZilla",
+      "actual_manifest_sha256": "b57d892048d0586ecd7bce3d0aa8f8c11b22a6148c45654808722ce2b403d1d1"
+    },
+    {
+      "run_id": "score-download-5-FTPDX",
+      "actual_manifest_sha256": "b57d892048d0586ecd7bce3d0aa8f8c11b22a6148c45654808722ce2b403d1d1"
+    },
+    {
+      "run_id": "score-download-5-FFFTP",
+      "actual_manifest_sha256": "b57d892048d0586ecd7bce3d0aa8f8c11b22a6148c45654808722ce2b403d1d1"
+    },
+    {
+      "run_id": "score-download-5-WinSCP",
+      "actual_manifest_sha256": "b57d892048d0586ecd7bce3d0aa8f8c11b22a6148c45654808722ce2b403d1d1"
+    },
+    {
+      "run_id": "score-download-5-FileZilla",
+      "actual_manifest_sha256": "b57d892048d0586ecd7bce3d0aa8f8c11b22a6148c45654808722ce2b403d1d1"
+    }
+  ]
+}
