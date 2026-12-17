@@ -1,0 +1,20 @@
+[
+  {
+    "client": "WinSCP",
+    "version": "6.7.2.0",
+    "path": "C:\\Program Files (x86)\\WinSCP\\WinSCP.exe",
+    "sha256": "51311C0816EDDC972AD67C1F713A1CF208B8D8FEBF8EF92C3AE0F42B65F90F6C",
+    "signature": "Valid",
+    "signer": "CN=Martin Přikryl, O=Martin Přikryl, L=Praha, C=CZ, SERIALNUMBER=87331519, OID.2.5.4.15=Private Organization, OID.1.3.6.1.4.1.311.60.2.1.3=CZ",
+    "distribution": "pinned Chocolatey package, not independent source build"
+  },
+  {
+    "client": "FileZilla",
+    "version": "3, 72, 1, 0",
+    "path": "C:\\Program Files\\FileZilla FTP Client\\filezilla.exe",
+    "sha256": "BB5BC155DA329683A1948EFDBB486DEAD294FFA2BDA87ED82AE36E03F978D436",
+    "signature": "Valid",
+    "signer": "CN=Tim Kosse, O=Tim Kosse, S=Nordrhein-Westfalen, C=DE",
+    "distribution": "pinned Chocolatey package, not independent source build"
+  }
+]

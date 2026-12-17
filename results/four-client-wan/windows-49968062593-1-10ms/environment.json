@@ -1,0 +1,12 @@
+{
+  "os": "Windows-2022Server-10.0.20348-SP0",
+  "cpu": "Intel64 Family 6 Model 207 Stepping 2, GenuineIntel",
+  "logical_cpus": 4,
+  "run": "49968062593",
+  "commit": "121968837baf9f95a00f0729fe92a3dcd8075976",
+  "poll_seconds": 0.1,
+  "mode": "fresh profiles; foreground native GUI; isolated FTP and binary",
+  "scope": "source-built FTPDX/FFFTP; pinned signed distribution WinSCP/FileZilla; GUI only",
+  "network_profile": "TCP stream latency via half-close relay",
+  "target_added_latency_ms": 10
+}
