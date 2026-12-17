@@ -1,0 +1,54 @@
+name: Publish verified v2.0.0 results
+on:
+  workflow_run:
+    workflows: ['Windows v2.0.0 versus v1.9.0 scaled GUI diagnostics', 'Windows v2.0.0 four-client WAN validation']
+    types: [completed]
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  publish:
+    if: ${{ github.event.workflow_run.head_repository.full_name == github.repository && github.event.workflow_run.head_branch == 'main' && (github.event.workflow_run.head_sha == '1b583e6e96996b594a63093d2a4e3bbadd5c95de' || (github.event.workflow_run.head_sha == '44417e37925ea78a2ce6eeae527ce0b0e0c2853e' && github.event.workflow_run.conclusion == 'success')) }}
+    runs-on: ubuntu-24.04
+    permissions:
+      actions: read
+      contents: write
+    concurrency:
+      group: wan-report-publication
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/download-artifact@v4
+        if: ${{ github.event.workflow_run.head_sha == '1b583e6e96996b594a63093d2a4e3bbadd5c95de' }}
+        with:
+          pattern: windows-scaled-v200-*-evidence
+          path: release-evidence
+          github-token: ${{ github.token }}
+          run-id: ${{ github.event.workflow_run.id }}
+      - uses: actions/download-artifact@v4
+        if: ${{ github.event.workflow_run.head_sha == '44417e37925ea78a2ce6eeae527ce0b0e0c2853e' }}
+        with:
+          name: four-client-wan-v200-evidence
+          path: release-evidence
+          github-token: ${{ github.token }}
+          run-id: ${{ github.event.workflow_run.id }}
+      - name: Revalidate and archive qualified release cohorts
+        env:
+          SOURCE_RUN: ${{ github.event.workflow_run.id }}
+          SOURCE_SHA: ${{ github.event.workflow_run.head_sha }}
+          SOURCE_ATTEMPT: ${{ github.event.workflow_run.run_attempt }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [ "$SOURCE_SHA" = "1b583e6e96996b594a63093d2a4e3bbadd5c95de" ]; then
+            python3 tools/publish_v200.py release-evidence scaled
+          else
+            python3 tools/publish_v200.py release-evidence wan
+          fi
+          git config user.name github-actions[bot]
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -- results/v200
+          git commit -m "Publish qualified v2.0.0 results from run $SOURCE_RUN attempt $SOURCE_ATTEMPT"
+          git push origin HEAD:main
