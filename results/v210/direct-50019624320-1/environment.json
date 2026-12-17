@@ -1,0 +1,12 @@
+{
+  "os": "Windows-2022Server-10.0.20348-SP0",
+  "cpu": "AMD64 Family 25 Model 17 Stepping 1, AuthenticAMD",
+  "logical_cpus": 4,
+  "run": "50019624320",
+  "commit": "8c5bb68b49ef009af6fa679b2fe8ace7de7b9b13",
+  "poll_seconds": 0.1,
+  "mode": "fresh profiles; foreground native GUI; isolated FTP and binary",
+  "scope": "source-built FTPDX/FFFTP; pinned signed distribution WinSCP/FileZilla; GUI only",
+  "network_profile": "direct loopback",
+  "target_added_latency_ms": 0
+}
