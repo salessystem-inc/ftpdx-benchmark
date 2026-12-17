@@ -1,0 +1,62 @@
+name: Publish verified remaining four-client WAN profiles
+on:
+  workflow_run:
+    workflows: ['Windows four-client WAN remaining profiles (gated)']
+    types: [completed]
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  publish:
+    if: ${{ github.event.workflow_run.head_repository.full_name == github.repository && github.event.workflow_run.head_branch == 'main' && github.event.workflow_run.head_sha == '121968837baf9f95a00f0729fe92a3dcd8075976' }}
+    runs-on: ubuntu-24.04
+    permissions:
+      actions: read
+      contents: write
+    concurrency:
+      group: wan-report-publication
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: four-client-wan-remaining-evidence-*ms
+          path: matrix-evidence
+          github-token: ${{ github.token }}
+          run-id: ${{ github.event.workflow_run.id }}
+      - name: Independently validate and publish available complete profiles
+        env:
+          SOURCE_RUN: ${{ github.event.workflow_run.id }}
+          SOURCE_SHA: ${{ github.event.workflow_run.head_sha }}
+          SOURCE_ATTEMPT: ${{ github.event.workflow_run.run_attempt }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          qualified=0
+          export PYTHONUTF8=1
+          for target in 10 200; do
+            dest="results/four-client-wan/windows-${SOURCE_RUN}-${SOURCE_ATTEMPT}-${target}ms"
+            if [ -e "$dest" ]; then
+              echo "::error::Existing publication path; refusing to overwrite or delete"
+              exit 1
+            fi
+            if SOURCE_TARGET="$target" python3 tools/publish_four_client_wan.py "matrix-evidence/four-client-wan-remaining-evidence-${target}ms"; then
+              qualified=$((qualified+1))
+            else
+              echo "::warning::${target} ms did not qualify; no ranking published"
+              # Remove any partially assembled directory if publication failed after staging.
+              rm -rf -- "$dest"
+            fi
+          done
+          if [ "$qualified" -eq 0 ]; then
+            echo "No qualified profile; no publication"
+            exit 1
+          fi
+          python3 tools/four_client_wan_index.py
+          git config user.name github-actions[bot]
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -- results/four-client-wan
+          git commit -m "Publish verified remaining WAN profiles for run $SOURCE_RUN attempt $SOURCE_ATTEMPT"
+          git push origin HEAD:main
