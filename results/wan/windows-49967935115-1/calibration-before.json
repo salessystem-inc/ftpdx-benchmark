@@ -1,0 +1,1376 @@
+{
+  "stage": "before",
+  "target_added_stream_latency_ms": 30,
+  "upstream_ms": 15,
+  "downstream_ms": 15,
+  "metric": "application echo round-trip delta, not packet or handshake RTT",
+  "samples_per_path": 5,
+  "ports": [
+    {
+      "port": 40121,
+      "direct_median_ms": 0.035,
+      "proxied_median_ms": 30.8754,
+      "added_ms": 30.8404,
+      "direct_samples_ms": [
+        0.0817,
+        0.0479,
+        0.035,
+        0.0318,
+        0.0318
+      ],
+      "proxied_samples_ms": [
+        30.6773,
+        30.5129,
+        30.9337,
+        31.3534,
+        30.8754
+      ],
+      "qualified": true
+    },
+    {
+      "port": 41000,
+      "direct_median_ms": 0.0385,
+      "proxied_median_ms": 31.3333,
+      "added_ms": 31.294800000000002,
+      "direct_samples_ms": [
+        0.0773,
+        0.057,
+        0.0385,
+        0.0341,
+        0.0343
+      ],
+      "proxied_samples_ms": [
+        30.9816,
+        31.3333,
+        31.3493,
+        31.0021,
+        31.3492
+      ],
+      "qualified": true
+    },
+    {
+      "port": 41001,
+      "direct_median_ms": 0.0348,
+      "proxied_median_ms": 30.988,
+      "added_ms": 30.9532,
+      "direct_samples_ms": [
+        0.0814,
+        0.0407,
+        0.0348,
+        0.0327,
+        0.0322
+      ],
+      "proxied_samples_ms": [
+        30.4687,
+        31.2955,
+        31.3237,
+        30.988,
+        30.9657
+      ],
+      "qualified": true
+    },
+    {
+      "port": 41002,
+      "direct_median_ms": 0.0363,
+      "proxied_median_ms": 31.1257,
+      "added_ms": 31.089399999999998,
+      "direct_samples_ms": [
+        0.0886,
+        0.0431,
+        0.0363,
+        0.0332,
+        0.0327
+      ],
+      "proxied_samples_ms": [
+        31.0673,
+        31.1257,
+        30.6094,
+        31.3898,
+        31.3087
+      ],
+      "qualified": true
+    },
+    {
+      "port": 41003,
+      "direct_median_ms": 0.0343,
+      "proxied_median_ms": 31.3476,
+      "added_ms": 31.313299999999998,
+      "direct_samples_ms": [
+        0.0781,
+        0.0409,
+        0.0339,
+        0.0334,
+        0.0343
+      ],
+      "proxied_samples_ms": [
+        30.6399,
+        30.6477,
+        31.3709,
+        31.3521,
+        31.3476
+      ],
+      "qualified": true
+    },
+    {
+      "port": 41004,
+      "direct_median_ms": 0.0353,
+      "proxied_median_ms": 31.0942,
+      "added_ms": 31.0589,
+      "direct_samples_ms": [
+        0.0765,
+        0.0399,
+        0.0353,
+        0.0327,
+        0.0335
+      ],
+      "proxied_samples_ms": [
+        31.4631,
+        30.5762,
+        30.9755,
+        31.3359,
+        31.0942
+      ],
+      "qualified": true
+    },
+    {
+      "port": 41005,
+      "direct_median_ms": 0.0405,
+      "proxied_median_ms": 31.1208,
+      "added_ms": 31.080299999999998,
+      "direct_samples_ms": [
+        0.075,
+        0.0405,
+        0.0363,
+        0.034,
+        0.043
+      ],
+      "proxied_samples_ms": [
+        31.1208,
+        30.9882,
+        31.3969,
+        31.3702,
+        30.9067
+      ],
+      "qualified": true
+    },
+    {
+      "port": 41006,
+      "direct_median_ms": 0.0473,
+      "proxied_median_ms": 31.3051,
+      "added_ms": 31.2578,
+      "direct_samples_ms": [
+        0.0716,
+        0.0393,
+        0.0473,
+        0.0636,
+        0.0357
+      ],
+      "proxied_samples_ms": [
+        30.7349,
+        31.3051,
+        31.3953,
+        31.3448,
+        31.0079
+      ],
+      "qualified": true
+    },
+    {
+      "port": 41007,
+      "direct_median_ms": 0.0362,
+      "proxied_median_ms": 31.0887,
+      "added_ms": 31.0525,
+      "direct_samples_ms": [
+        0.0785,
+        0.0407,
+        0.0362,
+        0.0345,
+        0.0339
+      ],
+      "proxied_samples_ms": [
+        30.4095,
+        31.0887,
+        31.3612,
+        30.9203,
+        31.3896
+      ],
+      "qualified": true
+    },
+    {
+      "port": 41008,
+      "direct_median_ms": 0.034,
+      "proxied_median_ms": 31.0212,
+      "added_ms": 30.9872,
+      "direct_samples_ms": [
+        0.08,
+        0.0391,
+        0.034,
+        0.0326,
+        0.033
+      ],
+      "proxied_samples_ms": [
+        30.8686,
+        30.9303,
+        31.0212,
+        31.3312,
+        31.3566
+      ],
+      "qualified": true
+    },
+    {
+      "port": 41009,
+      "direct_median_ms": 0.0341,
+      "proxied_median_ms": 31.0484,
+      "added_ms": 31.014300000000002,
+      "direct_samples_ms": [
+        0.0722,
+        0.0392,
+        0.0341,
+        0.0317,
+        0.0321
+      ],
+      "proxied_samples_ms": [
+        31.0436,
+        31.0484,
+        30.7044,
+        31.3622,
+        31.3623
+      ],
+      "qualified": true
+    },
+    {
+      "port": 41010,
+      "direct_median_ms": 0.0345,
+      "proxied_median_ms": 31.3105,
+      "added_ms": 31.276,
+      "direct_samples_ms": [
+        0.0749,
+        0.0379,
+        0.0345,
+        0.0338,
+        0.0324
+      ],
+      "proxied_samples_ms": [
+        30.917,
+        31.3105,
+        31.4178,
+        30.6699,
+        31.3261
+      ],
+      "qualified": true
+    },
+    {
+      "port": 41011,
+      "direct_median_ms": 0.0352,
+      "proxied_median_ms": 31.3392,
+      "added_ms": 31.304000000000002,
+      "direct_samples_ms": [
+        0.0856,
+        0.04,
+        0.0352,
+        0.0333,
+        0.0327
+      ],
+      "proxied_samples_ms": [
+        30.5722,
+        31.4099,
+        31.3187,
+        31.4159,
+        31.3392
+      ],
+      "qualified": true
+    },
+    {
+      "port": 41012,
+      "direct_median_ms": 0.0345,
+      "proxied_median_ms": 30.9912,
+      "added_ms": 30.956699999999998,
+      "direct_samples_ms": [
+        0.0888,
+        0.0426,
+        0.0345,
+        0.0322,
+        0.0328
+      ],
+      "proxied_samples_ms": [
+        30.4459,
+        30.9912,
+        31.0496,
+        30.9625,
+        31.3872
+      ],
+      "qualified": true
+    },
+    {
+      "port": 41013,
+      "direct_median_ms": 0.0361,
+      "proxied_median_ms": 31.3498,
+      "added_ms": 31.313699999999997,
+      "direct_samples_ms": [
+        0.0802,
+        0.0388,
+        0.0361,
+        0.0329,
+        0.0322
+      ],
+      "proxied_samples_ms": [
+        30.4221,
+        31.3626,
+        31.3347,
+        31.3715,
+        31.3498
+      ],
+      "qualified": true
+    },
+    {
+      "port": 41014,
+      "direct_median_ms": 0.0469,
+      "proxied_median_ms": 31.3657,
+      "added_ms": 31.3188,
+      "direct_samples_ms": [
+        0.0948,
+        0.0563,
+        0.0469,
+        0.0439,
+        0.0356
+      ],
+      "proxied_samples_ms": [
+        31.2011,
+        31.3657,
+        31.3828,
+        31.3744,
+        30.9814
+      ],
+      "qualified": true
+    },
+    {
+      "port": 41015,
+      "direct_median_ms": 0.0348,
+      "proxied_median_ms": 31.3673,
+      "added_ms": 31.3325,
+      "direct_samples_ms": [
+        0.0731,
+        0.0401,
+        0.0348,
+        0.0322,
+        0.032
+      ],
+      "proxied_samples_ms": [
+        30.4757,
+        31.3673,
+        31.3253,
+        31.3835,
+        31.395
+      ],
+      "qualified": true
+    },
+    {
+      "port": 41016,
+      "direct_median_ms": 0.0351,
+      "proxied_median_ms": 31.1455,
+      "added_ms": 31.1104,
+      "direct_samples_ms": [
+        0.0764,
+        0.0404,
+        0.0351,
+        0.0337,
+        0.0333
+      ],
+      "proxied_samples_ms": [
+        30.9819,
+        30.799,
+        31.3332,
+        31.381,
+        31.1455
+      ],
+      "qualified": true
+    },
+    {
+      "port": 41017,
+      "direct_median_ms": 0.0358,
+      "proxied_median_ms": 31.0056,
+      "added_ms": 30.969800000000003,
+      "direct_samples_ms": [
+        0.0947,
+        0.0433,
+        0.0358,
+        0.0335,
+        0.0341
+      ],
+      "proxied_samples_ms": [
+        30.7139,
+        31.0606,
+        31.0056,
+        31.3978,
+        30.9879
+      ],
+      "qualified": true
+    },
+    {
+      "port": 41018,
+      "direct_median_ms": 0.0357,
+      "proxied_median_ms": 31.3504,
+      "added_ms": 31.314700000000002,
+      "direct_samples_ms": [
+        0.0749,
+        0.0414,
+        0.0357,
+        0.0337,
+        0.0344
+      ],
+      "proxied_samples_ms": [
+        31.083,
+        31.3461,
+        31.3729,
+        31.3854,
+        31.3504
+      ],
+      "qualified": true
+    },
+    {
+      "port": 41019,
+      "direct_median_ms": 0.0368,
+      "proxied_median_ms": 31.256,
+      "added_ms": 31.2192,
+      "direct_samples_ms": [
+        0.0843,
+        0.0414,
+        0.0368,
+        0.0354,
+        0.0346
+      ],
+      "proxied_samples_ms": [
+        31.256,
+        30.9954,
+        31.3791,
+        31.095,
+        31.3871
+      ],
+      "qualified": true
+    },
+    {
+      "port": 41020,
+      "direct_median_ms": 0.0352,
+      "proxied_median_ms": 31.3477,
+      "added_ms": 31.3125,
+      "direct_samples_ms": [
+        0.0749,
+        0.0514,
+        0.0352,
+        0.0331,
+        0.0328
+      ],
+      "proxied_samples_ms": [
+        30.6464,
+        31.3163,
+        31.4636,
+        31.3477,
+        31.3633
+      ],
+      "qualified": true
+    },
+    {
+      "port": 41021,
+      "direct_median_ms": 0.0457,
+      "proxied_median_ms": 30.9772,
+      "added_ms": 30.9315,
+      "direct_samples_ms": [
+        0.0821,
+        0.0603,
+        0.0457,
+        0.0373,
+        0.0341
+      ],
+      "proxied_samples_ms": [
+        30.8456,
+        31.2291,
+        30.9772,
+        30.7387,
+        31.3916
+      ],
+      "qualified": true
+    },
+    {
+      "port": 41022,
+      "direct_median_ms": 0.035,
+      "proxied_median_ms": 31.3525,
+      "added_ms": 31.3175,
+      "direct_samples_ms": [
+        0.0842,
+        0.0395,
+        0.0348,
+        0.0347,
+        0.035
+      ],
+      "proxied_samples_ms": [
+        31.261,
+        31.0416,
+        31.4034,
+        31.3525,
+        31.3658
+      ],
+      "qualified": true
+    },
+    {
+      "port": 41023,
+      "direct_median_ms": 0.0374,
+      "proxied_median_ms": 31.3627,
+      "added_ms": 31.3253,
+      "direct_samples_ms": [
+        0.0729,
+        0.0639,
+        0.0374,
+        0.0337,
+        0.0336
+      ],
+      "proxied_samples_ms": [
+        30.3937,
+        31.3909,
+        31.4309,
+        31.3479,
+        31.3627
+      ],
+      "qualified": true
+    },
+    {
+      "port": 41024,
+      "direct_median_ms": 0.0347,
+      "proxied_median_ms": 30.9518,
+      "added_ms": 30.917099999999998,
+      "direct_samples_ms": [
+        0.0746,
+        0.0414,
+        0.0347,
+        0.0329,
+        0.0326
+      ],
+      "proxied_samples_ms": [
+        30.9518,
+        30.5985,
+        31.3513,
+        31.3637,
+        30.6395
+      ],
+      "qualified": true
+    },
+    {
+      "port": 41025,
+      "direct_median_ms": 0.0354,
+      "proxied_median_ms": 30.9949,
+      "added_ms": 30.959500000000002,
+      "direct_samples_ms": [
+        0.0732,
+        0.0404,
+        0.0341,
+        0.0354,
+        0.0339
+      ],
+      "proxied_samples_ms": [
+        30.4486,
+        30.9637,
+        31.3561,
+        31.0445,
+        30.9949
+      ],
+      "qualified": true
+    },
+    {
+      "port": 41026,
+      "direct_median_ms": 0.0349,
+      "proxied_median_ms": 31.3638,
+      "added_ms": 31.3289,
+      "direct_samples_ms": [
+        0.0768,
+        0.04,
+        0.0349,
+        0.0341,
+        0.0334
+      ],
+      "proxied_samples_ms": [
+        30.9385,
+        31.3638,
+        31.4409,
+        31.3685,
+        31.3453
+      ],
+      "qualified": true
+    },
+    {
+      "port": 41027,
+      "direct_median_ms": 0.036,
+      "proxied_median_ms": 31.2964,
+      "added_ms": 31.260399999999997,
+      "direct_samples_ms": [
+        0.0762,
+        0.0409,
+        0.036,
+        0.036,
+        0.034
+      ],
+      "proxied_samples_ms": [
+        31.3398,
+        31.2964,
+        30.9823,
+        31.0195,
+        31.4299
+      ],
+      "qualified": true
+    },
+    {
+      "port": 41028,
+      "direct_median_ms": 0.0375,
+      "proxied_median_ms": 31.3122,
+      "added_ms": 31.2747,
+      "direct_samples_ms": [
+        0.0793,
+        0.0411,
+        0.0375,
+        0.0355,
+        0.0336
+      ],
+      "proxied_samples_ms": [
+        31.5391,
+        31.0526,
+        30.9831,
+        31.3759,
+        31.3122
+      ],
+      "qualified": true
+    },
+    {
+      "port": 41029,
+      "direct_median_ms": 0.0409,
+      "proxied_median_ms": 31.2948,
+      "added_ms": 31.253899999999998,
+      "direct_samples_ms": [
+        0.0707,
+        0.0391,
+        0.0376,
+        0.0409,
+        0.0455
+      ],
+      "proxied_samples_ms": [
+        30.84,
+        31.2948,
+        31.3872,
+        31.324,
+        30.9881
+      ],
+      "qualified": true
+    },
+    {
+      "port": 41030,
+      "direct_median_ms": 0.0355,
+      "proxied_median_ms": 30.9481,
+      "added_ms": 30.9126,
+      "direct_samples_ms": [
+        0.0752,
+        0.0431,
+        0.0355,
+        0.034,
+        0.0334
+      ],
+      "proxied_samples_ms": [
+        30.6384,
+        31.1359,
+        31.3612,
+        30.9481,
+        30.5745
+      ],
+      "qualified": true
+    },
+    {
+      "port": 41031,
+      "direct_median_ms": 0.0355,
+      "proxied_median_ms": 31.3199,
+      "added_ms": 31.2844,
+      "direct_samples_ms": [
+        0.077,
+        0.0482,
+        0.0355,
+        0.0331,
+        0.0342
+      ],
+      "proxied_samples_ms": [
+        30.868,
+        31.3793,
+        31.3199,
+        30.9525,
+        31.3511
+      ],
+      "qualified": true
+    },
+    {
+      "port": 41032,
+      "direct_median_ms": 0.0344,
+      "proxied_median_ms": 31.3598,
+      "added_ms": 31.3254,
+      "direct_samples_ms": [
+        0.0861,
+        0.0396,
+        0.0344,
+        0.0339,
+        0.033
+      ],
+      "proxied_samples_ms": [
+        31.0084,
+        31.3986,
+        31.3998,
+        30.9727,
+        31.3598
+      ],
+      "qualified": true
+    },
+    {
+      "port": 41033,
+      "direct_median_ms": 0.0586,
+      "proxied_median_ms": 31.0171,
+      "added_ms": 30.9585,
+      "direct_samples_ms": [
+        0.2223,
+        0.0586,
+        0.042,
+        0.0403,
+        0.0588
+      ],
+      "proxied_samples_ms": [
+        30.8853,
+        31.0171,
+        30.9484,
+        31.4351,
+        31.3694
+      ],
+      "qualified": true
+    },
+    {
+      "port": 41034,
+      "direct_median_ms": 0.0357,
+      "proxied_median_ms": 31.3455,
+      "added_ms": 31.309800000000003,
+      "direct_samples_ms": [
+        0.105,
+        0.0492,
+        0.0357,
+        0.0329,
+        0.0335
+      ],
+      "proxied_samples_ms": [
+        30.8799,
+        31.3455,
+        31.3647,
+        31.4729,
+        31.3106
+      ],
+      "qualified": true
+    },
+    {
+      "port": 41035,
+      "direct_median_ms": 0.0417,
+      "proxied_median_ms": 31.041,
+      "added_ms": 30.9993,
+      "direct_samples_ms": [
+        0.1045,
+        0.036,
+        0.0352,
+        0.0449,
+        0.0417
+      ],
+      "proxied_samples_ms": [
+        30.4625,
+        31.041,
+        31.3783,
+        31.3543,
+        30.9579
+      ],
+      "qualified": true
+    },
+    {
+      "port": 41036,
+      "direct_median_ms": 0.0348,
+      "proxied_median_ms": 31.317,
+      "added_ms": 31.2822,
+      "direct_samples_ms": [
+        0.0811,
+        0.0391,
+        0.0348,
+        0.0329,
+        0.0326
+      ],
+      "proxied_samples_ms": [
+        31.0246,
+        31.499,
+        31.0686,
+        31.317,
+        31.3505
+      ],
+      "qualified": true
+    },
+    {
+      "port": 41037,
+      "direct_median_ms": 0.0347,
+      "proxied_median_ms": 31.0052,
+      "added_ms": 30.970499999999998,
+      "direct_samples_ms": [
+        0.086,
+        0.0452,
+        0.0347,
+        0.0331,
+        0.0334
+      ],
+      "proxied_samples_ms": [
+        30.6572,
+        31.3958,
+        31.0052,
+        30.9846,
+        31.3439
+      ],
+      "qualified": true
+    },
+    {
+      "port": 41038,
+      "direct_median_ms": 0.0368,
+      "proxied_median_ms": 31.0899,
+      "added_ms": 31.0531,
+      "direct_samples_ms": [
+        0.0855,
+        0.0399,
+        0.0368,
+        0.0345,
+        0.0341
+      ],
+      "proxied_samples_ms": [
+        30.9332,
+        31.0899,
+        31.0833,
+        31.3689,
+        31.3888
+      ],
+      "qualified": true
+    },
+    {
+      "port": 41039,
+      "direct_median_ms": 0.035,
+      "proxied_median_ms": 31.0596,
+      "added_ms": 31.0246,
+      "direct_samples_ms": [
+        0.0807,
+        0.0416,
+        0.035,
+        0.0342,
+        0.034
+      ],
+      "proxied_samples_ms": [
+        31.0596,
+        30.9002,
+        31.3178,
+        31.12,
+        30.9941
+      ],
+      "qualified": true
+    },
+    {
+      "port": 41040,
+      "direct_median_ms": 0.0344,
+      "proxied_median_ms": 30.994,
+      "added_ms": 30.9596,
+      "direct_samples_ms": [
+        0.0693,
+        0.0401,
+        0.0344,
+        0.0332,
+        0.0335
+      ],
+      "proxied_samples_ms": [
+        30.8271,
+        30.994,
+        31.3364,
+        30.6521,
+        31.377
+      ],
+      "qualified": true
+    },
+    {
+      "port": 41041,
+      "direct_median_ms": 0.0451,
+      "proxied_median_ms": 31.3094,
+      "added_ms": 31.2643,
+      "direct_samples_ms": [
+        0.078,
+        0.0434,
+        0.0503,
+        0.0451,
+        0.0353
+      ],
+      "proxied_samples_ms": [
+        30.6778,
+        31.3094,
+        31.0372,
+        31.3483,
+        31.3512
+      ],
+      "qualified": true
+    },
+    {
+      "port": 41042,
+      "direct_median_ms": 0.0362,
+      "proxied_median_ms": 31.3399,
+      "added_ms": 31.3037,
+      "direct_samples_ms": [
+        0.0841,
+        0.0387,
+        0.0362,
+        0.0338,
+        0.0339
+      ],
+      "proxied_samples_ms": [
+        30.6349,
+        31.3757,
+        30.9901,
+        31.3399,
+        31.4084
+      ],
+      "qualified": true
+    },
+    {
+      "port": 41043,
+      "direct_median_ms": 0.0352,
+      "proxied_median_ms": 31.3328,
+      "added_ms": 31.2976,
+      "direct_samples_ms": [
+        0.0889,
+        0.0389,
+        0.0352,
+        0.0335,
+        0.0326
+      ],
+      "proxied_samples_ms": [
+        30.491,
+        30.9706,
+        31.3834,
+        31.3328,
+        31.5095
+      ],
+      "qualified": true
+    },
+    {
+      "port": 41044,
+      "direct_median_ms": 0.0356,
+      "proxied_median_ms": 31.2191,
+      "added_ms": 31.183500000000002,
+      "direct_samples_ms": [
+        0.0763,
+        0.0415,
+        0.0356,
+        0.0331,
+        0.033
+      ],
+      "proxied_samples_ms": [
+        31.2191,
+        31.3202,
+        31.3351,
+        30.9912,
+        30.9711
+      ],
+      "qualified": true
+    },
+    {
+      "port": 41045,
+      "direct_median_ms": 0.0344,
+      "proxied_median_ms": 31.1669,
+      "added_ms": 31.132499999999997,
+      "direct_samples_ms": [
+        0.0816,
+        0.0379,
+        0.0344,
+        0.0329,
+        0.0325
+      ],
+      "proxied_samples_ms": [
+        30.4541,
+        31.3425,
+        31.1669,
+        31.3983,
+        30.6398
+      ],
+      "qualified": true
+    },
+    {
+      "port": 41046,
+      "direct_median_ms": 0.0338,
+      "proxied_median_ms": 30.957,
+      "added_ms": 30.9232,
+      "direct_samples_ms": [
+        0.0759,
+        0.038,
+        0.0338,
+        0.0324,
+        0.0327
+      ],
+      "proxied_samples_ms": [
+        30.5644,
+        30.985,
+        30.9287,
+        30.957,
+        31.0763
+      ],
+      "qualified": true
+    },
+    {
+      "port": 41047,
+      "direct_median_ms": 0.0343,
+      "proxied_median_ms": 31.0464,
+      "added_ms": 31.012099999999997,
+      "direct_samples_ms": [
+        0.0741,
+        0.0416,
+        0.0343,
+        0.0326,
+        0.0325
+      ],
+      "proxied_samples_ms": [
+        30.975,
+        30.8116,
+        31.3255,
+        31.3233,
+        31.0464
+      ],
+      "qualified": true
+    },
+    {
+      "port": 41048,
+      "direct_median_ms": 0.0384,
+      "proxied_median_ms": 31.1178,
+      "added_ms": 31.0794,
+      "direct_samples_ms": [
+        0.1554,
+        0.0684,
+        0.0384,
+        0.0345,
+        0.0346
+      ],
+      "proxied_samples_ms": [
+        30.8942,
+        31.1178,
+        31.3398,
+        31.0603,
+        31.339
+      ],
+      "qualified": true
+    },
+    {
+      "port": 41049,
+      "direct_median_ms": 0.0378,
+      "proxied_median_ms": 31.0457,
+      "added_ms": 31.0079,
+      "direct_samples_ms": [
+        0.08,
+        0.0512,
+        0.0378,
+        0.0328,
+        0.0326
+      ],
+      "proxied_samples_ms": [
+        30.4663,
+        30.8176,
+        31.3169,
+        31.0457,
+        31.065
+      ],
+      "qualified": true
+    },
+    {
+      "port": 41050,
+      "direct_median_ms": 0.0436,
+      "proxied_median_ms": 31.0737,
+      "added_ms": 31.030099999999997,
+      "direct_samples_ms": [
+        0.0682,
+        0.071,
+        0.0436,
+        0.035,
+        0.0328
+      ],
+      "proxied_samples_ms": [
+        31.0737,
+        31.2186,
+        31.3638,
+        30.9781,
+        30.9984
+      ],
+      "qualified": true
+    },
+    {
+      "port": 41051,
+      "direct_median_ms": 0.0444,
+      "proxied_median_ms": 31.3495,
+      "added_ms": 31.3051,
+      "direct_samples_ms": [
+        0.095,
+        0.0455,
+        0.0444,
+        0.0366,
+        0.0335
+      ],
+      "proxied_samples_ms": [
+        31.0423,
+        31.4056,
+        31.4229,
+        30.9771,
+        31.3495
+      ],
+      "qualified": true
+    },
+    {
+      "port": 41052,
+      "direct_median_ms": 0.034,
+      "proxied_median_ms": 31.1204,
+      "added_ms": 31.0864,
+      "direct_samples_ms": [
+        0.0859,
+        0.0401,
+        0.034,
+        0.0338,
+        0.0328
+      ],
+      "proxied_samples_ms": [
+        30.9963,
+        31.3716,
+        31.1018,
+        31.1204,
+        31.3849
+      ],
+      "qualified": true
+    },
+    {
+      "port": 41053,
+      "direct_median_ms": 0.0572,
+      "proxied_median_ms": 30.9989,
+      "added_ms": 30.941699999999997,
+      "direct_samples_ms": [
+        0.081,
+        0.0545,
+        0.0621,
+        0.0478,
+        0.0572
+      ],
+      "proxied_samples_ms": [
+        30.8486,
+        30.9989,
+        31.3519,
+        30.9873,
+        31.369
+      ],
+      "qualified": true
+    },
+    {
+      "port": 41054,
+      "direct_median_ms": 0.0338,
+      "proxied_median_ms": 31.434,
+      "added_ms": 31.4002,
+      "direct_samples_ms": [
+        0.074,
+        0.0388,
+        0.0338,
+        0.0335,
+        0.033
+      ],
+      "proxied_samples_ms": [
+        31.4702,
+        31.434,
+        31.511,
+        30.9434,
+        31.3773
+      ],
+      "qualified": true
+    },
+    {
+      "port": 41055,
+      "direct_median_ms": 0.0389,
+      "proxied_median_ms": 31.3692,
+      "added_ms": 31.330299999999998,
+      "direct_samples_ms": [
+        0.0886,
+        0.0549,
+        0.0389,
+        0.0346,
+        0.0324
+      ],
+      "proxied_samples_ms": [
+        31.435,
+        30.7418,
+        30.801,
+        31.3692,
+        31.3887
+      ],
+      "qualified": true
+    },
+    {
+      "port": 41056,
+      "direct_median_ms": 0.0566,
+      "proxied_median_ms": 30.949,
+      "added_ms": 30.892400000000002,
+      "direct_samples_ms": [
+        0.0875,
+        0.0657,
+        0.0465,
+        0.0448,
+        0.0566
+      ],
+      "proxied_samples_ms": [
+        30.8701,
+        31.425,
+        30.9406,
+        31.3334,
+        30.949
+      ],
+      "qualified": true
+    },
+    {
+      "port": 41057,
+      "direct_median_ms": 0.034,
+      "proxied_median_ms": 30.9737,
+      "added_ms": 30.939700000000002,
+      "direct_samples_ms": [
+        0.0779,
+        0.0388,
+        0.0336,
+        0.034,
+        0.0324
+      ],
+      "proxied_samples_ms": [
+        30.9104,
+        30.948,
+        31.3619,
+        31.3675,
+        30.9737
+      ],
+      "qualified": true
+    },
+    {
+      "port": 41058,
+      "direct_median_ms": 0.0349,
+      "proxied_median_ms": 31.3289,
+      "added_ms": 31.294,
+      "direct_samples_ms": [
+        0.0915,
+        0.0401,
+        0.0349,
+        0.0337,
+        0.0335
+      ],
+      "proxied_samples_ms": [
+        31.1265,
+        30.5707,
+        31.3364,
+        31.3289,
+        31.3333
+      ],
+      "qualified": true
+    },
+    {
+      "port": 41059,
+      "direct_median_ms": 0.0366,
+      "proxied_median_ms": 31.2652,
+      "added_ms": 31.2286,
+      "direct_samples_ms": [
+        0.0756,
+        0.0635,
+        0.0366,
+        0.0348,
+        0.0326
+      ],
+      "proxied_samples_ms": [
+        30.9891,
+        31.4067,
+        31.2652,
+        30.837,
+        31.2758
+      ],
+      "qualified": true
+    },
+    {
+      "port": 41060,
+      "direct_median_ms": 0.0334,
+      "proxied_median_ms": 31.3311,
+      "added_ms": 31.2977,
+      "direct_samples_ms": [
+        0.0893,
+        0.039,
+        0.0332,
+        0.0334,
+        0.0323
+      ],
+      "proxied_samples_ms": [
+        31.3577,
+        31.3311,
+        30.9851,
+        31.3427,
+        31.0145
+      ],
+      "qualified": true
+    },
+    {
+      "port": 41061,
+      "direct_median_ms": 0.0319,
+      "proxied_median_ms": 31.0649,
+      "added_ms": 31.033,
+      "direct_samples_ms": [
+        0.0781,
+        0.0372,
+        0.0319,
+        0.0319,
+        0.0318
+      ],
+      "proxied_samples_ms": [
+        30.942,
+        31.3374,
+        31.3499,
+        30.9376,
+        31.0649
+      ],
+      "qualified": true
+    },
+    {
+      "port": 41062,
+      "direct_median_ms": 0.0464,
+      "proxied_median_ms": 31.3357,
+      "added_ms": 31.2893,
+      "direct_samples_ms": [
+        0.0704,
+        0.0464,
+        0.0454,
+        0.0415,
+        0.0549
+      ],
+      "proxied_samples_ms": [
+        30.3744,
+        31.3541,
+        31.3579,
+        31.3357,
+        31.3269
+      ],
+      "qualified": true
+    },
+    {
+      "port": 41063,
+      "direct_median_ms": 0.0322,
+      "proxied_median_ms": 31.0321,
+      "added_ms": 30.9999,
+      "direct_samples_ms": [
+        0.0736,
+        0.0365,
+        0.0321,
+        0.0322,
+        0.0311
+      ],
+      "proxied_samples_ms": [
+        30.9132,
+        31.3523,
+        31.0321,
+        30.9872,
+        31.3322
+      ],
+      "qualified": true
+    }
+  ],
+  "qualified": true
+}
