@@ -73,6 +73,8 @@ FTPDX v1.8.1 versus FFFTP, same Windows runner, 525 files / 18 MB, five repetiti
 
 ## Resources
 
+- [FileZilla low-latency performance research](docs/filezilla-performance-research.md)
+
 - [WAN v0.5 method and calibration](docs/wan-v0.5.md)
 - [WAN GUI results](results/wan/README.md)
 - [v0.6 reliability calibration](docs/reliability-v0.6.md)
