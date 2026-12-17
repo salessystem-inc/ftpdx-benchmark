@@ -1,0 +1,141 @@
+{
+  "eligible": true,
+  "environment": {
+    "os": "Windows-2022Server-10.0.20348-SP0",
+    "cpu": "AMD64 Family 25 Model 1 Stepping 1, AuthenticAMD",
+    "logical_cpus": 4,
+    "run": "49978261134",
+    "commit": "1b583e6e96996b594a63093d2a4e3bbadd5c95de",
+    "poll_seconds": 0.1,
+    "mode": "fresh profiles, factory defaults except explicit isolated FTP and binary",
+    "scope": "native GUI; timing instrumentation of existing marker query; no extra GUI queries",
+    "network_profile": "direct loopback",
+    "target_added_latency_ms": 0,
+    "dataset_case": "E",
+    "source_revisions": {
+      "FTPDX-v1.9.0": "738ec0486cdcc4f51aadb77df403e3a47b092de3",
+      "FTPDX-v2.0.0": "7ce605882ce3a1cd97fe8bd6df0d65506484392a",
+      "FFFTP": "c0347d1d6cdeccc4a58d7b0600488a456bacb4d3"
+    },
+    "trial_timeout_s": 900
+  },
+  "source_evidence": {
+    "FTPDX-v2.0.0-source.txt": "7ce605882ce3a1cd97fe8bd6df0d65506484392a",
+    "binaries.sha256.txt": "Algorithm : SHA256\nHash      : 6F3B9C94C1758A46A31F3733FE32818512A0DDE0E148FC3619706B68FC007045\nPath      : D:\\a\\ftpdx-benchmark\\ftpdx-benchmark\\upstream\\bin\\Release\\net10.0-windows\\FTPDX.exe\n\nAlgorithm : SHA256\nHash      : BE8274389311E6C3BB86FFEEB981265625F96D872584B8975F1605675CAEB12D\nPath      : D:\\a\\ftpdx-benchmark\\ftpdx-benchmark\\upstream-v190\\bin\\Release\\net10.0-windows\\FTPDX.exe\n\nAlgorithm : SHA256\nHash      : D664DFC317C428C950EB5E8C6C9397DFF68949D25018372AFBC00BC884DA81EF\nPath      : D:\\a\\ftpdx-benchmark\\ftpdx-benchmark\\upstream-ffftp\\Release\\x64\\ffftp.exe",
+    "FTPDX-v1.9.0-source.txt": "738ec0486cdcc4f51aadb77df403e3a47b092de3",
+    "ffftp-compiler-mode.txt": "/permissive (FFFTP compatibility retry)",
+    "FFFTP-source.txt": "c0347d1d6cdeccc4a58d7b0600488a456bacb4d3"
+  },
+  "summary": [
+    {
+      "client": "FTPDX-v1.9.0",
+      "direction": "upload",
+      "attempts": 5,
+      "verified": 5,
+      "median_seconds": 122.00366510000003,
+      "min_seconds": 116.74792259999958,
+      "max_seconds": 150.69637079999984
+    },
+    {
+      "client": "FTPDX-v1.9.0",
+      "direction": "download",
+      "attempts": 5,
+      "verified": 5,
+      "median_seconds": 72.26512129999992,
+      "min_seconds": 71.19273909999993,
+      "max_seconds": 72.95442220000041
+    },
+    {
+      "client": "FTPDX-v2.0.0",
+      "direction": "upload",
+      "attempts": 5,
+      "verified": 5,
+      "median_seconds": 146.97712150000007,
+      "min_seconds": 113.7639813000003,
+      "max_seconds": 147.60556670000005
+    },
+    {
+      "client": "FTPDX-v2.0.0",
+      "direction": "download",
+      "attempts": 5,
+      "verified": 5,
+      "median_seconds": 72.74107720000029,
+      "min_seconds": 70.56751749999967,
+      "max_seconds": 74.76932999999917
+    },
+    {
+      "client": "FFFTP",
+      "direction": "upload",
+      "attempts": 5,
+      "verified": 5,
+      "median_seconds": 182.1143502,
+      "min_seconds": 179.75962720000007,
+      "max_seconds": 185.61362989999998
+    },
+    {
+      "client": "FFFTP",
+      "direction": "download",
+      "attempts": 5,
+      "verified": 5,
+      "median_seconds": 119.4352017000001,
+      "min_seconds": 117.89970050000011,
+      "max_seconds": 121.58140360000016
+    }
+  ],
+  "diagnostics": [
+    {
+      "client": "FTPDX-v1.9.0",
+      "direction": "upload",
+      "median_ready_s": 98.3205509999998,
+      "median_final_query_s": 14.628601999999773,
+      "median_all_query_s": 16.839959600000384,
+      "median_gap_s": 23.157224300000053,
+      "median_scan_total_s": 86.27725679999708
+    },
+    {
+      "client": "FTPDX-v1.9.0",
+      "direction": "download",
+      "median_ready_s": 54.8666204000001,
+      "median_final_query_s": 14.599576600000546,
+      "median_all_query_s": 15.447335500000918,
+      "median_gap_s": 17.599959600000147,
+      "median_scan_total_s": 45.3930614000019
+    },
+    {
+      "client": "FTPDX-v2.0.0",
+      "direction": "upload",
+      "median_ready_s": 123.45884280000018,
+      "median_final_query_s": 14.633670700000039,
+      "median_all_query_s": 17.254408599999806,
+      "median_gap_s": 23.306782399999975,
+      "median_scan_total_s": 84.78812429999789
+    },
+    {
+      "client": "FTPDX-v2.0.0",
+      "direction": "download",
+      "median_ready_s": 54.632659500000045,
+      "median_final_query_s": 14.519832699999824,
+      "median_all_query_s": 15.785252600000604,
+      "median_gap_s": 19.825454300000274,
+      "median_scan_total_s": 46.17163780000192
+    },
+    {
+      "client": "FFFTP",
+      "direction": "upload",
+      "median_ready_s": 182.11210649999975,
+      "median_final_query_s": 0.0008428000001003966,
+      "median_all_query_s": 0.0008428000001003966,
+      "median_gap_s": 0.002068900000267604,
+      "median_scan_total_s": 152.18987380000135
+    },
+    {
+      "client": "FFFTP",
+      "direction": "download",
+      "median_ready_s": 119.43294049999986,
+      "median_final_query_s": 0.0008882000001904089,
+      "median_all_query_s": 0.0008882000001904089,
+      "median_gap_s": 0.0021621999994749785,
+      "median_scan_total_s": 92.11441069999364
+    }
+  ]
+}
