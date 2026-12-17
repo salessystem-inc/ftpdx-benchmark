@@ -1,0 +1,63 @@
+name: Publish verified v2.1.0 results
+on:
+  workflow_run:
+    workflows: ['Windows v2.1.0 versus v2.0.0 scaled GUI diagnostics', 'Windows v2.1.0 four-client WAN validation', 'Windows v2.1.0 four-client loopback diagnostics']
+    types: [completed]
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  publish:
+    if: ${{ github.event.workflow_run.head_repository.full_name == github.repository && github.event.workflow_run.head_branch == 'main' && (github.event.workflow_run.head_sha == 'dfa76d14eb35a1733512b62cbb86ac8c642b8fd2' || (github.event.workflow_run.conclusion == 'success' && (github.event.workflow_run.head_sha == '2b92506bbfe5e53709cc25ee8518928fea34de96' || github.event.workflow_run.head_sha == '8c5bb68b49ef009af6fa679b2fe8ace7de7b9b13'))) }}
+    runs-on: ubuntu-24.04
+    permissions:
+      actions: read
+      contents: write
+    concurrency:
+      group: wan-report-publication
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/download-artifact@v4
+        if: ${{ github.event.workflow_run.head_sha == 'dfa76d14eb35a1733512b62cbb86ac8c642b8fd2' }}
+        with:
+          pattern: windows-scaled-v210-*-evidence
+          path: release-evidence
+          github-token: ${{ github.token }}
+          run-id: ${{ github.event.workflow_run.id }}
+      - uses: actions/download-artifact@v4
+        if: ${{ github.event.workflow_run.head_sha == '2b92506bbfe5e53709cc25ee8518928fea34de96' }}
+        with:
+          name: four-client-wan-v210-evidence
+          path: release-evidence
+          github-token: ${{ github.token }}
+          run-id: ${{ github.event.workflow_run.id }}
+      - uses: actions/download-artifact@v4
+        if: ${{ github.event.workflow_run.head_sha == '8c5bb68b49ef009af6fa679b2fe8ace7de7b9b13' }}
+        with:
+          name: four-client-v210-loopback-evidence
+          path: release-evidence
+          github-token: ${{ github.token }}
+          run-id: ${{ github.event.workflow_run.id }}
+      - name: Revalidate and archive qualified release cohorts
+        env:
+          SOURCE_RUN: ${{ github.event.workflow_run.id }}
+          SOURCE_SHA: ${{ github.event.workflow_run.head_sha }}
+          SOURCE_ATTEMPT: ${{ github.event.workflow_run.run_attempt }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          case "$SOURCE_SHA" in
+            dfa76d14eb35a1733512b62cbb86ac8c642b8fd2) mode=scaled ;;
+            2b92506bbfe5e53709cc25ee8518928fea34de96) mode=wan ;;
+            8c5bb68b49ef009af6fa679b2fe8ace7de7b9b13) mode=direct ;;
+            *) exit 1 ;;
+          esac
+          python3 tools/publish_v210.py release-evidence "$mode"
+          git config user.name github-actions[bot]
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -- results/v210
+          git commit -m "Publish qualified v2.1.0 results from run $SOURCE_RUN attempt $SOURCE_ATTEMPT"
+          git push origin HEAD:main
