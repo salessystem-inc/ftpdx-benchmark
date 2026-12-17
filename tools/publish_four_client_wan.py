@@ -15,6 +15,7 @@ HARNESS="1de0e576747ac3cb4274bd4f6b82baaf51bd136b"
 MATRIX_HARNESS="e95b5fd201ba54218306d94c3da7f11ff829bd6f"
 MATRIX_TARGETS=(10,50,100,200)
 RETRY_HARNESS="1a827c0cefe32eced85278c932814674f30d3f06"
+REMAINING_HARNESS="121968837baf9f95a00f0729fe92a3dcd8075976"
 PORTS={40121,*range(41000,41064)}
 
 def calibration(ev,target):
@@ -57,10 +58,23 @@ def prehistory_gate(ev,target):
     require(dict(record,stage="before")==read(ev/"calibration-before.json"),"final calibration differs from recorded sweep")
     return ["calibration-before-history.json"]+[i["file"] for i in history]
 
+def fixed_samples_gate(ev,target,history_files):
+    count=21 if target==10 else 5
+    for name in [n for n in history_files if n!="calibration-before-history.json"]+["calibration-before.json","calibration-after.json"]:
+        record=read(ev/name)
+        require(record["samples_per_path"]==count,"unexpected sample count")
+        for p in record["ports"]:
+            direct=p["direct_samples_ms"]
+            proxied=p["proxied_samples_ms"]
+            require(len(direct)==len(proxied)==count and all(math.isfinite(x) and x>=0 for x in direct+proxied),"invalid echo samples")
+            d=statistics.median(direct)
+            q=statistics.median(proxied)
+            require(math.isclose(d,p["direct_median_ms"],rel_tol=1e-12,abs_tol=1e-9) and math.isclose(q,p["proxied_median_ms"],rel_tol=1e-12,abs_tol=1e-9) and math.isclose(q-d,p["added_ms"],rel_tol=1e-12,abs_tol=1e-9),"echo median mismatch")
+
 def main():
     ev=Path(sys.argv[1])
     run,sha,attempt=(os.environ[k] for k in ("SOURCE_RUN","SOURCE_SHA","SOURCE_ATTEMPT"))
-    require(run.isdigit() and attempt.isdigit() and sha in (HARNESS,MATRIX_HARNESS,RETRY_HARNESS),"unexpected source")
+    require(run.isdigit() and attempt.isdigit() and sha in (HARNESS,MATRIX_HARNESS,RETRY_HARNESS,REMAINING_HARNESS),"unexpected source")
     target=read(ev/"environment.json")["target_added_latency_ms"]
     require(target in (10,30,50,100,200),"non-WAN profile")
     if sha==MATRIX_HARNESS:
@@ -69,15 +83,25 @@ def main():
     if sha==RETRY_HARNESS:
         require(target==10,"unexpected retry profile")
         history_files=prehistory_gate(ev,target)
+    if sha==REMAINING_HARNESS:
+        require(target in (10,200) and str(target)==os.environ.get("SOURCE_TARGET"),"remaining profile mismatch")
+        history_files=prehistory_gate(ev,target)
+        fixed_samples_gate(ev,target,history_files)
     medians=calibration(ev,target)
     stress_gate(ev,target)
-    provenance,checks=qualify(ev,run,sha,network_profile="TCP stream latency via half-close relay",target=target,allowed_harnesses=(HARNESS,MATRIX_HARNESS,RETRY_HARNESS))
+    provenance,checks=qualify(ev,run,sha,network_profile="TCP stream latency via half-close relay",target=target,allowed_harnesses=(HARNESS,MATRIX_HARNESS,RETRY_HARNESS,REMAINING_HARNESS))
     rows=read(ev/"results.json")
     fz=[r for r in rows if r["client"]=="FileZilla"]
     require(len(fz)==12 and all(r.get("selection_validated") is True and r.get("selection_marker")=="Selected 83 directories." for r in fz),"FileZilla selection evidence missing")
+    if sha==REMAINING_HARNESS:
+        winscp=[r for r in rows if r["client"]=="WinSCP"]
+        require(len(winscp)==12 and all(r.get("selection_validated") is True and r.get("selection_marker")=="WinSCP native selected count: 83" for r in winscp),"WinSCP selection evidence missing")
+        for r in winscp:
+            sel=read(ev/r["run_id"]/"selection-evidence.json")
+            require(sel["selected"]==83 and sel["item_count"] in (83,84) and sel["class"]==("TDirView" if r["direction"]=="upload" else "TUnixDirView"),"WinSCP selection mismatch")
     subprocess.run([sys.executable,str(ROOT/"wan/report_four_client_v2.py"),str(ev)],check=True)
     require(read(ev/"eligibility.json")["eligible"] is True,"WAN gate failed")
-    suffix=f"-{target}ms" if sha in (MATRIX_HARNESS,RETRY_HARNESS) else ""
+    suffix=f"-{target}ms" if sha in (MATRIX_HARNESS,RETRY_HARNESS,REMAINING_HARNESS) else ""
     dest=ROOT/"results/four-client-wan"/f"windows-{run}-{attempt}{suffix}"
     dest.mkdir(parents=True,exist_ok=False)
     for n in ("REPORT.md","summary.json","eligibility.json","environment.json","results.json","manifest.json","upload.svg","download.svg","index.html","provenance.json","ftpdx-source.txt","ffftp-source.txt","binaries.sha256.txt","calibration-before.json","calibration-after.json","calibration-ftp.json","relay-config.json","calibration-stress.json"):
