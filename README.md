@@ -69,6 +69,8 @@ FTPDX v1.8.1 versus FFFTP, same Windows runner, 525 files / 18 MB, five repetiti
 
 ## Local engineering diagnostics (not headline comparisons)
 
+[v2.0.0 performance verification (525/5,000 files)](docs/v200-performance-review.md): local version comparison, ranges, original evidence, and the qualified v1.9.0 10 ms checkpoint. v2.0.0 WAN results remain a separate release cohort.
+
 [Four clients, direct loopback](results/four-client/windows-49759601032-1/README.md) · [525/5,000/10,000 files](results/scaled/windows-49747063784-1/README.md) · [Version comparison](results/version-ab/README.md) · [Earlier GUI comparisons](results/gui/README.md). All original results, including unfavorable ones, are retained.
 
 ## Resources
