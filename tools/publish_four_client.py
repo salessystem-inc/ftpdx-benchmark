@@ -25,11 +25,11 @@ def read(p):
 def require(ok,message):
     if not ok:raise ValueError(message)
 
-def qualify(ev,run,sha,*,network_profile="direct loopback",target=0,allowed_harnesses=None):
+def qualify(ev,run,sha,*,network_profile="direct loopback",target=0,allowed_harnesses=None,source_revisions=None):
     env=read(ev/"environment.json")
     require(sha in ((HARNESS,ACTIVE_HARNESS) if allowed_harnesses is None else allowed_harnesses) and str(env["run"])==run and env["commit"]==sha,"unexpected run/commit")
     require(env["network_profile"]==network_profile and env["target_added_latency_ms"]==target,"unexpected network")
-    for name,revision in REVISIONS.items():
+    for name,revision in (REVISIONS if source_revisions is None else source_revisions).items():
         require((ev/name).read_text(encoding="utf-8-sig").strip()==revision,"source mismatch")
     provenance=read(ev/"provenance.json")
     require(isinstance(provenance,list) and len(provenance)==2,"missing distribution provenance")
