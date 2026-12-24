@@ -1,0 +1,96 @@
+{
+  "eligible": true,
+  "environment": {
+    "os": "Windows-2022Server-10.0.20348-SP0",
+    "cpu": "AMD64 Family 26 Model 2 Stepping 1, AuthenticAMD",
+    "logical_cpus": 4,
+    "run": "51563509037",
+    "commit": "f396c18557881e6f05e5e50c61be3b8ea364d19d",
+    "poll_seconds": 0.1,
+    "mode": "fresh profiles; foreground native GUI; isolated FTP and binary",
+    "scope": "source-built FTPDX/FFFTP; pinned signed distribution WinSCP/FileZilla; GUI only",
+    "network_profile": "TCP stream latency via half-close relay",
+    "target_added_latency_ms": 30
+  },
+  "source_evidence": {
+    "harness-source.txt": "1de0e576747ac3cb4274bd4f6b82baaf51bd136b",
+    "ffftp-source.txt": "c0347d1d6cdeccc4a58d7b0600488a456bacb4d3",
+    "binaries.sha256.txt": "Algorithm : SHA256\nHash      : E407CFBCB58B69B30CC50CAC88445569EA279EBD1CCA7627BF79C0994EF3E306\nPath      : D:\\a\\ftpdx-benchmark\\ftpdx-benchmark\\upstream\\bin\\Release\\net10.0-windows\\FTPDX.exe\n\nAlgorithm : SHA256\nHash      : 3F00ADD1FB35ED55498A61F7602153DB031281699ADC07545F61335ABC477310\nPath      : D:\\a\\ftpdx-benchmark\\ftpdx-benchmark\\upstream-ffftp\\Release\\x64\\ffftp.exe",
+    "ftpdx-source.txt": "425e19ab5123519c0414b278816fd3578128b8df",
+    "ffftp-compiler-mode.txt": "/permissive (FFFTP compatibility retry)"
+  },
+  "summary": [
+    {
+      "client": "FTPDX",
+      "direction": "upload",
+      "attempts": 5,
+      "verified": 5,
+      "median_seconds": 31.19018609999989,
+      "min_seconds": 30.87136059999989,
+      "max_seconds": 31.251615700000002
+    },
+    {
+      "client": "FTPDX",
+      "direction": "download",
+      "attempts": 5,
+      "verified": 5,
+      "median_seconds": 18.309765900000002,
+      "min_seconds": 18.03763939999999,
+      "max_seconds": 18.505635999999868
+    },
+    {
+      "client": "FFFTP",
+      "direction": "upload",
+      "attempts": 5,
+      "verified": 5,
+      "median_seconds": 91.07078109999998,
+      "min_seconds": 90.58735579999984,
+      "max_seconds": 91.55020560000003
+    },
+    {
+      "client": "FFFTP",
+      "direction": "download",
+      "attempts": 5,
+      "verified": 5,
+      "median_seconds": 65.90476999999964,
+      "min_seconds": 65.6168146,
+      "max_seconds": 66.39032080000015
+    },
+    {
+      "client": "WinSCP",
+      "direction": "upload",
+      "attempts": 5,
+      "verified": 5,
+      "median_seconds": 110.44724290000022,
+      "min_seconds": 109.26013439999997,
+      "max_seconds": 111.49273470000003
+    },
+    {
+      "client": "WinSCP",
+      "direction": "download",
+      "attempts": 5,
+      "verified": 5,
+      "median_seconds": 80.94464569999991,
+      "min_seconds": 80.43416480000042,
+      "max_seconds": 81.3348774000001
+    },
+    {
+      "client": "FileZilla",
+      "direction": "upload",
+      "attempts": 5,
+      "verified": 5,
+      "median_seconds": 37.87996470000007,
+      "min_seconds": 37.489197000000104,
+      "max_seconds": 37.969441699999834
+    },
+    {
+      "client": "FileZilla",
+      "direction": "download",
+      "attempts": 5,
+      "verified": 5,
+      "median_seconds": 24.885056600000098,
+      "min_seconds": 24.799018700000033,
+      "max_seconds": 25.155315299999984
+    }
+  ]
+}
