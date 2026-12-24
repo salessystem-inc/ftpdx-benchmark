@@ -1,0 +1,180 @@
+name: FTPDX v2.4.10 four-client benchmark (30ms and direct)
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/four-client-v2410.yml']
+env:
+  PYTHONUTF8: '1'
+permissions:
+  contents: read
+jobs:
+  same-runner:
+    runs-on: windows-2022
+    timeout-minutes: 300
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - profile: wan30
+            harness: 1de0e576747ac3cb4274bd4f6b82baaf51bd136b
+          - profile: direct
+            harness: b313d7819cc9ac3777c935c4d88d002867582186
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ matrix.harness }}
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: salessystem-inc/ftpdx
+          ref: 425e19ab5123519c0414b278816fd3578128b8df
+          path: upstream
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: ffftp/ffftp
+          ref: c0347d1d6cdeccc4a58d7b0600488a456bacb4d3
+          path: upstream-ffftp
+          submodules: recursive
+          persist-credentials: false
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '10.0.x'
+      - uses: microsoft/setup-msbuild@v2
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Build both actual Windows desktop executables
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory evidence-wan | Out-Null
+          git rev-parse HEAD | Out-File evidence-wan/harness-source.txt
+          git -C upstream rev-parse HEAD | Out-File evidence-wan/ftpdx-source.txt
+          git -C upstream-ffftp rev-parse HEAD | Out-File evidence-wan/ffftp-source.txt
+          git -C upstream-ffftp submodule status --recursive | Out-File evidence-wan/ffftp-submodules.txt
+          dotnet build upstream/FTPDX.csproj -c Release 2>&1 | Tee-Object evidence-wan/ftpdx-build.log
+          if ($LASTEXITCODE -ne 0) { throw 'FTPDX build failed' }
+          git -C upstream diff --exit-code
+          if ($LASTEXITCODE -ne 0) { throw 'FTPDX source changed' }
+          msbuild upstream-ffftp/ffftp.vcxproj /p:Configuration=Release /p:Platform=x64 /m 2>&1 | Tee-Object evidence-wan/ffftp-build.log
+          if ($LASTEXITCODE -ne 0) {
+            # Retry the unchanged public source with MSVC's compatibility mode.
+            # Preserve both logs and the exact compiler flag; no source edits.
+            $env:_CL_ = '/permissive'
+            '/permissive (FFFTP compatibility retry)' | Out-File evidence-wan/ffftp-compiler-mode.txt
+            msbuild upstream-ffftp/ffftp.vcxproj /t:Rebuild /p:Configuration=Release /p:Platform=x64 /p:ConformanceMode=false /m 2>&1 | Tee-Object evidence-wan/ffftp-compat-build.log
+            if ($LASTEXITCODE -ne 0) { throw 'FFFTP build failed in both compiler modes' }
+            Remove-Item Env:_CL_
+          }
+          git -C upstream-ffftp diff --exit-code
+          if ($LASTEXITCODE -ne 0) { throw 'FFFTP tracked source changed' }
+          Get-FileHash upstream/bin/Release/net10.0-windows/FTPDX.exe, upstream-ffftp/Release/x64/ffftp.exe | Format-List | Out-File evidence-wan/binaries.sha256.txt
+      - name: Acquire pinned distribution builds and verify Authenticode
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force evidence-wan | Out-Null
+          choco install winscp --version=6.7.2 -y --no-progress
+          if ($LASTEXITCODE -ne 0) { throw 'WinSCP acquisition failed' }
+          choco install filezilla --version=3.72.1 -y --no-progress
+          if ($LASTEXITCODE -ne 0) { throw 'FileZilla acquisition failed' }
+          $products = [ordered]@{
+            WinSCP = (Get-ChildItem "${env:ProgramFiles(x86)}\WinSCP", "$env:ProgramFiles\WinSCP" -Filter WinSCP.exe -ErrorAction SilentlyContinue | Select-Object -First 1).FullName
+            FileZilla = (Get-ChildItem "$env:ProgramFiles\FileZilla FTP Client", "${env:ProgramFiles(x86)}\FileZilla FTP Client" -Filter filezilla.exe -ErrorAction SilentlyContinue | Select-Object -First 1).FullName
+          }
+          $versions = @{WinSCP='6.7.2';FileZilla='3.72.1'}
+          $rows = @()
+          foreach ($item in $products.GetEnumerator()) {
+            if (!$item.Value -or !(Test-Path $item.Value)) { throw "Missing $($item.Key)" }
+            $sig = Get-AuthenticodeSignature $item.Value
+            $version = (Get-Item $item.Value).VersionInfo.ProductVersion
+            $rows += [pscustomobject]@{client=$item.Key;version=$version;path=$item.Value;sha256=(Get-FileHash $item.Value -Algorithm SHA256).Hash;signature=[string]$sig.Status;signer=$sig.SignerCertificate.Subject;distribution='pinned Chocolatey package, not independent source build'}
+            ConvertTo-Json -InputObject @($rows) -Depth 4 | Out-File evidence-wan/provenance.json -Encoding utf8
+            # PE resources may use comma-separated version components (FileZilla).
+            $normalized = $version.Trim() -replace '\s*,\s*','.'
+            if ($normalized -notmatch ('^'+[regex]::Escape($versions[$item.Key])+'(?:\.0)?$')) { throw "Version mismatch: $($item.Key)" }
+            if ($sig.Status -ne 'Valid') { throw "Signature not valid: $($item.Key)" }
+          }
+          "WINSCP_EXE=$($products.WinSCP)" | Add-Content $env:GITHUB_ENV
+          "FILEZILLA_EXE=$($products.FileZilla)" | Add-Content $env:GITHUB_ENV
+      - name: Install isolated fixture and GUI automation
+        run: python -m pip install pyftpdlib==2.0.1 pywinauto==0.6.9 pillow==11.3.0
+      - name: Run actual GUI comparison (30ms calibrated WAN)
+        if: matrix.profile == 'wan30'
+        env:
+          BENCHMARK_LATENCY_MS: '30'
+        shell: pwsh
+        run: |
+          python -m py_compile gui/windows_four_client_wan.py wan/halfclose_proxy.py wan/run_windows_four_client_v2.py wan/report_four_client_v2.py
+          if ($LASTEXITCODE -ne 0) { throw 'Syntax failed' }
+          python wan/run_windows_four_client_v2.py upstream/bin/Release/net10.0-windows/FTPDX.exe upstream-ffftp/Release/x64/ffftp.exe "$env:WINSCP_EXE" "$env:FILEZILLA_EXE"
+          exit $LASTEXITCODE
+      - name: Run actual GUI comparison (direct loopback)
+        if: matrix.profile == 'direct'
+        shell: pwsh
+        run: |
+          Move-Item evidence-wan evidence-four-client
+          python -m py_compile gui/windows_four_client.py
+          if ($LASTEXITCODE -ne 0) { throw 'Syntax failed' }
+          python gui/windows_four_client.py upstream/bin/Release/net10.0-windows/FTPDX.exe upstream-ffftp/Release/x64/ffftp.exe "$env:WINSCP_EXE" "$env:FILEZILLA_EXE"
+          exit $LASTEXITCODE
+      - name: Validate and render WAN report
+        if: ${{ always() && matrix.profile == 'wan30' }}
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force evidence-wan | Out-Null
+          python wan/report_four_client_v2.py evidence-wan
+          $code = $LASTEXITCODE
+          if (Test-Path evidence-wan/REPORT.md) { Get-Content evidence-wan/REPORT.md | Add-Content $env:GITHUB_STEP_SUMMARY }
+          exit $code
+      - name: Validate and render direct report
+        if: ${{ always() && matrix.profile == 'direct' }}
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force evidence-four-client | Out-Null
+          python tools/gui_report.py evidence-four-client FTPDX FFFTP WinSCP FileZilla
+          $code = $LASTEXITCODE
+          if (Test-Path evidence-four-client/REPORT.md) { Get-Content evidence-four-client/REPORT.md | Add-Content $env:GITHUB_STEP_SUMMARY }
+          exit $code
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: v2410-${{ matrix.profile }}-evidence
+          path: ${{ matrix.profile == 'wan30' && 'evidence-wan/' || 'evidence-four-client/' }}
+          retention-days: 90
+  publish:
+    needs: same-runner
+    if: ${{ always() && !cancelled() && github.ref == 'refs/heads/main' && github.repository == 'salessystem-inc/ftpdx-benchmark' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    permissions:
+      contents: write
+      actions: read
+    concurrency:
+      group: wan-report-publication
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: v2410-*-evidence
+          path: release-evidence
+      - name: Revalidate and publish only complete qualified cohorts
+        shell: bash
+        env:
+          SOURCE_RUN: ${{ github.run_id }}
+          SOURCE_SHA: ${{ github.sha }}
+          SOURCE_ATTEMPT: ${{ github.run_attempt }}
+        run: |
+          set -euo pipefail
+          git diff --exit-code "$SOURCE_SHA" -- tools/publish_v2410.py tools/publish_four_client.py tools/publish_four_client_wan.py tools/gui_report.py wan/report_four_client_v2.py
+          python3 tools/publish_v2410.py release-evidence
+          git config user.name github-actions[bot]
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -- results/v2410 README.md README.ja.md
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m "Publish qualified v2.4.10 benchmark run $SOURCE_RUN attempt $SOURCE_ATTEMPT"
+          git push origin HEAD:main
