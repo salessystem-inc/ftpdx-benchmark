@@ -1,0 +1,3540 @@
+{
+  "schema": 2,
+  "kind": "independent_wan_gui_benchmark_verification",
+  "profile": "wan100",
+  "expected_workflow_run": "52739034188",
+  "expected_workflow_sha": "fca33ae6dedc31edfbb6a0670c2ef5f6550c239e",
+  "expected_product_sha": "43c182fe44fffebac7fc58a02e90d1da929a6b45",
+  "expected_product_version": "2.7.39",
+  "expected_added_latency_ms": 100,
+  "correction_manifest_profile_key": "wan30",
+  "expected_harness_sha": "1de0e576747ac3cb4274bd4f6b82baaf51bd136b",
+  "evidence_root": "/workspace/scratch/6b0d19057e9a/publication2739/artifacts/v2739-gui-corrected-wan100-evidence",
+  "scope": "Recorded CI evidence checked locally; no independently repeated GUI transfers.",
+  "environment": {
+    "os": "Windows-2022Server-10.0.20348-SP0",
+    "cpu": "Intel64 Family 6 Model 207 Stepping 2, GenuineIntel",
+    "logical_cpus": 4,
+    "run": "52739034188",
+    "commit": "fca33ae6dedc31edfbb6a0670c2ef5f6550c239e",
+    "poll_seconds": 0.1,
+    "mode": "fresh profiles; foreground native GUI; isolated FTP and binary",
+    "scope": "source-built FTPDX/FFFTP; pinned signed distribution WinSCP/FileZilla; GUI only",
+    "network_profile": "TCP stream latency via half-close relay",
+    "target_added_latency_ms": 100
+  },
+  "distribution_provenance": [
+    {
+      "client": "WinSCP",
+      "version": "6.7.2.0",
+      "path": "C:\\Program Files (x86)\\WinSCP\\WinSCP.exe",
+      "sha256": "51311C0816EDDC972AD67C1F713A1CF208B8D8FEBF8EF92C3AE0F42B65F90F6C",
+      "signature": "Valid",
+      "signer": "CN=Martin Přikryl, O=Martin Přikryl, L=Praha, C=CZ, SERIALNUMBER=87331519, OID.2.5.4.15=Private Organization, OID.1.3.6.1.4.1.311.60.2.1.3=CZ",
+      "distribution": "pinned Chocolatey package, not independent source build",
+      "normalized_version": "6.7.2.0"
+    },
+    {
+      "client": "FileZilla",
+      "version": "3, 72, 1, 0",
+      "path": "C:\\Program Files\\FileZilla FTP Client\\filezilla.exe",
+      "sha256": "BB5BC155DA329683A1948EFDBB486DEAD294FFA2BDA87ED82AE36E03F978D436",
+      "signature": "Valid",
+      "signer": "CN=Tim Kosse, O=Tim Kosse, S=Nordrhein-Westfalen, C=DE",
+      "distribution": "pinned Chocolatey package, not independent source build",
+      "normalized_version": "3.72.1.0"
+    }
+  ],
+  "source_built_binary_records": [
+    {
+      "algorithm": "SHA256",
+      "sha256": "47c975b2680f4ccb05842e1c9240ff7739030f5649b08172a5d7a3959f6b096d",
+      "path": "D:\\a\\ftpdx-benchmark\\ftpdx-benchmark\\upstream\\bin\\Release\\net10.0-windows\\FTPDX.exe"
+    },
+    {
+      "algorithm": "SHA256",
+      "sha256": "66b00bc1205b5834ee91a2205e6dc0d3d205c1d87a3e0c20b2e3fb4ce2a44e96",
+      "path": "D:\\a\\ftpdx-benchmark\\ftpdx-benchmark\\upstream-ffftp\\Release\\x64\\ffftp.exe"
+    }
+  ],
+  "cpu": {
+    "Name": "INTEL(R) XEON(R) PLATINUM 8573C",
+    "NumberOfCores": 2,
+    "NumberOfLogicalProcessors": 4
+  },
+  "memory": {
+    "TotalPhysicalMemory": 17174360064
+  },
+  "correction_provenance": {
+    "supplied_manifest_sha256": "5378cefde4e7a376282dc0d6060dc3a4425c565cbc6ee7754909841d93c79cbb",
+    "recorded_manifest_sha256": "5378cefde4e7a376282dc0d6060dc3a4425c565cbc6ee7754909841d93c79cbb",
+    "corrected_sources": [
+      {
+        "path": "gui/windows_measure.py",
+        "observed": {
+          "bytes": 19589,
+          "sha256": "eaef46536ed16c6a54a749b9dca75c4b9d3f646065b5eb30c0553a6467dc6a24",
+          "git_blob_sha": "26adb8bf45daa7eddb3502da5e313d17291278a6"
+        },
+        "expected": {
+          "bytes": 19589,
+          "sha256": "eaef46536ed16c6a54a749b9dca75c4b9d3f646065b5eb30c0553a6467dc6a24",
+          "git_blob_sha": "26adb8bf45daa7eddb3502da5e313d17291278a6"
+        }
+      }
+    ],
+    "product_commit_unchanged": "43c182fe44fffebac7fc58a02e90d1da929a6b45"
+  },
+  "counts": {
+    "planned_trials": 48,
+    "attempt_records": 48,
+    "planned_preflights": 8,
+    "preflight_records": 8,
+    "planned_scored": 40,
+    "scored_records": 40,
+    "independently_verified_records": 48,
+    "status_counts": {
+      "verified_gui": 48
+    }
+  },
+  "trials": [
+    {
+      "run_id": "preflight-upload-0-FTPDX",
+      "client": "FTPDX",
+      "direction": "upload",
+      "phase": "preflight",
+      "status": "verified_gui",
+      "reason": "",
+      "actual_manifest_file_sha256": "b57d892048d0586ecd7bce3d0aa8f8c11b22a6148c45654808722ce2b403d1d1",
+      "verified": true,
+      "seconds_data_ready": 73.22818290000009,
+      "seconds_gui_complete": 75.61991519999992,
+      "gui_minus_data_ready_seconds": 2.3917322999998305,
+      "screenshot_files": [
+        "after.png",
+        "before.png"
+      ]
+    },
+    {
+      "run_id": "preflight-upload-0-FFFTP",
+      "client": "FFFTP",
+      "direction": "upload",
+      "phase": "preflight",
+      "status": "verified_gui",
+      "reason": "",
+      "actual_manifest_file_sha256": "b57d892048d0586ecd7bce3d0aa8f8c11b22a6148c45654808722ce2b403d1d1",
+      "verified": true,
+      "seconds_data_ready": 281.73519399999986,
+      "seconds_gui_complete": 281.88508809999985,
+      "gui_minus_data_ready_seconds": 0.14989409999998315,
+      "screenshot_files": [
+        "after.png",
+        "before.png"
+      ]
+    },
+    {
+      "run_id": "preflight-upload-0-WinSCP",
+      "client": "WinSCP",
+      "direction": "upload",
+      "phase": "preflight",
+      "status": "verified_gui",
+      "reason": "",
+      "actual_manifest_file_sha256": "b57d892048d0586ecd7bce3d0aa8f8c11b22a6148c45654808722ce2b403d1d1",
+      "verified": true,
+      "seconds_data_ready": 340.87146789999997,
+      "seconds_gui_complete": 342.2627742999998,
+      "gui_minus_data_ready_seconds": 1.3913063999998485,
+      "screenshot_files": [
+        "connected.png",
+        "data-ready.png",
+        "selected.png"
+      ]
+    },
+    {
+      "run_id": "preflight-upload-0-FileZilla",
+      "client": "FileZilla",
+      "direction": "upload",
+      "phase": "preflight",
+      "status": "verified_gui",
+      "reason": "",
+      "actual_manifest_file_sha256": "b57d892048d0586ecd7bce3d0aa8f8c11b22a6148c45654808722ce2b403d1d1",
+      "verified": true,
+      "seconds_data_ready": 113.74896910000007,
+      "seconds_gui_complete": 114.25344589999986,
+      "gui_minus_data_ready_seconds": 0.504476799999793,
+      "screenshot_files": [
+        "connected.png",
+        "data-ready.png",
+        "selected.png"
+      ]
+    },
+    {
+      "run_id": "preflight-download-0-FTPDX",
+      "client": "FTPDX",
+      "direction": "download",
+      "phase": "preflight",
+      "status": "verified_gui",
+      "reason": "",
+      "actual_manifest_file_sha256": "b57d892048d0586ecd7bce3d0aa8f8c11b22a6148c45654808722ce2b403d1d1",
+      "verified": true,
+      "seconds_data_ready": 42.17805950000002,
+      "seconds_gui_complete": 43.8861222999999,
+      "gui_minus_data_ready_seconds": 1.7080627999998796,
+      "screenshot_files": [
+        "after.png",
+        "before.png"
+      ]
+    },
+    {
+      "run_id": "preflight-download-0-FFFTP",
+      "client": "FFFTP",
+      "direction": "download",
+      "phase": "preflight",
+      "status": "verified_gui",
+      "reason": "",
+      "actual_manifest_file_sha256": "b57d892048d0586ecd7bce3d0aa8f8c11b22a6148c45654808722ce2b403d1d1",
+      "verified": true,
+      "seconds_data_ready": 207.03171949999978,
+      "seconds_gui_complete": 207.03288769999972,
+      "gui_minus_data_ready_seconds": 0.0011681999999382242,
+      "screenshot_files": [
+        "after.png",
+        "before.png"
+      ]
+    },
+    {
+      "run_id": "preflight-download-0-WinSCP",
+      "client": "WinSCP",
+      "direction": "download",
+      "phase": "preflight",
+      "status": "verified_gui",
+      "reason": "",
+      "actual_manifest_file_sha256": "b57d892048d0586ecd7bce3d0aa8f8c11b22a6148c45654808722ce2b403d1d1",
+      "verified": true,
+      "seconds_data_ready": 253.99175030000015,
+      "seconds_gui_complete": 255.12744999999995,
+      "gui_minus_data_ready_seconds": 1.1356996999998046,
+      "screenshot_files": [
+        "connected.png",
+        "data-ready.png",
+        "selected.png"
+      ]
+    },
+    {
+      "run_id": "preflight-download-0-FileZilla",
+      "client": "FileZilla",
+      "direction": "download",
+      "phase": "preflight",
+      "status": "verified_gui",
+      "reason": "",
+      "actual_manifest_file_sha256": "b57d892048d0586ecd7bce3d0aa8f8c11b22a6148c45654808722ce2b403d1d1",
+      "verified": true,
+      "seconds_data_ready": 74.11683079999966,
+      "seconds_gui_complete": 74.57321359999969,
+      "gui_minus_data_ready_seconds": 0.4563828000000285,
+      "screenshot_files": [
+        "connected.png",
+        "data-ready.png",
+        "selected.png"
+      ]
+    },
+    {
+      "run_id": "score-upload-1-FTPDX",
+      "client": "FTPDX",
+      "direction": "upload",
+      "phase": "scored",
+      "status": "verified_gui",
+      "reason": "",
+      "actual_manifest_file_sha256": "b57d892048d0586ecd7bce3d0aa8f8c11b22a6148c45654808722ce2b403d1d1",
+      "verified": true,
+      "seconds_data_ready": 73.26526729999978,
+      "seconds_gui_complete": 75.94667989999971,
+      "gui_minus_data_ready_seconds": 2.6814125999999305,
+      "screenshot_files": [
+        "after.png",
+        "before.png"
+      ]
+    },
+    {
+      "run_id": "score-upload-1-FFFTP",
+      "client": "FFFTP",
+      "direction": "upload",
+      "phase": "scored",
+      "status": "verified_gui",
+      "reason": "",
+      "actual_manifest_file_sha256": "b57d892048d0586ecd7bce3d0aa8f8c11b22a6148c45654808722ce2b403d1d1",
+      "verified": true,
+      "seconds_data_ready": 281.6902874000002,
+      "seconds_gui_complete": 281.8411106000003,
+      "gui_minus_data_ready_seconds": 0.1508232000001044,
+      "screenshot_files": [
+        "after.png",
+        "before.png"
+      ]
+    },
+    {
+      "run_id": "score-upload-1-WinSCP",
+      "client": "WinSCP",
+      "direction": "upload",
+      "phase": "scored",
+      "status": "verified_gui",
+      "reason": "",
+      "actual_manifest_file_sha256": "b57d892048d0586ecd7bce3d0aa8f8c11b22a6148c45654808722ce2b403d1d1",
+      "verified": true,
+      "seconds_data_ready": 340.3208092,
+      "seconds_gui_complete": 342.0238962999997,
+      "gui_minus_data_ready_seconds": 1.7030870999997205,
+      "screenshot_files": [
+        "connected.png",
+        "data-ready.png",
+        "selected.png"
+      ]
+    },
+    {
+      "run_id": "score-upload-1-FileZilla",
+      "client": "FileZilla",
+      "direction": "upload",
+      "phase": "scored",
+      "status": "verified_gui",
+      "reason": "",
+      "actual_manifest_file_sha256": "b57d892048d0586ecd7bce3d0aa8f8c11b22a6148c45654808722ce2b403d1d1",
+      "verified": true,
+      "seconds_data_ready": 113.83468710000034,
+      "seconds_gui_complete": 114.36417129999973,
+      "gui_minus_data_ready_seconds": 0.5294841999993878,
+      "screenshot_files": [
+        "connected.png",
+        "data-ready.png",
+        "selected.png"
+      ]
+    },
+    {
+      "run_id": "score-upload-2-FTPDX",
+      "client": "FTPDX",
+      "direction": "upload",
+      "phase": "scored",
+      "status": "verified_gui",
+      "reason": "",
+      "actual_manifest_file_sha256": "b57d892048d0586ecd7bce3d0aa8f8c11b22a6148c45654808722ce2b403d1d1",
+      "verified": true,
+      "seconds_data_ready": 73.0908027000005,
+      "seconds_gui_complete": 76.21049909999965,
+      "gui_minus_data_ready_seconds": 3.1196963999991567,
+      "screenshot_files": [
+        "after.png",
+        "before.png"
+      ]
+    },
+    {
+      "run_id": "score-upload-2-FileZilla",
+      "client": "FileZilla",
+      "direction": "upload",
+      "phase": "scored",
+      "status": "verified_gui",
+      "reason": "",
+      "actual_manifest_file_sha256": "b57d892048d0586ecd7bce3d0aa8f8c11b22a6148c45654808722ce2b403d1d1",
+      "verified": true,
+      "seconds_data_ready": 113.73289830000067,
+      "seconds_gui_complete": 114.25845490000029,
+      "gui_minus_data_ready_seconds": 0.5255565999996179,
+      "screenshot_files": [
+        "connected.png",
+        "data-ready.png",
+        "selected.png"
+      ]
+    },
+    {
+      "run_id": "score-upload-2-WinSCP",
+      "client": "WinSCP",
+      "direction": "upload",
+      "phase": "scored",
+      "status": "verified_gui",
+      "reason": "",
+      "actual_manifest_file_sha256": "b57d892048d0586ecd7bce3d0aa8f8c11b22a6148c45654808722ce2b403d1d1",
+      "verified": true,
+      "seconds_data_ready": 340.92661279999993,
+      "seconds_gui_complete": 342.4356336999999,
+      "gui_minus_data_ready_seconds": 1.509020899999996,
+      "screenshot_files": [
+        "connected.png",
+        "data-ready.png",
+        "selected.png"
+      ]
+    },
+    {
+      "run_id": "score-upload-2-FFFTP",
+      "client": "FFFTP",
+      "direction": "upload",
+      "phase": "scored",
+      "status": "verified_gui",
+      "reason": "",
+      "actual_manifest_file_sha256": "b57d892048d0586ecd7bce3d0aa8f8c11b22a6148c45654808722ce2b403d1d1",
+      "verified": true,
+      "seconds_data_ready": 281.9172110999998,
+      "seconds_gui_complete": 282.06910009999956,
+      "gui_minus_data_ready_seconds": 0.15188899999975547,
+      "screenshot_files": [
+        "after.png",
+        "before.png"
+      ]
+    },
+    {
+      "run_id": "score-upload-3-WinSCP",
+      "client": "WinSCP",
+      "direction": "upload",
+      "phase": "scored",
+      "status": "verified_gui",
+      "reason": "",
+      "actual_manifest_file_sha256": "b57d892048d0586ecd7bce3d0aa8f8c11b22a6148c45654808722ce2b403d1d1",
+      "verified": true,
+      "seconds_data_ready": 340.7244889000003,
+      "seconds_gui_complete": 342.2223358000001,
+      "gui_minus_data_ready_seconds": 1.4978468999997858,
+      "screenshot_files": [
+        "connected.png",
+        "data-ready.png",
+        "selected.png"
+      ]
+    },
+    {
+      "run_id": "score-upload-3-FileZilla",
+      "client": "FileZilla",
+      "direction": "upload",
+      "phase": "scored",
+      "status": "verified_gui",
+      "reason": "",
+      "actual_manifest_file_sha256": "b57d892048d0586ecd7bce3d0aa8f8c11b22a6148c45654808722ce2b403d1d1",
+      "verified": true,
+      "seconds_data_ready": 113.73618830000032,
+      "seconds_gui_complete": 114.27555010000015,
+      "gui_minus_data_ready_seconds": 0.5393617999998241,
+      "screenshot_files": [
+        "connected.png",
+        "data-ready.png",
+        "selected.png"
+      ]
+    },
+    {
+      "run_id": "score-upload-3-FTPDX",
+      "client": "FTPDX",
+      "direction": "upload",
+      "phase": "scored",
+      "status": "verified_gui",
+      "reason": "",
+      "actual_manifest_file_sha256": "b57d892048d0586ecd7bce3d0aa8f8c11b22a6148c45654808722ce2b403d1d1",
+      "verified": true,
+      "seconds_data_ready": 73.13402759999917,
+      "seconds_gui_complete": 75.51348189999953,
+      "gui_minus_data_ready_seconds": 2.3794543000003614,
+      "screenshot_files": [
+        "after.png",
+        "before.png"
+      ]
+    },
+    {
+      "run_id": "score-upload-3-FFFTP",
+      "client": "FFFTP",
+      "direction": "upload",
+      "phase": "scored",
+      "status": "verified_gui",
+      "reason": "",
+      "actual_manifest_file_sha256": "b57d892048d0586ecd7bce3d0aa8f8c11b22a6148c45654808722ce2b403d1d1",
+      "verified": true,
+      "seconds_data_ready": 281.72220089999973,
+      "seconds_gui_complete": 281.8754855999996,
+      "gui_minus_data_ready_seconds": 0.15328469999985828,
+      "screenshot_files": [
+        "after.png",
+        "before.png"
+      ]
+    },
+    {
+      "run_id": "score-upload-4-WinSCP",
+      "client": "WinSCP",
+      "direction": "upload",
+      "phase": "scored",
+      "status": "verified_gui",
+      "reason": "",
+      "actual_manifest_file_sha256": "b57d892048d0586ecd7bce3d0aa8f8c11b22a6148c45654808722ce2b403d1d1",
+      "verified": true,
+      "seconds_data_ready": 341.2502066999996,
+      "seconds_gui_complete": 342.76746849999927,
+      "gui_minus_data_ready_seconds": 1.5172617999996874,
+      "screenshot_files": [
+        "connected.png",
+        "data-ready.png",
+        "selected.png"
+      ]
+    },
+    {
+      "run_id": "score-upload-4-FFFTP",
+      "client": "FFFTP",
+      "direction": "upload",
+      "phase": "scored",
+      "status": "verified_gui",
+      "reason": "",
+      "actual_manifest_file_sha256": "b57d892048d0586ecd7bce3d0aa8f8c11b22a6148c45654808722ce2b403d1d1",
+      "verified": true,
+      "seconds_data_ready": 281.8033988999996,
+      "seconds_gui_complete": 281.95770429999993,
+      "gui_minus_data_ready_seconds": 0.15430540000033943,
+      "screenshot_files": [
+        "after.png",
+        "before.png"
+      ]
+    },
+    {
+      "run_id": "score-upload-4-FTPDX",
+      "client": "FTPDX",
+      "direction": "upload",
+      "phase": "scored",
+      "status": "verified_gui",
+      "reason": "",
+      "actual_manifest_file_sha256": "b57d892048d0586ecd7bce3d0aa8f8c11b22a6148c45654808722ce2b403d1d1",
+      "verified": true,
+      "seconds_data_ready": 73.16089900000043,
+      "seconds_gui_complete": 75.59227790000023,
+      "gui_minus_data_ready_seconds": 2.4313788999997996,
+      "screenshot_files": [
+        "after.png",
+        "before.png"
+      ]
+    },
+    {
+      "run_id": "score-upload-4-FileZilla",
+      "client": "FileZilla",
+      "direction": "upload",
+      "phase": "scored",
+      "status": "verified_gui",
+      "reason": "",
+      "actual_manifest_file_sha256": "b57d892048d0586ecd7bce3d0aa8f8c11b22a6148c45654808722ce2b403d1d1",
+      "verified": true,
+      "seconds_data_ready": 113.78212769999936,
+      "seconds_gui_complete": 114.28011679999963,
+      "gui_minus_data_ready_seconds": 0.4979891000002681,
+      "screenshot_files": [
+        "connected.png",
+        "data-ready.png",
+        "selected.png"
+      ]
+    },
+    {
+      "run_id": "score-upload-5-FTPDX",
+      "client": "FTPDX",
+      "direction": "upload",
+      "phase": "scored",
+      "status": "verified_gui",
+      "reason": "",
+      "actual_manifest_file_sha256": "b57d892048d0586ecd7bce3d0aa8f8c11b22a6148c45654808722ce2b403d1d1",
+      "verified": true,
+      "seconds_data_ready": 73.14015889999973,
+      "seconds_gui_complete": 76.25123809999968,
+      "gui_minus_data_ready_seconds": 3.111079199999949,
+      "screenshot_files": [
+        "after.png",
+        "before.png"
+      ]
+    },
+    {
+      "run_id": "score-upload-5-FFFTP",
+      "client": "FFFTP",
+      "direction": "upload",
+      "phase": "scored",
+      "status": "verified_gui",
+      "reason": "",
+      "actual_manifest_file_sha256": "b57d892048d0586ecd7bce3d0aa8f8c11b22a6148c45654808722ce2b403d1d1",
+      "verified": true,
+      "seconds_data_ready": 282.03004240000064,
+      "seconds_gui_complete": 282.20388600000024,
+      "gui_minus_data_ready_seconds": 0.17384359999959997,
+      "screenshot_files": [
+        "after.png",
+        "before.png"
+      ]
+    },
+    {
+      "run_id": "score-upload-5-WinSCP",
+      "client": "WinSCP",
+      "direction": "upload",
+      "phase": "scored",
+      "status": "verified_gui",
+      "reason": "",
+      "actual_manifest_file_sha256": "b57d892048d0586ecd7bce3d0aa8f8c11b22a6148c45654808722ce2b403d1d1",
+      "verified": true,
+      "seconds_data_ready": 341.3299256,
+      "seconds_gui_complete": 342.87694439999996,
+      "gui_minus_data_ready_seconds": 1.5470187999999325,
+      "screenshot_files": [
+        "connected.png",
+        "data-ready.png",
+        "selected.png"
+      ]
+    },
+    {
+      "run_id": "score-upload-5-FileZilla",
+      "client": "FileZilla",
+      "direction": "upload",
+      "phase": "scored",
+      "status": "verified_gui",
+      "reason": "",
+      "actual_manifest_file_sha256": "b57d892048d0586ecd7bce3d0aa8f8c11b22a6148c45654808722ce2b403d1d1",
+      "verified": true,
+      "seconds_data_ready": 113.94413480000003,
+      "seconds_gui_complete": 114.43487920000007,
+      "gui_minus_data_ready_seconds": 0.4907444000000396,
+      "screenshot_files": [
+        "connected.png",
+        "data-ready.png",
+        "selected.png"
+      ]
+    },
+    {
+      "run_id": "score-download-1-FTPDX",
+      "client": "FTPDX",
+      "direction": "download",
+      "phase": "scored",
+      "status": "verified_gui",
+      "reason": "",
+      "actual_manifest_file_sha256": "b57d892048d0586ecd7bce3d0aa8f8c11b22a6148c45654808722ce2b403d1d1",
+      "verified": true,
+      "seconds_data_ready": 42.23089530000016,
+      "seconds_gui_complete": 44.001088800000616,
+      "gui_minus_data_ready_seconds": 1.7701935000004596,
+      "screenshot_files": [
+        "after.png",
+        "before.png"
+      ]
+    },
+    {
+      "run_id": "score-download-1-FFFTP",
+      "client": "FFFTP",
+      "direction": "download",
+      "phase": "scored",
+      "status": "verified_gui",
+      "reason": "",
+      "actual_manifest_file_sha256": "b57d892048d0586ecd7bce3d0aa8f8c11b22a6148c45654808722ce2b403d1d1",
+      "verified": true,
+      "seconds_data_ready": 207.04295809999985,
+      "seconds_gui_complete": 207.04408390000026,
+      "gui_minus_data_ready_seconds": 0.0011258000004090718,
+      "screenshot_files": [
+        "after.png",
+        "before.png"
+      ]
+    },
+    {
+      "run_id": "score-download-1-WinSCP",
+      "client": "WinSCP",
+      "direction": "download",
+      "phase": "scored",
+      "status": "verified_gui",
+      "reason": "",
+      "actual_manifest_file_sha256": "b57d892048d0586ecd7bce3d0aa8f8c11b22a6148c45654808722ce2b403d1d1",
+      "verified": true,
+      "seconds_data_ready": 254.51515930000096,
+      "seconds_gui_complete": 255.78140180000082,
+      "gui_minus_data_ready_seconds": 1.266242499999862,
+      "screenshot_files": [
+        "connected.png",
+        "data-ready.png",
+        "selected.png"
+      ]
+    },
+    {
+      "run_id": "score-download-1-FileZilla",
+      "client": "FileZilla",
+      "direction": "download",
+      "phase": "scored",
+      "status": "verified_gui",
+      "reason": "",
+      "actual_manifest_file_sha256": "b57d892048d0586ecd7bce3d0aa8f8c11b22a6148c45654808722ce2b403d1d1",
+      "verified": true,
+      "seconds_data_ready": 74.12154099999862,
+      "seconds_gui_complete": 74.6398121000002,
+      "gui_minus_data_ready_seconds": 0.5182711000015843,
+      "screenshot_files": [
+        "connected.png",
+        "data-ready.png",
+        "selected.png"
+      ]
+    },
+    {
+      "run_id": "score-download-2-FTPDX",
+      "client": "FTPDX",
+      "direction": "download",
+      "phase": "scored",
+      "status": "verified_gui",
+      "reason": "",
+      "actual_manifest_file_sha256": "b57d892048d0586ecd7bce3d0aa8f8c11b22a6148c45654808722ce2b403d1d1",
+      "verified": true,
+      "seconds_data_ready": 42.11381189999884,
+      "seconds_gui_complete": 43.838085199999114,
+      "gui_minus_data_ready_seconds": 1.7242733000002772,
+      "screenshot_files": [
+        "after.png",
+        "before.png"
+      ]
+    },
+    {
+      "run_id": "score-download-2-FileZilla",
+      "client": "FileZilla",
+      "direction": "download",
+      "phase": "scored",
+      "status": "verified_gui",
+      "reason": "",
+      "actual_manifest_file_sha256": "b57d892048d0586ecd7bce3d0aa8f8c11b22a6148c45654808722ce2b403d1d1",
+      "verified": true,
+      "seconds_data_ready": 74.19492030000038,
+      "seconds_gui_complete": 74.66261230000055,
+      "gui_minus_data_ready_seconds": 0.4676920000001701,
+      "screenshot_files": [
+        "connected.png",
+        "data-ready.png",
+        "selected.png"
+      ]
+    },
+    {
+      "run_id": "score-download-2-WinSCP",
+      "client": "WinSCP",
+      "direction": "download",
+      "phase": "scored",
+      "status": "verified_gui",
+      "reason": "",
+      "actual_manifest_file_sha256": "b57d892048d0586ecd7bce3d0aa8f8c11b22a6148c45654808722ce2b403d1d1",
+      "verified": true,
+      "seconds_data_ready": 254.53813919999993,
+      "seconds_gui_complete": 255.74353260000134,
+      "gui_minus_data_ready_seconds": 1.2053934000014124,
+      "screenshot_files": [
+        "connected.png",
+        "data-ready.png",
+        "selected.png"
+      ]
+    },
+    {
+      "run_id": "score-download-2-FFFTP",
+      "client": "FFFTP",
+      "direction": "download",
+      "phase": "scored",
+      "status": "verified_gui",
+      "reason": "",
+      "actual_manifest_file_sha256": "b57d892048d0586ecd7bce3d0aa8f8c11b22a6148c45654808722ce2b403d1d1",
+      "verified": true,
+      "seconds_data_ready": 206.90010449999863,
+      "seconds_gui_complete": 206.90123479999966,
+      "gui_minus_data_ready_seconds": 0.001130300001022988,
+      "screenshot_files": [
+        "after.png",
+        "before.png"
+      ]
+    },
+    {
+      "run_id": "score-download-3-WinSCP",
+      "client": "WinSCP",
+      "direction": "download",
+      "phase": "scored",
+      "status": "verified_gui",
+      "reason": "",
+      "actual_manifest_file_sha256": "b57d892048d0586ecd7bce3d0aa8f8c11b22a6148c45654808722ce2b403d1d1",
+      "verified": true,
+      "seconds_data_ready": 254.5549962999994,
+      "seconds_gui_complete": 255.78839200000039,
+      "gui_minus_data_ready_seconds": 1.2333957000009832,
+      "screenshot_files": [
+        "connected.png",
+        "data-ready.png",
+        "selected.png"
+      ]
+    },
+    {
+      "run_id": "score-download-3-FileZilla",
+      "client": "FileZilla",
+      "direction": "download",
+      "phase": "scored",
+      "status": "verified_gui",
+      "reason": "",
+      "actual_manifest_file_sha256": "b57d892048d0586ecd7bce3d0aa8f8c11b22a6148c45654808722ce2b403d1d1",
+      "verified": true,
+      "seconds_data_ready": 74.03702789999988,
+      "seconds_gui_complete": 74.5525104999997,
+      "gui_minus_data_ready_seconds": 0.5154825999998138,
+      "screenshot_files": [
+        "connected.png",
+        "data-ready.png",
+        "selected.png"
+      ]
+    },
+    {
+      "run_id": "score-download-3-FTPDX",
+      "client": "FTPDX",
+      "direction": "download",
+      "phase": "scored",
+      "status": "verified_gui",
+      "reason": "",
+      "actual_manifest_file_sha256": "b57d892048d0586ecd7bce3d0aa8f8c11b22a6148c45654808722ce2b403d1d1",
+      "verified": true,
+      "seconds_data_ready": 42.211367099998824,
+      "seconds_gui_complete": 43.90806199999861,
+      "gui_minus_data_ready_seconds": 1.696694899999784,
+      "screenshot_files": [
+        "after.png",
+        "before.png"
+      ]
+    },
+    {
+      "run_id": "score-download-3-FFFTP",
+      "client": "FFFTP",
+      "direction": "download",
+      "phase": "scored",
+      "status": "verified_gui",
+      "reason": "",
+      "actual_manifest_file_sha256": "b57d892048d0586ecd7bce3d0aa8f8c11b22a6148c45654808722ce2b403d1d1",
+      "verified": true,
+      "seconds_data_ready": 206.89394119999997,
+      "seconds_gui_complete": 206.8955403,
+      "gui_minus_data_ready_seconds": 0.0015991000000212807,
+      "screenshot_files": [
+        "after.png",
+        "before.png"
+      ]
+    },
+    {
+      "run_id": "score-download-4-WinSCP",
+      "client": "WinSCP",
+      "direction": "download",
+      "phase": "scored",
+      "status": "verified_gui",
+      "reason": "",
+      "actual_manifest_file_sha256": "b57d892048d0586ecd7bce3d0aa8f8c11b22a6148c45654808722ce2b403d1d1",
+      "verified": true,
+      "seconds_data_ready": 254.5219896999988,
+      "seconds_gui_complete": 255.80884889999834,
+      "gui_minus_data_ready_seconds": 1.286859199999526,
+      "screenshot_files": [
+        "connected.png",
+        "data-ready.png",
+        "selected.png"
+      ]
+    },
+    {
+      "run_id": "score-download-4-FFFTP",
+      "client": "FFFTP",
+      "direction": "download",
+      "phase": "scored",
+      "status": "verified_gui",
+      "reason": "",
+      "actual_manifest_file_sha256": "b57d892048d0586ecd7bce3d0aa8f8c11b22a6148c45654808722ce2b403d1d1",
+      "verified": true,
+      "seconds_data_ready": 206.8677145999991,
+      "seconds_gui_complete": 206.86878889999934,
+      "gui_minus_data_ready_seconds": 0.0010743000002548797,
+      "screenshot_files": [
+        "after.png",
+        "before.png"
+      ]
+    },
+    {
+      "run_id": "score-download-4-FTPDX",
+      "client": "FTPDX",
+      "direction": "download",
+      "phase": "scored",
+      "status": "verified_gui",
+      "reason": "",
+      "actual_manifest_file_sha256": "b57d892048d0586ecd7bce3d0aa8f8c11b22a6148c45654808722ce2b403d1d1",
+      "verified": true,
+      "seconds_data_ready": 42.23734300000069,
+      "seconds_gui_complete": 44.007290400000784,
+      "gui_minus_data_ready_seconds": 1.7699474000000919,
+      "screenshot_files": [
+        "after.png",
+        "before.png"
+      ]
+    },
+    {
+      "run_id": "score-download-4-FileZilla",
+      "client": "FileZilla",
+      "direction": "download",
+      "phase": "scored",
+      "status": "verified_gui",
+      "reason": "",
+      "actual_manifest_file_sha256": "b57d892048d0586ecd7bce3d0aa8f8c11b22a6148c45654808722ce2b403d1d1",
+      "verified": true,
+      "seconds_data_ready": 74.04043809999894,
+      "seconds_gui_complete": 74.5570792999988,
+      "gui_minus_data_ready_seconds": 0.5166411999998672,
+      "screenshot_files": [
+        "connected.png",
+        "data-ready.png",
+        "selected.png"
+      ]
+    },
+    {
+      "run_id": "score-download-5-FTPDX",
+      "client": "FTPDX",
+      "direction": "download",
+      "phase": "scored",
+      "status": "verified_gui",
+      "reason": "",
+      "actual_manifest_file_sha256": "b57d892048d0586ecd7bce3d0aa8f8c11b22a6148c45654808722ce2b403d1d1",
+      "verified": true,
+      "seconds_data_ready": 42.02645040000061,
+      "seconds_gui_complete": 44.120134800001324,
+      "gui_minus_data_ready_seconds": 2.0936844000007113,
+      "screenshot_files": [
+        "after.png",
+        "before.png"
+      ]
+    },
+    {
+      "run_id": "score-download-5-FFFTP",
+      "client": "FFFTP",
+      "direction": "download",
+      "phase": "scored",
+      "status": "verified_gui",
+      "reason": "",
+      "actual_manifest_file_sha256": "b57d892048d0586ecd7bce3d0aa8f8c11b22a6148c45654808722ce2b403d1d1",
+      "verified": true,
+      "seconds_data_ready": 206.89724750000096,
+      "seconds_gui_complete": 206.8982476000001,
+      "gui_minus_data_ready_seconds": 0.0010000999991461867,
+      "screenshot_files": [
+        "after.png",
+        "before.png"
+      ]
+    },
+    {
+      "run_id": "score-download-5-WinSCP",
+      "client": "WinSCP",
+      "direction": "download",
+      "phase": "scored",
+      "status": "verified_gui",
+      "reason": "",
+      "actual_manifest_file_sha256": "b57d892048d0586ecd7bce3d0aa8f8c11b22a6148c45654808722ce2b403d1d1",
+      "verified": true,
+      "seconds_data_ready": 254.60589410000102,
+      "seconds_gui_complete": 255.87920140000097,
+      "gui_minus_data_ready_seconds": 1.2733072999999422,
+      "screenshot_files": [
+        "connected.png",
+        "data-ready.png",
+        "selected.png"
+      ]
+    },
+    {
+      "run_id": "score-download-5-FileZilla",
+      "client": "FileZilla",
+      "direction": "download",
+      "phase": "scored",
+      "status": "verified_gui",
+      "reason": "",
+      "actual_manifest_file_sha256": "b57d892048d0586ecd7bce3d0aa8f8c11b22a6148c45654808722ce2b403d1d1",
+      "verified": true,
+      "seconds_data_ready": 74.09701830000085,
+      "seconds_gui_complete": 74.60061690000111,
+      "gui_minus_data_ready_seconds": 0.5035986000002595,
+      "screenshot_files": [
+        "connected.png",
+        "data-ready.png",
+        "selected.png"
+      ]
+    }
+  ],
+  "calibration": {
+    "metric": "added TCP stream application echo round-trip delta; not packet RTT",
+    "target_ms": 100,
+    "absolute_tolerance_ms": 20.0,
+    "upstream_ms": 50,
+    "downstream_ms": 50,
+    "port_sweeps": [
+      {
+        "stage": "before",
+        "ports": 65,
+        "samples_each_path_per_port": 5,
+        "declared_samples_per_path": null,
+        "recomputed_added_delay_median_ms": 101.6096,
+        "recomputed_added_delay_min_ms": 100.7255,
+        "recomputed_added_delay_max_ms": 102.5745
+      },
+      {
+        "stage": "after",
+        "ports": 65,
+        "samples_each_path_per_port": 5,
+        "declared_samples_per_path": null,
+        "recomputed_added_delay_median_ms": 101.5281,
+        "recomputed_added_delay_min_ms": 100.8306,
+        "recomputed_added_delay_max_ms": 102.8735
+      }
+    ],
+    "stress_expected_files": 80,
+    "stress_record_count": 80
+  },
+  "original_validator": {
+    "harness_sha": "1de0e576747ac3cb4274bd4f6b82baaf51bd136b",
+    "script": "/workspace/scratch/6b0d19057e9a/publication2739/repo/tools/v2739/pinned/1de0e576747ac3cb4274bd4f6b82baaf51bd136b/wan/report_four_client_v2.py",
+    "script_local_sha256": "e9aaec59f2666182c67dc49ddd40046822c2b270f444b6cb90d6a923d37a2e77",
+    "exit_code": 0,
+    "stdout_tail": " 282.204 |\n| FFFTP | download | 5/5 | 206.898 | 206.869 | 207.044 |\n| WinSCP | upload | 5/5 | 342.436 | 342.024 | 342.877 |\n| WinSCP | download | 5/5 | 255.788 | 255.744 | 255.879 |\n| FileZilla | upload | 5/5 | 114.280 | 114.258 | 114.435 |\n| FileZilla | download | 5/5 | 74.601 | 74.553 | 74.663 |\n\n## Preflight / 事前検証\n\n- FTPDX upload: verified_gui; \n- FFFTP upload: verified_gui; \n- WinSCP upload: verified_gui; \n- FileZilla upload: verified_gui; \n- FTPDX download: verified_gui; \n- FFFTP download: verified_gui; \n- WinSCP download: verified_gui; \n- FileZilla download: verified_gui; \n\n## Environment and source provenance / 測定環境・ソース証跡\n\nOS: Windows-2022Server-10.0.20348-SP0\n\nRun: 52739034188\n\nHarness commit: fca33ae6dedc31edfbb6a0670c2ef5f6550c239e\n\nMode: fresh profiles; foreground native GUI; isolated FTP and binary\n\nThe measured interval includes native GUI initiation and confirmation, when present, through observed completion. Connection and initial selection are outside timing. No Internet-speed or universal ranking claim.\n\n**binaries.sha256.txt**\n\n    Algorithm : SHA256\n    Hash      : 47C975B2680F4CCB05842E1C9240FF7739030F5649B08172A5D7A3959F6B096D\n    Path      : D:\\a\\ftpdx-benchmark\\ftpdx-benchmark\\upstream\\bin\\Release\\net10.0-windows\\FTPDX.exe\n    \n    Algorithm : SHA256\n    Hash      : 66B00BC1205B5834EE91A2205E6DC0D3D205C1D87A3E0C20B2E3FB4CE2A44E96\n    Path      : D:\\a\\ftpdx-benchmark\\ftpdx-benchmark\\upstream-ffftp\\Release\\x64\\ffftp.exe\n\n**ffftp-compiler-mode.txt**\n\n    /permissive (FFFTP compatibility retry)\n\n**ffftp-source.txt**\n\n    c0347d1d6cdeccc4a58d7b0600488a456bacb4d3\n\n**ftpdx-source.txt**\n\n    43c182fe44fffebac7fc58a02e90d1da929a6b45\n\n**harness-correction-source.txt**\n\n    fca33ae6dedc31edfbb6a0670c2ef5f6550c239e\n\n**harness-source.txt**\n\n    1de0e576747ac3cb4274bd4f6b82baaf51bd136b\n\n\nSetup or automation failures are not product performance failures. All attempts are retained. See summary.json, results.json, source/build evidence and per-run manifests.\n",
+    "stderr_tail": "",
+    "executed_on_temporary_copy": true,
+    "eligibility": {
+      "eligible": true,
+      "preflight_attempts": 8,
+      "scored_attempts": 40
+    }
+  },
+  "group_summary": [
+    {
+      "client": "FTPDX",
+      "direction": "upload",
+      "attempts": 5,
+      "verified": 5,
+      "success_rate": 1.0,
+      "median_seconds": 75.94667989999971,
+      "min_seconds": 75.51348189999953,
+      "max_seconds": 76.25123809999968,
+      "median_gui_minus_data_ready_seconds": 2.6814125999999305
+    },
+    {
+      "client": "FTPDX",
+      "direction": "download",
+      "attempts": 5,
+      "verified": 5,
+      "success_rate": 1.0,
+      "median_seconds": 44.001088800000616,
+      "min_seconds": 43.838085199999114,
+      "max_seconds": 44.120134800001324,
+      "median_gui_minus_data_ready_seconds": 1.7699474000000919
+    },
+    {
+      "client": "FFFTP",
+      "direction": "upload",
+      "attempts": 5,
+      "verified": 5,
+      "success_rate": 1.0,
+      "median_seconds": 281.95770429999993,
+      "min_seconds": 281.8411106000003,
+      "max_seconds": 282.20388600000024,
+      "median_gui_minus_data_ready_seconds": 0.15328469999985828
+    },
+    {
+      "client": "FFFTP",
+      "direction": "download",
+      "attempts": 5,
+      "verified": 5,
+      "success_rate": 1.0,
+      "median_seconds": 206.8982476000001,
+      "min_seconds": 206.86878889999934,
+      "max_seconds": 207.04408390000026,
+      "median_gui_minus_data_ready_seconds": 0.0011258000004090718
+    },
+    {
+      "client": "WinSCP",
+      "direction": "upload",
+      "attempts": 5,
+      "verified": 5,
+      "success_rate": 1.0,
+      "median_seconds": 342.4356336999999,
+      "min_seconds": 342.0238962999997,
+      "max_seconds": 342.87694439999996,
+      "median_gui_minus_data_ready_seconds": 1.5172617999996874
+    },
+    {
+      "client": "WinSCP",
+      "direction": "download",
+      "attempts": 5,
+      "verified": 5,
+      "success_rate": 1.0,
+      "median_seconds": 255.78839200000039,
+      "min_seconds": 255.74353260000134,
+      "max_seconds": 255.87920140000097,
+      "median_gui_minus_data_ready_seconds": 1.266242499999862
+    },
+    {
+      "client": "FileZilla",
+      "direction": "upload",
+      "attempts": 5,
+      "verified": 5,
+      "success_rate": 1.0,
+      "median_seconds": 114.28011679999963,
+      "min_seconds": 114.25845490000029,
+      "max_seconds": 114.43487920000007,
+      "median_gui_minus_data_ready_seconds": 0.5255565999996179
+    },
+    {
+      "client": "FileZilla",
+      "direction": "download",
+      "attempts": 5,
+      "verified": 5,
+      "success_rate": 1.0,
+      "median_seconds": 74.60061690000111,
+      "min_seconds": 74.5525104999997,
+      "max_seconds": 74.66261230000055,
+      "median_gui_minus_data_ready_seconds": 0.5154825999998138
+    }
+  ],
+  "artifact": {
+    "file": "publication2739/artifacts/v2739-gui-corrected-wan100-evidence.zip",
+    "bytes": 9591772,
+    "sha256": "987bdcf0f26378ca1e9d8595b0c22c2e8d7e8c01ee84eb604b2370cf175583d3",
+    "zip_entries": 395,
+    "api_digest_was_supplied": true
+  },
+  "qualification_passed": true,
+  "ranking_eligible": true,
+  "checks": [
+    {
+      "name": "workflow_run",
+      "passed": true
+    },
+    {
+      "name": "workflow_sha",
+      "passed": true
+    },
+    {
+      "name": "network_identity",
+      "passed": true
+    },
+    {
+      "name": "poll_period",
+      "passed": true
+    },
+    {
+      "name": "source:ftpdx-source.txt",
+      "passed": true,
+      "detail": {
+        "expected": "43c182fe44fffebac7fc58a02e90d1da929a6b45",
+        "observed": "43c182fe44fffebac7fc58a02e90d1da929a6b45"
+      }
+    },
+    {
+      "name": "source:ffftp-source.txt",
+      "passed": true,
+      "detail": {
+        "expected": "c0347d1d6cdeccc4a58d7b0600488a456bacb4d3",
+        "observed": "c0347d1d6cdeccc4a58d7b0600488a456bacb4d3"
+      }
+    },
+    {
+      "name": "source:harness-source.txt",
+      "passed": true,
+      "detail": {
+        "expected": "1de0e576747ac3cb4274bd4f6b82baaf51bd136b",
+        "observed": "1de0e576747ac3cb4274bd4f6b82baaf51bd136b"
+      }
+    },
+    {
+      "name": "distribution_record_identity",
+      "passed": true
+    },
+    {
+      "name": "distribution:WinSCP",
+      "passed": true
+    },
+    {
+      "name": "distribution:FileZilla",
+      "passed": true
+    },
+    {
+      "name": "source_built_executable_digest_records",
+      "passed": true
+    },
+    {
+      "name": "environment_or_build_file:ftpdx-build.log",
+      "passed": true
+    },
+    {
+      "name": "environment_or_build_file:ffftp-build.log",
+      "passed": true
+    },
+    {
+      "name": "environment_or_build_file:dotnet-info.txt",
+      "passed": true
+    },
+    {
+      "name": "environment_or_build_file:cpu.json",
+      "passed": true
+    },
+    {
+      "name": "environment_or_build_file:memory.json",
+      "passed": true
+    },
+    {
+      "name": "source:harness-correction-source.txt",
+      "passed": true,
+      "detail": {
+        "expected": "fca33ae6dedc31edfbb6a0670c2ef5f6550c239e",
+        "observed": "fca33ae6dedc31edfbb6a0670c2ef5f6550c239e"
+      }
+    },
+    {
+      "name": "correction_contract_identity",
+      "passed": true
+    },
+    {
+      "name": "correction_exact_file_scope",
+      "passed": true
+    },
+    {
+      "name": "correction_base:gui/windows_measure.py",
+      "passed": true
+    },
+    {
+      "name": "corrected_harness_bytes:gui/windows_measure.py",
+      "passed": true
+    },
+    {
+      "name": "harness_diff_exact_scope",
+      "passed": true
+    },
+    {
+      "name": "expected_manifest_matches_independent_dataset_A",
+      "passed": true,
+      "detail": {
+        "expected_files": 525,
+        "expected_bytes": 18000000,
+        "expected_nonempty_directories": 83
+      }
+    },
+    {
+      "name": "48_trial_count",
+      "passed": true
+    },
+    {
+      "name": "exact_unique_trial_ids",
+      "passed": true
+    },
+    {
+      "name": "trial_identity:preflight-upload-0-FTPDX",
+      "passed": true
+    },
+    {
+      "name": "raw_aggregate_equality:preflight-upload-0-FTPDX",
+      "passed": true
+    },
+    {
+      "name": "full_manifest:preflight-upload-0-FTPDX",
+      "passed": true
+    },
+    {
+      "name": "timing:preflight-upload-0-FTPDX",
+      "passed": true
+    },
+    {
+      "name": "terminal_status:preflight-upload-0-FTPDX",
+      "passed": true
+    },
+    {
+      "name": "server_log_present:preflight-upload-0-FTPDX",
+      "passed": true
+    },
+    {
+      "name": "screenshot_record_present:preflight-upload-0-FTPDX",
+      "passed": true
+    },
+    {
+      "name": "trial_identity:preflight-upload-0-FFFTP",
+      "passed": true
+    },
+    {
+      "name": "raw_aggregate_equality:preflight-upload-0-FFFTP",
+      "passed": true
+    },
+    {
+      "name": "full_manifest:preflight-upload-0-FFFTP",
+      "passed": true
+    },
+    {
+      "name": "timing:preflight-upload-0-FFFTP",
+      "passed": true
+    },
+    {
+      "name": "terminal_status:preflight-upload-0-FFFTP",
+      "passed": true
+    },
+    {
+      "name": "server_log_present:preflight-upload-0-FFFTP",
+      "passed": true
+    },
+    {
+      "name": "screenshot_record_present:preflight-upload-0-FFFTP",
+      "passed": true
+    },
+    {
+      "name": "trial_identity:preflight-upload-0-WinSCP",
+      "passed": true
+    },
+    {
+      "name": "raw_aggregate_equality:preflight-upload-0-WinSCP",
+      "passed": true
+    },
+    {
+      "name": "full_manifest:preflight-upload-0-WinSCP",
+      "passed": true
+    },
+    {
+      "name": "timing:preflight-upload-0-WinSCP",
+      "passed": true
+    },
+    {
+      "name": "terminal_status:preflight-upload-0-WinSCP",
+      "passed": true
+    },
+    {
+      "name": "server_log_present:preflight-upload-0-WinSCP",
+      "passed": true
+    },
+    {
+      "name": "screenshot_record_present:preflight-upload-0-WinSCP",
+      "passed": true
+    },
+    {
+      "name": "trial_identity:preflight-upload-0-FileZilla",
+      "passed": true
+    },
+    {
+      "name": "raw_aggregate_equality:preflight-upload-0-FileZilla",
+      "passed": true
+    },
+    {
+      "name": "full_manifest:preflight-upload-0-FileZilla",
+      "passed": true
+    },
+    {
+      "name": "timing:preflight-upload-0-FileZilla",
+      "passed": true
+    },
+    {
+      "name": "terminal_status:preflight-upload-0-FileZilla",
+      "passed": true
+    },
+    {
+      "name": "filezilla_selection:preflight-upload-0-FileZilla",
+      "passed": true
+    },
+    {
+      "name": "server_log_present:preflight-upload-0-FileZilla",
+      "passed": true
+    },
+    {
+      "name": "screenshot_record_present:preflight-upload-0-FileZilla",
+      "passed": true
+    },
+    {
+      "name": "trial_identity:preflight-download-0-FTPDX",
+      "passed": true
+    },
+    {
+      "name": "raw_aggregate_equality:preflight-download-0-FTPDX",
+      "passed": true
+    },
+    {
+      "name": "full_manifest:preflight-download-0-FTPDX",
+      "passed": true
+    },
+    {
+      "name": "timing:preflight-download-0-FTPDX",
+      "passed": true
+    },
+    {
+      "name": "terminal_status:preflight-download-0-FTPDX",
+      "passed": true
+    },
+    {
+      "name": "server_log_present:preflight-download-0-FTPDX",
+      "passed": true
+    },
+    {
+      "name": "screenshot_record_present:preflight-download-0-FTPDX",
+      "passed": true
+    },
+    {
+      "name": "trial_identity:preflight-download-0-FFFTP",
+      "passed": true
+    },
+    {
+      "name": "raw_aggregate_equality:preflight-download-0-FFFTP",
+      "passed": true
+    },
+    {
+      "name": "full_manifest:preflight-download-0-FFFTP",
+      "passed": true
+    },
+    {
+      "name": "timing:preflight-download-0-FFFTP",
+      "passed": true
+    },
+    {
+      "name": "terminal_status:preflight-download-0-FFFTP",
+      "passed": true
+    },
+    {
+      "name": "server_log_present:preflight-download-0-FFFTP",
+      "passed": true
+    },
+    {
+      "name": "screenshot_record_present:preflight-download-0-FFFTP",
+      "passed": true
+    },
+    {
+      "name": "trial_identity:preflight-download-0-WinSCP",
+      "passed": true
+    },
+    {
+      "name": "raw_aggregate_equality:preflight-download-0-WinSCP",
+      "passed": true
+    },
+    {
+      "name": "full_manifest:preflight-download-0-WinSCP",
+      "passed": true
+    },
+    {
+      "name": "timing:preflight-download-0-WinSCP",
+      "passed": true
+    },
+    {
+      "name": "terminal_status:preflight-download-0-WinSCP",
+      "passed": true
+    },
+    {
+      "name": "server_log_present:preflight-download-0-WinSCP",
+      "passed": true
+    },
+    {
+      "name": "screenshot_record_present:preflight-download-0-WinSCP",
+      "passed": true
+    },
+    {
+      "name": "trial_identity:preflight-download-0-FileZilla",
+      "passed": true
+    },
+    {
+      "name": "raw_aggregate_equality:preflight-download-0-FileZilla",
+      "passed": true
+    },
+    {
+      "name": "full_manifest:preflight-download-0-FileZilla",
+      "passed": true
+    },
+    {
+      "name": "timing:preflight-download-0-FileZilla",
+      "passed": true
+    },
+    {
+      "name": "terminal_status:preflight-download-0-FileZilla",
+      "passed": true
+    },
+    {
+      "name": "filezilla_selection:preflight-download-0-FileZilla",
+      "passed": true
+    },
+    {
+      "name": "server_log_present:preflight-download-0-FileZilla",
+      "passed": true
+    },
+    {
+      "name": "screenshot_record_present:preflight-download-0-FileZilla",
+      "passed": true
+    },
+    {
+      "name": "trial_identity:score-upload-1-FTPDX",
+      "passed": true
+    },
+    {
+      "name": "raw_aggregate_equality:score-upload-1-FTPDX",
+      "passed": true
+    },
+    {
+      "name": "full_manifest:score-upload-1-FTPDX",
+      "passed": true
+    },
+    {
+      "name": "timing:score-upload-1-FTPDX",
+      "passed": true
+    },
+    {
+      "name": "terminal_status:score-upload-1-FTPDX",
+      "passed": true
+    },
+    {
+      "name": "server_log_present:score-upload-1-FTPDX",
+      "passed": true
+    },
+    {
+      "name": "screenshot_record_present:score-upload-1-FTPDX",
+      "passed": true
+    },
+    {
+      "name": "trial_identity:score-upload-1-FFFTP",
+      "passed": true
+    },
+    {
+      "name": "raw_aggregate_equality:score-upload-1-FFFTP",
+      "passed": true
+    },
+    {
+      "name": "full_manifest:score-upload-1-FFFTP",
+      "passed": true
+    },
+    {
+      "name": "timing:score-upload-1-FFFTP",
+      "passed": true
+    },
+    {
+      "name": "terminal_status:score-upload-1-FFFTP",
+      "passed": true
+    },
+    {
+      "name": "server_log_present:score-upload-1-FFFTP",
+      "passed": true
+    },
+    {
+      "name": "screenshot_record_present:score-upload-1-FFFTP",
+      "passed": true
+    },
+    {
+      "name": "trial_identity:score-upload-1-WinSCP",
+      "passed": true
+    },
+    {
+      "name": "raw_aggregate_equality:score-upload-1-WinSCP",
+      "passed": true
+    },
+    {
+      "name": "full_manifest:score-upload-1-WinSCP",
+      "passed": true
+    },
+    {
+      "name": "timing:score-upload-1-WinSCP",
+      "passed": true
+    },
+    {
+      "name": "terminal_status:score-upload-1-WinSCP",
+      "passed": true
+    },
+    {
+      "name": "server_log_present:score-upload-1-WinSCP",
+      "passed": true
+    },
+    {
+      "name": "screenshot_record_present:score-upload-1-WinSCP",
+      "passed": true
+    },
+    {
+      "name": "trial_identity:score-upload-1-FileZilla",
+      "passed": true
+    },
+    {
+      "name": "raw_aggregate_equality:score-upload-1-FileZilla",
+      "passed": true
+    },
+    {
+      "name": "full_manifest:score-upload-1-FileZilla",
+      "passed": true
+    },
+    {
+      "name": "timing:score-upload-1-FileZilla",
+      "passed": true
+    },
+    {
+      "name": "terminal_status:score-upload-1-FileZilla",
+      "passed": true
+    },
+    {
+      "name": "filezilla_selection:score-upload-1-FileZilla",
+      "passed": true
+    },
+    {
+      "name": "server_log_present:score-upload-1-FileZilla",
+      "passed": true
+    },
+    {
+      "name": "screenshot_record_present:score-upload-1-FileZilla",
+      "passed": true
+    },
+    {
+      "name": "trial_identity:score-upload-2-FTPDX",
+      "passed": true
+    },
+    {
+      "name": "raw_aggregate_equality:score-upload-2-FTPDX",
+      "passed": true
+    },
+    {
+      "name": "full_manifest:score-upload-2-FTPDX",
+      "passed": true
+    },
+    {
+      "name": "timing:score-upload-2-FTPDX",
+      "passed": true
+    },
+    {
+      "name": "terminal_status:score-upload-2-FTPDX",
+      "passed": true
+    },
+    {
+      "name": "server_log_present:score-upload-2-FTPDX",
+      "passed": true
+    },
+    {
+      "name": "screenshot_record_present:score-upload-2-FTPDX",
+      "passed": true
+    },
+    {
+      "name": "trial_identity:score-upload-2-FileZilla",
+      "passed": true
+    },
+    {
+      "name": "raw_aggregate_equality:score-upload-2-FileZilla",
+      "passed": true
+    },
+    {
+      "name": "full_manifest:score-upload-2-FileZilla",
+      "passed": true
+    },
+    {
+      "name": "timing:score-upload-2-FileZilla",
+      "passed": true
+    },
+    {
+      "name": "terminal_status:score-upload-2-FileZilla",
+      "passed": true
+    },
+    {
+      "name": "filezilla_selection:score-upload-2-FileZilla",
+      "passed": true
+    },
+    {
+      "name": "server_log_present:score-upload-2-FileZilla",
+      "passed": true
+    },
+    {
+      "name": "screenshot_record_present:score-upload-2-FileZilla",
+      "passed": true
+    },
+    {
+      "name": "trial_identity:score-upload-2-WinSCP",
+      "passed": true
+    },
+    {
+      "name": "raw_aggregate_equality:score-upload-2-WinSCP",
+      "passed": true
+    },
+    {
+      "name": "full_manifest:score-upload-2-WinSCP",
+      "passed": true
+    },
+    {
+      "name": "timing:score-upload-2-WinSCP",
+      "passed": true
+    },
+    {
+      "name": "terminal_status:score-upload-2-WinSCP",
+      "passed": true
+    },
+    {
+      "name": "server_log_present:score-upload-2-WinSCP",
+      "passed": true
+    },
+    {
+      "name": "screenshot_record_present:score-upload-2-WinSCP",
+      "passed": true
+    },
+    {
+      "name": "trial_identity:score-upload-2-FFFTP",
+      "passed": true
+    },
+    {
+      "name": "raw_aggregate_equality:score-upload-2-FFFTP",
+      "passed": true
+    },
+    {
+      "name": "full_manifest:score-upload-2-FFFTP",
+      "passed": true
+    },
+    {
+      "name": "timing:score-upload-2-FFFTP",
+      "passed": true
+    },
+    {
+      "name": "terminal_status:score-upload-2-FFFTP",
+      "passed": true
+    },
+    {
+      "name": "server_log_present:score-upload-2-FFFTP",
+      "passed": true
+    },
+    {
+      "name": "screenshot_record_present:score-upload-2-FFFTP",
+      "passed": true
+    },
+    {
+      "name": "trial_identity:score-upload-3-WinSCP",
+      "passed": true
+    },
+    {
+      "name": "raw_aggregate_equality:score-upload-3-WinSCP",
+      "passed": true
+    },
+    {
+      "name": "full_manifest:score-upload-3-WinSCP",
+      "passed": true
+    },
+    {
+      "name": "timing:score-upload-3-WinSCP",
+      "passed": true
+    },
+    {
+      "name": "terminal_status:score-upload-3-WinSCP",
+      "passed": true
+    },
+    {
+      "name": "server_log_present:score-upload-3-WinSCP",
+      "passed": true
+    },
+    {
+      "name": "screenshot_record_present:score-upload-3-WinSCP",
+      "passed": true
+    },
+    {
+      "name": "trial_identity:score-upload-3-FileZilla",
+      "passed": true
+    },
+    {
+      "name": "raw_aggregate_equality:score-upload-3-FileZilla",
+      "passed": true
+    },
+    {
+      "name": "full_manifest:score-upload-3-FileZilla",
+      "passed": true
+    },
+    {
+      "name": "timing:score-upload-3-FileZilla",
+      "passed": true
+    },
+    {
+      "name": "terminal_status:score-upload-3-FileZilla",
+      "passed": true
+    },
+    {
+      "name": "filezilla_selection:score-upload-3-FileZilla",
+      "passed": true
+    },
+    {
+      "name": "server_log_present:score-upload-3-FileZilla",
+      "passed": true
+    },
+    {
+      "name": "screenshot_record_present:score-upload-3-FileZilla",
+      "passed": true
+    },
+    {
+      "name": "trial_identity:score-upload-3-FTPDX",
+      "passed": true
+    },
+    {
+      "name": "raw_aggregate_equality:score-upload-3-FTPDX",
+      "passed": true
+    },
+    {
+      "name": "full_manifest:score-upload-3-FTPDX",
+      "passed": true
+    },
+    {
+      "name": "timing:score-upload-3-FTPDX",
+      "passed": true
+    },
+    {
+      "name": "terminal_status:score-upload-3-FTPDX",
+      "passed": true
+    },
+    {
+      "name": "server_log_present:score-upload-3-FTPDX",
+      "passed": true
+    },
+    {
+      "name": "screenshot_record_present:score-upload-3-FTPDX",
+      "passed": true
+    },
+    {
+      "name": "trial_identity:score-upload-3-FFFTP",
+      "passed": true
+    },
+    {
+      "name": "raw_aggregate_equality:score-upload-3-FFFTP",
+      "passed": true
+    },
+    {
+      "name": "full_manifest:score-upload-3-FFFTP",
+      "passed": true
+    },
+    {
+      "name": "timing:score-upload-3-FFFTP",
+      "passed": true
+    },
+    {
+      "name": "terminal_status:score-upload-3-FFFTP",
+      "passed": true
+    },
+    {
+      "name": "server_log_present:score-upload-3-FFFTP",
+      "passed": true
+    },
+    {
+      "name": "screenshot_record_present:score-upload-3-FFFTP",
+      "passed": true
+    },
+    {
+      "name": "trial_identity:score-upload-4-WinSCP",
+      "passed": true
+    },
+    {
+      "name": "raw_aggregate_equality:score-upload-4-WinSCP",
+      "passed": true
+    },
+    {
+      "name": "full_manifest:score-upload-4-WinSCP",
+      "passed": true
+    },
+    {
+      "name": "timing:score-upload-4-WinSCP",
+      "passed": true
+    },
+    {
+      "name": "terminal_status:score-upload-4-WinSCP",
+      "passed": true
+    },
+    {
+      "name": "server_log_present:score-upload-4-WinSCP",
+      "passed": true
+    },
+    {
+      "name": "screenshot_record_present:score-upload-4-WinSCP",
+      "passed": true
+    },
+    {
+      "name": "trial_identity:score-upload-4-FFFTP",
+      "passed": true
+    },
+    {
+      "name": "raw_aggregate_equality:score-upload-4-FFFTP",
+      "passed": true
+    },
+    {
+      "name": "full_manifest:score-upload-4-FFFTP",
+      "passed": true
+    },
+    {
+      "name": "timing:score-upload-4-FFFTP",
+      "passed": true
+    },
+    {
+      "name": "terminal_status:score-upload-4-FFFTP",
+      "passed": true
+    },
+    {
+      "name": "server_log_present:score-upload-4-FFFTP",
+      "passed": true
+    },
+    {
+      "name": "screenshot_record_present:score-upload-4-FFFTP",
+      "passed": true
+    },
+    {
+      "name": "trial_identity:score-upload-4-FTPDX",
+      "passed": true
+    },
+    {
+      "name": "raw_aggregate_equality:score-upload-4-FTPDX",
+      "passed": true
+    },
+    {
+      "name": "full_manifest:score-upload-4-FTPDX",
+      "passed": true
+    },
+    {
+      "name": "timing:score-upload-4-FTPDX",
+      "passed": true
+    },
+    {
+      "name": "terminal_status:score-upload-4-FTPDX",
+      "passed": true
+    },
+    {
+      "name": "server_log_present:score-upload-4-FTPDX",
+      "passed": true
+    },
+    {
+      "name": "screenshot_record_present:score-upload-4-FTPDX",
+      "passed": true
+    },
+    {
+      "name": "trial_identity:score-upload-4-FileZilla",
+      "passed": true
+    },
+    {
+      "name": "raw_aggregate_equality:score-upload-4-FileZilla",
+      "passed": true
+    },
+    {
+      "name": "full_manifest:score-upload-4-FileZilla",
+      "passed": true
+    },
+    {
+      "name": "timing:score-upload-4-FileZilla",
+      "passed": true
+    },
+    {
+      "name": "terminal_status:score-upload-4-FileZilla",
+      "passed": true
+    },
+    {
+      "name": "filezilla_selection:score-upload-4-FileZilla",
+      "passed": true
+    },
+    {
+      "name": "server_log_present:score-upload-4-FileZilla",
+      "passed": true
+    },
+    {
+      "name": "screenshot_record_present:score-upload-4-FileZilla",
+      "passed": true
+    },
+    {
+      "name": "trial_identity:score-upload-5-FTPDX",
+      "passed": true
+    },
+    {
+      "name": "raw_aggregate_equality:score-upload-5-FTPDX",
+      "passed": true
+    },
+    {
+      "name": "full_manifest:score-upload-5-FTPDX",
+      "passed": true
+    },
+    {
+      "name": "timing:score-upload-5-FTPDX",
+      "passed": true
+    },
+    {
+      "name": "terminal_status:score-upload-5-FTPDX",
+      "passed": true
+    },
+    {
+      "name": "server_log_present:score-upload-5-FTPDX",
+      "passed": true
+    },
+    {
+      "name": "screenshot_record_present:score-upload-5-FTPDX",
+      "passed": true
+    },
+    {
+      "name": "trial_identity:score-upload-5-FFFTP",
+      "passed": true
+    },
+    {
+      "name": "raw_aggregate_equality:score-upload-5-FFFTP",
+      "passed": true
+    },
+    {
+      "name": "full_manifest:score-upload-5-FFFTP",
+      "passed": true
+    },
+    {
+      "name": "timing:score-upload-5-FFFTP",
+      "passed": true
+    },
+    {
+      "name": "terminal_status:score-upload-5-FFFTP",
+      "passed": true
+    },
+    {
+      "name": "server_log_present:score-upload-5-FFFTP",
+      "passed": true
+    },
+    {
+      "name": "screenshot_record_present:score-upload-5-FFFTP",
+      "passed": true
+    },
+    {
+      "name": "trial_identity:score-upload-5-WinSCP",
+      "passed": true
+    },
+    {
+      "name": "raw_aggregate_equality:score-upload-5-WinSCP",
+      "passed": true
+    },
+    {
+      "name": "full_manifest:score-upload-5-WinSCP",
+      "passed": true
+    },
+    {
+      "name": "timing:score-upload-5-WinSCP",
+      "passed": true
+    },
+    {
+      "name": "terminal_status:score-upload-5-WinSCP",
+      "passed": true
+    },
+    {
+      "name": "server_log_present:score-upload-5-WinSCP",
+      "passed": true
+    },
+    {
+      "name": "screenshot_record_present:score-upload-5-WinSCP",
+      "passed": true
+    },
+    {
+      "name": "trial_identity:score-upload-5-FileZilla",
+      "passed": true
+    },
+    {
+      "name": "raw_aggregate_equality:score-upload-5-FileZilla",
+      "passed": true
+    },
+    {
+      "name": "full_manifest:score-upload-5-FileZilla",
+      "passed": true
+    },
+    {
+      "name": "timing:score-upload-5-FileZilla",
+      "passed": true
+    },
+    {
+      "name": "terminal_status:score-upload-5-FileZilla",
+      "passed": true
+    },
+    {
+      "name": "filezilla_selection:score-upload-5-FileZilla",
+      "passed": true
+    },
+    {
+      "name": "server_log_present:score-upload-5-FileZilla",
+      "passed": true
+    },
+    {
+      "name": "screenshot_record_present:score-upload-5-FileZilla",
+      "passed": true
+    },
+    {
+      "name": "trial_identity:score-download-1-FTPDX",
+      "passed": true
+    },
+    {
+      "name": "raw_aggregate_equality:score-download-1-FTPDX",
+      "passed": true
+    },
+    {
+      "name": "full_manifest:score-download-1-FTPDX",
+      "passed": true
+    },
+    {
+      "name": "timing:score-download-1-FTPDX",
+      "passed": true
+    },
+    {
+      "name": "terminal_status:score-download-1-FTPDX",
+      "passed": true
+    },
+    {
+      "name": "server_log_present:score-download-1-FTPDX",
+      "passed": true
+    },
+    {
+      "name": "screenshot_record_present:score-download-1-FTPDX",
+      "passed": true
+    },
+    {
+      "name": "trial_identity:score-download-1-FFFTP",
+      "passed": true
+    },
+    {
+      "name": "raw_aggregate_equality:score-download-1-FFFTP",
+      "passed": true
+    },
+    {
+      "name": "full_manifest:score-download-1-FFFTP",
+      "passed": true
+    },
+    {
+      "name": "timing:score-download-1-FFFTP",
+      "passed": true
+    },
+    {
+      "name": "terminal_status:score-download-1-FFFTP",
+      "passed": true
+    },
+    {
+      "name": "server_log_present:score-download-1-FFFTP",
+      "passed": true
+    },
+    {
+      "name": "screenshot_record_present:score-download-1-FFFTP",
+      "passed": true
+    },
+    {
+      "name": "trial_identity:score-download-1-WinSCP",
+      "passed": true
+    },
+    {
+      "name": "raw_aggregate_equality:score-download-1-WinSCP",
+      "passed": true
+    },
+    {
+      "name": "full_manifest:score-download-1-WinSCP",
+      "passed": true
+    },
+    {
+      "name": "timing:score-download-1-WinSCP",
+      "passed": true
+    },
+    {
+      "name": "terminal_status:score-download-1-WinSCP",
+      "passed": true
+    },
+    {
+      "name": "server_log_present:score-download-1-WinSCP",
+      "passed": true
+    },
+    {
+      "name": "screenshot_record_present:score-download-1-WinSCP",
+      "passed": true
+    },
+    {
+      "name": "trial_identity:score-download-1-FileZilla",
+      "passed": true
+    },
+    {
+      "name": "raw_aggregate_equality:score-download-1-FileZilla",
+      "passed": true
+    },
+    {
+      "name": "full_manifest:score-download-1-FileZilla",
+      "passed": true
+    },
+    {
+      "name": "timing:score-download-1-FileZilla",
+      "passed": true
+    },
+    {
+      "name": "terminal_status:score-download-1-FileZilla",
+      "passed": true
+    },
+    {
+      "name": "filezilla_selection:score-download-1-FileZilla",
+      "passed": true
+    },
+    {
+      "name": "server_log_present:score-download-1-FileZilla",
+      "passed": true
+    },
+    {
+      "name": "screenshot_record_present:score-download-1-FileZilla",
+      "passed": true
+    },
+    {
+      "name": "trial_identity:score-download-2-FTPDX",
+      "passed": true
+    },
+    {
+      "name": "raw_aggregate_equality:score-download-2-FTPDX",
+      "passed": true
+    },
+    {
+      "name": "full_manifest:score-download-2-FTPDX",
+      "passed": true
+    },
+    {
+      "name": "timing:score-download-2-FTPDX",
+      "passed": true
+    },
+    {
+      "name": "terminal_status:score-download-2-FTPDX",
+      "passed": true
+    },
+    {
+      "name": "server_log_present:score-download-2-FTPDX",
+      "passed": true
+    },
+    {
+      "name": "screenshot_record_present:score-download-2-FTPDX",
+      "passed": true
+    },
+    {
+      "name": "trial_identity:score-download-2-FileZilla",
+      "passed": true
+    },
+    {
+      "name": "raw_aggregate_equality:score-download-2-FileZilla",
+      "passed": true
+    },
+    {
+      "name": "full_manifest:score-download-2-FileZilla",
+      "passed": true
+    },
+    {
+      "name": "timing:score-download-2-FileZilla",
+      "passed": true
+    },
+    {
+      "name": "terminal_status:score-download-2-FileZilla",
+      "passed": true
+    },
+    {
+      "name": "filezilla_selection:score-download-2-FileZilla",
+      "passed": true
+    },
+    {
+      "name": "server_log_present:score-download-2-FileZilla",
+      "passed": true
+    },
+    {
+      "name": "screenshot_record_present:score-download-2-FileZilla",
+      "passed": true
+    },
+    {
+      "name": "trial_identity:score-download-2-WinSCP",
+      "passed": true
+    },
+    {
+      "name": "raw_aggregate_equality:score-download-2-WinSCP",
+      "passed": true
+    },
+    {
+      "name": "full_manifest:score-download-2-WinSCP",
+      "passed": true
+    },
+    {
+      "name": "timing:score-download-2-WinSCP",
+      "passed": true
+    },
+    {
+      "name": "terminal_status:score-download-2-WinSCP",
+      "passed": true
+    },
+    {
+      "name": "server_log_present:score-download-2-WinSCP",
+      "passed": true
+    },
+    {
+      "name": "screenshot_record_present:score-download-2-WinSCP",
+      "passed": true
+    },
+    {
+      "name": "trial_identity:score-download-2-FFFTP",
+      "passed": true
+    },
+    {
+      "name": "raw_aggregate_equality:score-download-2-FFFTP",
+      "passed": true
+    },
+    {
+      "name": "full_manifest:score-download-2-FFFTP",
+      "passed": true
+    },
+    {
+      "name": "timing:score-download-2-FFFTP",
+      "passed": true
+    },
+    {
+      "name": "terminal_status:score-download-2-FFFTP",
+      "passed": true
+    },
+    {
+      "name": "server_log_present:score-download-2-FFFTP",
+      "passed": true
+    },
+    {
+      "name": "screenshot_record_present:score-download-2-FFFTP",
+      "passed": true
+    },
+    {
+      "name": "trial_identity:score-download-3-WinSCP",
+      "passed": true
+    },
+    {
+      "name": "raw_aggregate_equality:score-download-3-WinSCP",
+      "passed": true
+    },
+    {
+      "name": "full_manifest:score-download-3-WinSCP",
+      "passed": true
+    },
+    {
+      "name": "timing:score-download-3-WinSCP",
+      "passed": true
+    },
+    {
+      "name": "terminal_status:score-download-3-WinSCP",
+      "passed": true
+    },
+    {
+      "name": "server_log_present:score-download-3-WinSCP",
+      "passed": true
+    },
+    {
+      "name": "screenshot_record_present:score-download-3-WinSCP",
+      "passed": true
+    },
+    {
+      "name": "trial_identity:score-download-3-FileZilla",
+      "passed": true
+    },
+    {
+      "name": "raw_aggregate_equality:score-download-3-FileZilla",
+      "passed": true
+    },
+    {
+      "name": "full_manifest:score-download-3-FileZilla",
+      "passed": true
+    },
+    {
+      "name": "timing:score-download-3-FileZilla",
+      "passed": true
+    },
+    {
+      "name": "terminal_status:score-download-3-FileZilla",
+      "passed": true
+    },
+    {
+      "name": "filezilla_selection:score-download-3-FileZilla",
+      "passed": true
+    },
+    {
+      "name": "server_log_present:score-download-3-FileZilla",
+      "passed": true
+    },
+    {
+      "name": "screenshot_record_present:score-download-3-FileZilla",
+      "passed": true
+    },
+    {
+      "name": "trial_identity:score-download-3-FTPDX",
+      "passed": true
+    },
+    {
+      "name": "raw_aggregate_equality:score-download-3-FTPDX",
+      "passed": true
+    },
+    {
+      "name": "full_manifest:score-download-3-FTPDX",
+      "passed": true
+    },
+    {
+      "name": "timing:score-download-3-FTPDX",
+      "passed": true
+    },
+    {
+      "name": "terminal_status:score-download-3-FTPDX",
+      "passed": true
+    },
+    {
+      "name": "server_log_present:score-download-3-FTPDX",
+      "passed": true
+    },
+    {
+      "name": "screenshot_record_present:score-download-3-FTPDX",
+      "passed": true
+    },
+    {
+      "name": "trial_identity:score-download-3-FFFTP",
+      "passed": true
+    },
+    {
+      "name": "raw_aggregate_equality:score-download-3-FFFTP",
+      "passed": true
+    },
+    {
+      "name": "full_manifest:score-download-3-FFFTP",
+      "passed": true
+    },
+    {
+      "name": "timing:score-download-3-FFFTP",
+      "passed": true
+    },
+    {
+      "name": "terminal_status:score-download-3-FFFTP",
+      "passed": true
+    },
+    {
+      "name": "server_log_present:score-download-3-FFFTP",
+      "passed": true
+    },
+    {
+      "name": "screenshot_record_present:score-download-3-FFFTP",
+      "passed": true
+    },
+    {
+      "name": "trial_identity:score-download-4-WinSCP",
+      "passed": true
+    },
+    {
+      "name": "raw_aggregate_equality:score-download-4-WinSCP",
+      "passed": true
+    },
+    {
+      "name": "full_manifest:score-download-4-WinSCP",
+      "passed": true
+    },
+    {
+      "name": "timing:score-download-4-WinSCP",
+      "passed": true
+    },
+    {
+      "name": "terminal_status:score-download-4-WinSCP",
+      "passed": true
+    },
+    {
+      "name": "server_log_present:score-download-4-WinSCP",
+      "passed": true
+    },
+    {
+      "name": "screenshot_record_present:score-download-4-WinSCP",
+      "passed": true
+    },
+    {
+      "name": "trial_identity:score-download-4-FFFTP",
+      "passed": true
+    },
+    {
+      "name": "raw_aggregate_equality:score-download-4-FFFTP",
+      "passed": true
+    },
+    {
+      "name": "full_manifest:score-download-4-FFFTP",
+      "passed": true
+    },
+    {
+      "name": "timing:score-download-4-FFFTP",
+      "passed": true
+    },
+    {
+      "name": "terminal_status:score-download-4-FFFTP",
+      "passed": true
+    },
+    {
+      "name": "server_log_present:score-download-4-FFFTP",
+      "passed": true
+    },
+    {
+      "name": "screenshot_record_present:score-download-4-FFFTP",
+      "passed": true
+    },
+    {
+      "name": "trial_identity:score-download-4-FTPDX",
+      "passed": true
+    },
+    {
+      "name": "raw_aggregate_equality:score-download-4-FTPDX",
+      "passed": true
+    },
+    {
+      "name": "full_manifest:score-download-4-FTPDX",
+      "passed": true
+    },
+    {
+      "name": "timing:score-download-4-FTPDX",
+      "passed": true
+    },
+    {
+      "name": "terminal_status:score-download-4-FTPDX",
+      "passed": true
+    },
+    {
+      "name": "server_log_present:score-download-4-FTPDX",
+      "passed": true
+    },
+    {
+      "name": "screenshot_record_present:score-download-4-FTPDX",
+      "passed": true
+    },
+    {
+      "name": "trial_identity:score-download-4-FileZilla",
+      "passed": true
+    },
+    {
+      "name": "raw_aggregate_equality:score-download-4-FileZilla",
+      "passed": true
+    },
+    {
+      "name": "full_manifest:score-download-4-FileZilla",
+      "passed": true
+    },
+    {
+      "name": "timing:score-download-4-FileZilla",
+      "passed": true
+    },
+    {
+      "name": "terminal_status:score-download-4-FileZilla",
+      "passed": true
+    },
+    {
+      "name": "filezilla_selection:score-download-4-FileZilla",
+      "passed": true
+    },
+    {
+      "name": "server_log_present:score-download-4-FileZilla",
+      "passed": true
+    },
+    {
+      "name": "screenshot_record_present:score-download-4-FileZilla",
+      "passed": true
+    },
+    {
+      "name": "trial_identity:score-download-5-FTPDX",
+      "passed": true
+    },
+    {
+      "name": "raw_aggregate_equality:score-download-5-FTPDX",
+      "passed": true
+    },
+    {
+      "name": "full_manifest:score-download-5-FTPDX",
+      "passed": true
+    },
+    {
+      "name": "timing:score-download-5-FTPDX",
+      "passed": true
+    },
+    {
+      "name": "terminal_status:score-download-5-FTPDX",
+      "passed": true
+    },
+    {
+      "name": "server_log_present:score-download-5-FTPDX",
+      "passed": true
+    },
+    {
+      "name": "screenshot_record_present:score-download-5-FTPDX",
+      "passed": true
+    },
+    {
+      "name": "trial_identity:score-download-5-FFFTP",
+      "passed": true
+    },
+    {
+      "name": "raw_aggregate_equality:score-download-5-FFFTP",
+      "passed": true
+    },
+    {
+      "name": "full_manifest:score-download-5-FFFTP",
+      "passed": true
+    },
+    {
+      "name": "timing:score-download-5-FFFTP",
+      "passed": true
+    },
+    {
+      "name": "terminal_status:score-download-5-FFFTP",
+      "passed": true
+    },
+    {
+      "name": "server_log_present:score-download-5-FFFTP",
+      "passed": true
+    },
+    {
+      "name": "screenshot_record_present:score-download-5-FFFTP",
+      "passed": true
+    },
+    {
+      "name": "trial_identity:score-download-5-WinSCP",
+      "passed": true
+    },
+    {
+      "name": "raw_aggregate_equality:score-download-5-WinSCP",
+      "passed": true
+    },
+    {
+      "name": "full_manifest:score-download-5-WinSCP",
+      "passed": true
+    },
+    {
+      "name": "timing:score-download-5-WinSCP",
+      "passed": true
+    },
+    {
+      "name": "terminal_status:score-download-5-WinSCP",
+      "passed": true
+    },
+    {
+      "name": "server_log_present:score-download-5-WinSCP",
+      "passed": true
+    },
+    {
+      "name": "screenshot_record_present:score-download-5-WinSCP",
+      "passed": true
+    },
+    {
+      "name": "trial_identity:score-download-5-FileZilla",
+      "passed": true
+    },
+    {
+      "name": "raw_aggregate_equality:score-download-5-FileZilla",
+      "passed": true
+    },
+    {
+      "name": "full_manifest:score-download-5-FileZilla",
+      "passed": true
+    },
+    {
+      "name": "timing:score-download-5-FileZilla",
+      "passed": true
+    },
+    {
+      "name": "terminal_status:score-download-5-FileZilla",
+      "passed": true
+    },
+    {
+      "name": "filezilla_selection:score-download-5-FileZilla",
+      "passed": true
+    },
+    {
+      "name": "server_log_present:score-download-5-FileZilla",
+      "passed": true
+    },
+    {
+      "name": "screenshot_record_present:score-download-5-FileZilla",
+      "passed": true
+    },
+    {
+      "name": "no_unaggregated_trial_results",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "calibration_identity:before",
+      "passed": true
+    },
+    {
+      "name": "calibration_ports:before",
+      "passed": true
+    },
+    {
+      "name": "calibration_raw_samples:before:40121",
+      "passed": true
+    },
+    {
+      "name": "calibration_raw_samples:before:41000",
+      "passed": true
+    },
+    {
+      "name": "calibration_raw_samples:before:41001",
+      "passed": true
+    },
+    {
+      "name": "calibration_raw_samples:before:41002",
+      "passed": true
+    },
+    {
+      "name": "calibration_raw_samples:before:41003",
+      "passed": true
+    },
+    {
+      "name": "calibration_raw_samples:before:41004",
+      "passed": true
+    },
+    {
+      "name": "calibration_raw_samples:before:41005",
+      "passed": true
+    },
+    {
+      "name": "calibration_raw_samples:before:41006",
+      "passed": true
+    },
+    {
+      "name": "calibration_raw_samples:before:41007",
+      "passed": true
+    },
+    {
+      "name": "calibration_raw_samples:before:41008",
+      "passed": true
+    },
+    {
+      "name": "calibration_raw_samples:before:41009",
+      "passed": true
+    },
+    {
+      "name": "calibration_raw_samples:before:41010",
+      "passed": true
+    },
+    {
+      "name": "calibration_raw_samples:before:41011",
+      "passed": true
+    },
+    {
+      "name": "calibration_raw_samples:before:41012",
+      "passed": true
+    },
+    {
+      "name": "calibration_raw_samples:before:41013",
+      "passed": true
+    },
+    {
+      "name": "calibration_raw_samples:before:41014",
+      "passed": true
+    },
+    {
+      "name": "calibration_raw_samples:before:41015",
+      "passed": true
+    },
+    {
+      "name": "calibration_raw_samples:before:41016",
+      "passed": true
+    },
+    {
+      "name": "calibration_raw_samples:before:41017",
+      "passed": true
+    },
+    {
+      "name": "calibration_raw_samples:before:41018",
+      "passed": true
+    },
+    {
+      "name": "calibration_raw_samples:before:41019",
+      "passed": true
+    },
+    {
+      "name": "calibration_raw_samples:before:41020",
+      "passed": true
+    },
+    {
+      "name": "calibration_raw_samples:before:41021",
+      "passed": true
+    },
+    {
+      "name": "calibration_raw_samples:before:41022",
+      "passed": true
+    },
+    {
+      "name": "calibration_raw_samples:before:41023",
+      "passed": true
+    },
+    {
+      "name": "calibration_raw_samples:before:41024",
+      "passed": true
+    },
+    {
+      "name": "calibration_raw_samples:before:41025",
+      "passed": true
+    },
+    {
+      "name": "calibration_raw_samples:before:41026",
+      "passed": true
+    },
+    {
+      "name": "calibration_raw_samples:before:41027",
+      "passed": true
+    },
+    {
+      "name": "calibration_raw_samples:before:41028",
+      "passed": true
+    },
+    {
+      "name": "calibration_raw_samples:before:41029",
+      "passed": true
+    },
+    {
+      "name": "calibration_raw_samples:before:41030",
+      "passed": true
+    },
+    {
+      "name": "calibration_raw_samples:before:41031",
+      "passed": true
+    },
+    {
+      "name": "calibration_raw_samples:before:41032",
+      "passed": true
+    },
+    {
+      "name": "calibration_raw_samples:before:41033",
+      "passed": true
+    },
+    {
+      "name": "calibration_raw_samples:before:41034",
+      "passed": true
+    },
+    {
+      "name": "calibration_raw_samples:before:41035",
+      "passed": true
+    },
+    {
+      "name": "calibration_raw_samples:before:41036",
+      "passed": true
+    },
+    {
+      "name": "calibration_raw_samples:before:41037",
+      "passed": true
+    },
+    {
+      "name": "calibration_raw_samples:before:41038",
+      "passed": true
+    },
+    {
+      "name": "calibration_raw_samples:before:41039",
+      "passed": true
+    },
+    {
+      "name": "calibration_raw_samples:before:41040",
+      "passed": true
+    },
+    {
+      "name": "calibration_raw_samples:before:41041",
+      "passed": true
+    },
+    {
+      "name": "calibration_raw_samples:before:41042",
+      "passed": true
+    },
+    {
+      "name": "calibration_raw_samples:before:41043",
+      "passed": true
+    },
+    {
+      "name": "calibration_raw_samples:before:41044",
+      "passed": true
+    },
+    {
+      "name": "calibration_raw_samples:before:41045",
+      "passed": true
+    },
+    {
+      "name": "calibration_raw_samples:before:41046",
+      "passed": true
+    },
+    {
+      "name": "calibration_raw_samples:before:41047",
+      "passed": true
+    },
+    {
+      "name": "calibration_raw_samples:before:41048",
+      "passed": true
+    },
+    {
+      "name": "calibration_raw_samples:before:41049",
+      "passed": true
+    },
+    {
+      "name": "calibration_raw_samples:before:41050",
+      "passed": true
+    },
+    {
+      "name": "calibration_raw_samples:before:41051",
+      "passed": true
+    },
+    {
+      "name": "calibration_raw_samples:before:41052",
+      "passed": true
+    },
+    {
+      "name": "calibration_raw_samples:before:41053",
+      "passed": true
+    },
+    {
+      "name": "calibration_raw_samples:before:41054",
+      "passed": true
+    },
+    {
+      "name": "calibration_raw_samples:before:41055",
+      "passed": true
+    },
+    {
+      "name": "calibration_raw_samples:before:41056",
+      "passed": true
+    },
+    {
+      "name": "calibration_raw_samples:before:41057",
+      "passed": true
+    },
+    {
+      "name": "calibration_raw_samples:before:41058",
+      "passed": true
+    },
+    {
+      "name": "calibration_raw_samples:before:41059",
+      "passed": true
+    },
+    {
+      "name": "calibration_raw_samples:before:41060",
+      "passed": true
+    },
+    {
+      "name": "calibration_raw_samples:before:41061",
+      "passed": true
+    },
+    {
+      "name": "calibration_raw_samples:before:41062",
+      "passed": true
+    },
+    {
+      "name": "calibration_raw_samples:before:41063",
+      "passed": true
+    },
+    {
+      "name": "calibration_identity:after",
+      "passed": true
+    },
+    {
+      "name": "calibration_ports:after",
+      "passed": true
+    },
+    {
+      "name": "calibration_raw_samples:after:40121",
+      "passed": true
+    },
+    {
+      "name": "calibration_raw_samples:after:41000",
+      "passed": true
+    },
+    {
+      "name": "calibration_raw_samples:after:41001",
+      "passed": true
+    },
+    {
+      "name": "calibration_raw_samples:after:41002",
+      "passed": true
+    },
+    {
+      "name": "calibration_raw_samples:after:41003",
+      "passed": true
+    },
+    {
+      "name": "calibration_raw_samples:after:41004",
+      "passed": true
+    },
+    {
+      "name": "calibration_raw_samples:after:41005",
+      "passed": true
+    },
+    {
+      "name": "calibration_raw_samples:after:41006",
+      "passed": true
+    },
+    {
+      "name": "calibration_raw_samples:after:41007",
+      "passed": true
+    },
+    {
+      "name": "calibration_raw_samples:after:41008",
+      "passed": true
+    },
+    {
+      "name": "calibration_raw_samples:after:41009",
+      "passed": true
+    },
+    {
+      "name": "calibration_raw_samples:after:41010",
+      "passed": true
+    },
+    {
+      "name": "calibration_raw_samples:after:41011",
+      "passed": true
+    },
+    {
+      "name": "calibration_raw_samples:after:41012",
+      "passed": true
+    },
+    {
+      "name": "calibration_raw_samples:after:41013",
+      "passed": true
+    },
+    {
+      "name": "calibration_raw_samples:after:41014",
+      "passed": true
+    },
+    {
+      "name": "calibration_raw_samples:after:41015",
+      "passed": true
+    },
+    {
+      "name": "calibration_raw_samples:after:41016",
+      "passed": true
+    },
+    {
+      "name": "calibration_raw_samples:after:41017",
+      "passed": true
+    },
+    {
+      "name": "calibration_raw_samples:after:41018",
+      "passed": true
+    },
+    {
+      "name": "calibration_raw_samples:after:41019",
+      "passed": true
+    },
+    {
+      "name": "calibration_raw_samples:after:41020",
+      "passed": true
+    },
+    {
+      "name": "calibration_raw_samples:after:41021",
+      "passed": true
+    },
+    {
+      "name": "calibration_raw_samples:after:41022",
+      "passed": true
+    },
+    {
+      "name": "calibration_raw_samples:after:41023",
+      "passed": true
+    },
+    {
+      "name": "calibration_raw_samples:after:41024",
+      "passed": true
+    },
+    {
+      "name": "calibration_raw_samples:after:41025",
+      "passed": true
+    },
+    {
+      "name": "calibration_raw_samples:after:41026",
+      "passed": true
+    },
+    {
+      "name": "calibration_raw_samples:after:41027",
+      "passed": true
+    },
+    {
+      "name": "calibration_raw_samples:after:41028",
+      "passed": true
+    },
+    {
+      "name": "calibration_raw_samples:after:41029",
+      "passed": true
+    },
+    {
+      "name": "calibration_raw_samples:after:41030",
+      "passed": true
+    },
+    {
+      "name": "calibration_raw_samples:after:41031",
+      "passed": true
+    },
+    {
+      "name": "calibration_raw_samples:after:41032",
+      "passed": true
+    },
+    {
+      "name": "calibration_raw_samples:after:41033",
+      "passed": true
+    },
+    {
+      "name": "calibration_raw_samples:after:41034",
+      "passed": true
+    },
+    {
+      "name": "calibration_raw_samples:after:41035",
+      "passed": true
+    },
+    {
+      "name": "calibration_raw_samples:after:41036",
+      "passed": true
+    },
+    {
+      "name": "calibration_raw_samples:after:41037",
+      "passed": true
+    },
+    {
+      "name": "calibration_raw_samples:after:41038",
+      "passed": true
+    },
+    {
+      "name": "calibration_raw_samples:after:41039",
+      "passed": true
+    },
+    {
+      "name": "calibration_raw_samples:after:41040",
+      "passed": true
+    },
+    {
+      "name": "calibration_raw_samples:after:41041",
+      "passed": true
+    },
+    {
+      "name": "calibration_raw_samples:after:41042",
+      "passed": true
+    },
+    {
+      "name": "calibration_raw_samples:after:41043",
+      "passed": true
+    },
+    {
+      "name": "calibration_raw_samples:after:41044",
+      "passed": true
+    },
+    {
+      "name": "calibration_raw_samples:after:41045",
+      "passed": true
+    },
+    {
+      "name": "calibration_raw_samples:after:41046",
+      "passed": true
+    },
+    {
+      "name": "calibration_raw_samples:after:41047",
+      "passed": true
+    },
+    {
+      "name": "calibration_raw_samples:after:41048",
+      "passed": true
+    },
+    {
+      "name": "calibration_raw_samples:after:41049",
+      "passed": true
+    },
+    {
+      "name": "calibration_raw_samples:after:41050",
+      "passed": true
+    },
+    {
+      "name": "calibration_raw_samples:after:41051",
+      "passed": true
+    },
+    {
+      "name": "calibration_raw_samples:after:41052",
+      "passed": true
+    },
+    {
+      "name": "calibration_raw_samples:after:41053",
+      "passed": true
+    },
+    {
+      "name": "calibration_raw_samples:after:41054",
+      "passed": true
+    },
+    {
+      "name": "calibration_raw_samples:after:41055",
+      "passed": true
+    },
+    {
+      "name": "calibration_raw_samples:after:41056",
+      "passed": true
+    },
+    {
+      "name": "calibration_raw_samples:after:41057",
+      "passed": true
+    },
+    {
+      "name": "calibration_raw_samples:after:41058",
+      "passed": true
+    },
+    {
+      "name": "calibration_raw_samples:after:41059",
+      "passed": true
+    },
+    {
+      "name": "calibration_raw_samples:after:41060",
+      "passed": true
+    },
+    {
+      "name": "calibration_raw_samples:after:41061",
+      "passed": true
+    },
+    {
+      "name": "calibration_raw_samples:after:41062",
+      "passed": true
+    },
+    {
+      "name": "calibration_raw_samples:after:41063",
+      "passed": true
+    },
+    {
+      "name": "relay_config",
+      "passed": true
+    },
+    {
+      "name": "ftp_smoke",
+      "passed": true
+    },
+    {
+      "name": "stress_identity",
+      "passed": true
+    },
+    {
+      "name": "stress_exact_file_set",
+      "passed": true
+    },
+    {
+      "name": "stress_content:worker-0-0.bin",
+      "passed": true
+    },
+    {
+      "name": "stress_content:worker-0-1.bin",
+      "passed": true
+    },
+    {
+      "name": "stress_content:worker-0-2.bin",
+      "passed": true
+    },
+    {
+      "name": "stress_content:worker-0-3.bin",
+      "passed": true
+    },
+    {
+      "name": "stress_content:worker-0-4.bin",
+      "passed": true
+    },
+    {
+      "name": "stress_content:worker-0-5.bin",
+      "passed": true
+    },
+    {
+      "name": "stress_content:worker-0-6.bin",
+      "passed": true
+    },
+    {
+      "name": "stress_content:worker-0-7.bin",
+      "passed": true
+    },
+    {
+      "name": "stress_content:worker-0-8.bin",
+      "passed": true
+    },
+    {
+      "name": "stress_content:worker-0-9.bin",
+      "passed": true
+    },
+    {
+      "name": "stress_content:worker-0-10.bin",
+      "passed": true
+    },
+    {
+      "name": "stress_content:worker-0-11.bin",
+      "passed": true
+    },
+    {
+      "name": "stress_content:worker-0-12.bin",
+      "passed": true
+    },
+    {
+      "name": "stress_content:worker-0-13.bin",
+      "passed": true
+    },
+    {
+      "name": "stress_content:worker-0-14.bin",
+      "passed": true
+    },
+    {
+      "name": "stress_content:worker-0-15.bin",
+      "passed": true
+    },
+    {
+      "name": "stress_content:worker-0-16.bin",
+      "passed": true
+    },
+    {
+      "name": "stress_content:worker-0-17.bin",
+      "passed": true
+    },
+    {
+      "name": "stress_content:worker-0-18.bin",
+      "passed": true
+    },
+    {
+      "name": "stress_content:worker-0-19.bin",
+      "passed": true
+    },
+    {
+      "name": "stress_content:worker-0-20.bin",
+      "passed": true
+    },
+    {
+      "name": "stress_content:worker-0-21.bin",
+      "passed": true
+    },
+    {
+      "name": "stress_content:worker-0-22.bin",
+      "passed": true
+    },
+    {
+      "name": "stress_content:worker-0-23.bin",
+      "passed": true
+    },
+    {
+      "name": "stress_content:worker-0-24.bin",
+      "passed": true
+    },
+    {
+      "name": "stress_content:worker-0-25.bin",
+      "passed": true
+    },
+    {
+      "name": "stress_content:worker-0-26.bin",
+      "passed": true
+    },
+    {
+      "name": "stress_content:worker-0-27.bin",
+      "passed": true
+    },
+    {
+      "name": "stress_content:worker-0-28.bin",
+      "passed": true
+    },
+    {
+      "name": "stress_content:worker-0-29.bin",
+      "passed": true
+    },
+    {
+      "name": "stress_content:worker-0-30.bin",
+      "passed": true
+    },
+    {
+      "name": "stress_content:worker-0-31.bin",
+      "passed": true
+    },
+    {
+      "name": "stress_content:worker-0-32.bin",
+      "passed": true
+    },
+    {
+      "name": "stress_content:worker-0-33.bin",
+      "passed": true
+    },
+    {
+      "name": "stress_content:worker-0-34.bin",
+      "passed": true
+    },
+    {
+      "name": "stress_content:worker-0-35.bin",
+      "passed": true
+    },
+    {
+      "name": "stress_content:worker-0-36.bin",
+      "passed": true
+    },
+    {
+      "name": "stress_content:worker-0-37.bin",
+      "passed": true
+    },
+    {
+      "name": "stress_content:worker-0-38.bin",
+      "passed": true
+    },
+    {
+      "name": "stress_content:worker-0-39.bin",
+      "passed": true
+    },
+    {
+      "name": "stress_content:worker-1-0.bin",
+      "passed": true
+    },
+    {
+      "name": "stress_content:worker-1-1.bin",
+      "passed": true
+    },
+    {
+      "name": "stress_content:worker-1-2.bin",
+      "passed": true
+    },
+    {
+      "name": "stress_content:worker-1-3.bin",
+      "passed": true
+    },
+    {
+      "name": "stress_content:worker-1-4.bin",
+      "passed": true
+    },
+    {
+      "name": "stress_content:worker-1-5.bin",
+      "passed": true
+    },
+    {
+      "name": "stress_content:worker-1-6.bin",
+      "passed": true
+    },
+    {
+      "name": "stress_content:worker-1-7.bin",
+      "passed": true
+    },
+    {
+      "name": "stress_content:worker-1-8.bin",
+      "passed": true
+    },
+    {
+      "name": "stress_content:worker-1-9.bin",
+      "passed": true
+    },
+    {
+      "name": "stress_content:worker-1-10.bin",
+      "passed": true
+    },
+    {
+      "name": "stress_content:worker-1-11.bin",
+      "passed": true
+    },
+    {
+      "name": "stress_content:worker-1-12.bin",
+      "passed": true
+    },
+    {
+      "name": "stress_content:worker-1-13.bin",
+      "passed": true
+    },
+    {
+      "name": "stress_content:worker-1-14.bin",
+      "passed": true
+    },
+    {
+      "name": "stress_content:worker-1-15.bin",
+      "passed": true
+    },
+    {
+      "name": "stress_content:worker-1-16.bin",
+      "passed": true
+    },
+    {
+      "name": "stress_content:worker-1-17.bin",
+      "passed": true
+    },
+    {
+      "name": "stress_content:worker-1-18.bin",
+      "passed": true
+    },
+    {
+      "name": "stress_content:worker-1-19.bin",
+      "passed": true
+    },
+    {
+      "name": "stress_content:worker-1-20.bin",
+      "passed": true
+    },
+    {
+      "name": "stress_content:worker-1-21.bin",
+      "passed": true
+    },
+    {
+      "name": "stress_content:worker-1-22.bin",
+      "passed": true
+    },
+    {
+      "name": "stress_content:worker-1-23.bin",
+      "passed": true
+    },
+    {
+      "name": "stress_content:worker-1-24.bin",
+      "passed": true
+    },
+    {
+      "name": "stress_content:worker-1-25.bin",
+      "passed": true
+    },
+    {
+      "name": "stress_content:worker-1-26.bin",
+      "passed": true
+    },
+    {
+      "name": "stress_content:worker-1-27.bin",
+      "passed": true
+    },
+    {
+      "name": "stress_content:worker-1-28.bin",
+      "passed": true
+    },
+    {
+      "name": "stress_content:worker-1-29.bin",
+      "passed": true
+    },
+    {
+      "name": "stress_content:worker-1-30.bin",
+      "passed": true
+    },
+    {
+      "name": "stress_content:worker-1-31.bin",
+      "passed": true
+    },
+    {
+      "name": "stress_content:worker-1-32.bin",
+      "passed": true
+    },
+    {
+      "name": "stress_content:worker-1-33.bin",
+      "passed": true
+    },
+    {
+      "name": "stress_content:worker-1-34.bin",
+      "passed": true
+    },
+    {
+      "name": "stress_content:worker-1-35.bin",
+      "passed": true
+    },
+    {
+      "name": "stress_content:worker-1-36.bin",
+      "passed": true
+    },
+    {
+      "name": "stress_content:worker-1-37.bin",
+      "passed": true
+    },
+    {
+      "name": "stress_content:worker-1-38.bin",
+      "passed": true
+    },
+    {
+      "name": "stress_content:worker-1-39.bin",
+      "passed": true
+    },
+    {
+      "name": "original_gate",
+      "passed": true
+    },
+    {
+      "name": "ci_eligibility_record",
+      "passed": true
+    },
+    {
+      "name": "ci_summary_record",
+      "passed": true
+    },
+    {
+      "name": "exact_summary_groups",
+      "passed": true
+    },
+    {
+      "name": "summary_recompute:FTPDX:upload",
+      "passed": true
+    },
+    {
+      "name": "summary_recompute:FTPDX:download",
+      "passed": true
+    },
+    {
+      "name": "summary_recompute:FFFTP:upload",
+      "passed": true
+    },
+    {
+      "name": "summary_recompute:FFFTP:download",
+      "passed": true
+    },
+    {
+      "name": "summary_recompute:WinSCP:upload",
+      "passed": true
+    },
+    {
+      "name": "summary_recompute:WinSCP:download",
+      "passed": true
+    },
+    {
+      "name": "summary_recompute:FileZilla:upload",
+      "passed": true
+    },
+    {
+      "name": "summary_recompute:FileZilla:download",
+      "passed": true
+    },
+    {
+      "name": "artifact_zip_crc",
+      "passed": true
+    },
+    {
+      "name": "artifact_zip_paths",
+      "passed": true
+    },
+    {
+      "name": "artifact_api_digest",
+      "passed": true
+    }
+  ],
+  "failed_checks": [],
+  "warnings": [
+    "Authenticode and executable hashes are CI-recorded provenance; executable binaries are not present for independent signature verification."
+  ]
+}

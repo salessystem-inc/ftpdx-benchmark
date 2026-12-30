@@ -1,0 +1,20 @@
+{
+  "id": 18246167330,
+  "name": "v2739-gui-corrected-wan100-evidence",
+  "size_in_bytes": 9591772,
+  "url": "https://api.github.com/repos/salessystem-inc/ftpdx-benchmark/actions/artifacts/18246167330",
+  "archive_download_url": "https://api.github.com/repos/salessystem-inc/ftpdx-benchmark/actions/artifacts/18246167330/zip",
+  "expired": false,
+  "created_at": "2026-12-30T13:54:13Z",
+  "expires_at": "2027-03-30T11:18:58Z",
+  "updated_at": "2026-12-30T13:54:13Z",
+  "digest": "sha256:987bdcf0f26378ca1e9d8595b0c22c2e8d7e8c01ee84eb604b2370cf175583d3",
+  "workflow_run": {
+    "id": 52739034188,
+    "repository_id": 1498221139,
+    "head_repository_id": 1498221139,
+    "head_branch": "benchmark/v2.7.39-20261230",
+    "head_sha": "fca33ae6dedc31edfbb6a0670c2ef5f6550c239e"
+  }
+}
+

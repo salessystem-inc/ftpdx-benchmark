@@ -4,10 +4,11 @@
   "product_commit": "43c182fe44fffebac7fc58a02e90d1da929a6b45",
   "accepted_targets_ms": [
     30,
-    50
+    50,
+    100
   ],
-  "all_attempts": 96,
-  "scored_attempts": 80,
+  "all_attempts": 144,
+  "scored_attempts": 120,
   "history_base_commit": "a9eda2a8c6f6d3e1916c65beafc66ab9645c89c7",
   "cohorts": [
     {
@@ -25,13 +26,21 @@
       "artifact_id": 18241576960,
       "artifact_sha256": "011b86bcba08b2047582e28392ab408d68935e14829ebdac9ebb4bfb73d2aecc",
       "directory": "results/v2739/wan50-52739034188-1"
+    },
+    {
+      "target": 100,
+      "run": "52739034188",
+      "commit": "fca33ae6dedc31edfbb6a0670c2ef5f6550c239e",
+      "artifact_id": 18246167330,
+      "artifact_sha256": "987bdcf0f26378ca1e9d8595b0c22c2e8d7e8c01ee84eb604b2370cf175583d3",
+      "directory": "results/v2739/wan100-52739034188-1"
     }
   ],
   "files": [
     {
       "path": "README.ja.md",
-      "bytes": 4870,
-      "sha256": "e737cb734c7f36872946f5a84bc0db149a124689a247a58aaffe08bd5883c8c9"
+      "bytes": 5289,
+      "sha256": "fc9a44bc491e06eefb9a835350992f77b851a6a14b47b399b1434458376b2a56"
     },
     {
       "path": "README.ja.pre-v2739.md",
@@ -40,8 +49,8 @@
     },
     {
       "path": "README.md",
-      "bytes": 4660,
-      "sha256": "3d4b4f7b25057ef63b669ae723ee3f46672f4d5f9586165213a24a230a056402"
+      "bytes": 5082,
+      "sha256": "3af372e39363e54f99ccd7d2a8d89382166696bc55dca747cec8568d68235ad2"
     },
     {
       "path": "README.pre-v2739.md",
@@ -70,18 +79,458 @@
     },
     {
       "path": "results/v2739/README.md",
-      "bytes": 3148,
-      "sha256": "af542882f9b3a3ac9239bbd24a2fb85bd81b4e32546050d23f94c6ef8922d539"
+      "bytes": 3471,
+      "sha256": "ed0a0d4053446994531000fa106c528d8f0d4c7454e20dcfdf1868663efa375e"
     },
     {
       "path": "results/v2739/download.svg",
-      "bytes": 16804,
-      "sha256": "e04ad5246b906162d28ef97f261d3e378be8b2d5a66b936d6b0e599eded7b4eb"
+      "bytes": 18792,
+      "sha256": "1f3480ea54a775dcc015253628acd22aab4c0e1a250be88b286df70d2cc616ed"
     },
     {
       "path": "results/v2739/upload.svg",
-      "bytes": 17414,
-      "sha256": "5bb8261212ec2dfc4d16fb5ad5fbc3e62bb1991b6d8312a26c3fa376c3288e2d"
+      "bytes": 20019,
+      "sha256": "b86d340687d258eaff7d5a22f8a104ea1fd45c99d6bbff9e06bafd86d0f13a04"
+    },
+    {
+      "path": "results/v2739/wan100-52739034188-1/README.md",
+      "bytes": 6826,
+      "sha256": "3f0fd492210212c56d80b54cbe98e39575a5ede0944a354b3d1ac59f6e59716f"
+    },
+    {
+      "path": "results/v2739/wan100-52739034188-1/SHA256SUMS.txt",
+      "bytes": 8647,
+      "sha256": "4d6c0980475202ed739a6c899feed9a6d50bf6417e36d851dc9f5c08e162993e"
+    },
+    {
+      "path": "results/v2739/wan100-52739034188-1/all-attempts.csv",
+      "bytes": 17539,
+      "sha256": "a88bc4063faebdb3e2501424d631eb99b817cbb20e38e765e9e63aec5f3f67b4"
+    },
+    {
+      "path": "results/v2739/wan100-52739034188-1/artifact-metadata.json",
+      "bytes": 783,
+      "sha256": "81929527c880950a5241d8b9214e8ae6a5f41e14beffbbd3b2703a06461f3fed"
+    },
+    {
+      "path": "results/v2739/wan100-52739034188-1/binaries.sha256.txt",
+      "bytes": 386,
+      "sha256": "7e30a813760774fee02dcf8c4d26311c859dede788cf5094fb61eb1e5fd5b704"
+    },
+    {
+      "path": "results/v2739/wan100-52739034188-1/calibration-after.json",
+      "bytes": 27781,
+      "sha256": "baa53c66f46d1a5dd8f67892796635f81c67c50420a9801b55192c5f5716c93d"
+    },
+    {
+      "path": "results/v2739/wan100-52739034188-1/calibration-before.json",
+      "bytes": 27808,
+      "sha256": "1a392a8e9a1c3930cca1fdb513c5a28e49f8041610e709c4e3f700d0ef0f329a"
+    },
+    {
+      "path": "results/v2739/wan100-52739034188-1/calibration-ftp-server.log",
+      "bytes": 941,
+      "sha256": "e6b4237d2a4f1ba71b9c9a45d1398ce28e2c2f308ba2238005ba43137045e434"
+    },
+    {
+      "path": "results/v2739/wan100-52739034188-1/calibration-ftp.json",
+      "bytes": 133,
+      "sha256": "d590f54fe4587b845ce67fd5fa4624581f027b0c5c877b07363713014d9df8f0"
+    },
+    {
+      "path": "results/v2739/wan100-52739034188-1/calibration-stress-server.log",
+      "bytes": 13632,
+      "sha256": "58ff91e5d782cbc3c0e0948f783405785e8fe6e720d09c0ad6cbf3f60ff3cf65"
+    },
+    {
+      "path": "results/v2739/wan100-52739034188-1/calibration-stress.json",
+      "bytes": 14318,
+      "sha256": "113503b0f6b7844bf71d620d77ff52afc899627bae45bc330e0eabfcd6278130"
+    },
+    {
+      "path": "results/v2739/wan100-52739034188-1/cpu.json",
+      "bytes": 109,
+      "sha256": "537091e9e367d22cc4f9ff16e34ed2b0bdcb5bf665b9f9940206beb6216facbc"
+    },
+    {
+      "path": "results/v2739/wan100-52739034188-1/dotnet-info.txt",
+      "bytes": 5742,
+      "sha256": "f7ba307386fb6cf088fc8ff2d13213b929df76d2e2dd7a11057437925c99c8df"
+    },
+    {
+      "path": "results/v2739/wan100-52739034188-1/download.svg",
+      "bytes": 13071,
+      "sha256": "b03b25271f9135ec345b7195c1155c31528c6b3411441ba57af76309088370c7"
+    },
+    {
+      "path": "results/v2739/wan100-52739034188-1/eligibility.json",
+      "bytes": 78,
+      "sha256": "855b4a695a5cec6ad7824e32d97ea1d8e69df0370aee3986c6c7ada1378d86a0"
+    },
+    {
+      "path": "results/v2739/wan100-52739034188-1/environment.json",
+      "bytes": 514,
+      "sha256": "f4c40f0015b9742a847998d3e22e0f7e860f9b2aa23396bbbd1c9dc77470f725"
+    },
+    {
+      "path": "results/v2739/wan100-52739034188-1/ffftp-build.log",
+      "bytes": 4638,
+      "sha256": "eb0dde6c8e7539812805629a738c670fb5c26f766c4281aa7536631eb17ec410"
+    },
+    {
+      "path": "results/v2739/wan100-52739034188-1/ffftp-compiler-mode.txt",
+      "bytes": 41,
+      "sha256": "9c4f1a295da6c35fa48a4306e95191dff57b66bcc83e4c414900ad33319e776d"
+    },
+    {
+      "path": "results/v2739/wan100-52739034188-1/ffftp-source.txt",
+      "bytes": 42,
+      "sha256": "0033381aefada1ffb956918083a3ad4ac03dba57dc1b931b6907312a76add713"
+    },
+    {
+      "path": "results/v2739/wan100-52739034188-1/ffftp-submodules.txt",
+      "bytes": 122,
+      "sha256": "bb80b5bae8f79a874c750b941a37b7909e75bdebbf0e2212cb0183140462784f"
+    },
+    {
+      "path": "results/v2739/wan100-52739034188-1/ftpdx-build.log",
+      "bytes": 521,
+      "sha256": "c5884ec1bf6f3fd8be63cb34f0e92cce361b9b0f971e816695e986439e6eb296"
+    },
+    {
+      "path": "results/v2739/wan100-52739034188-1/ftpdx-source.txt",
+      "bytes": 42,
+      "sha256": "e55a1c8b606b0d0d8d7b966a4c5971de8d9f1fc88edb10c48fc7d0837bdebeb2"
+    },
+    {
+      "path": "results/v2739/wan100-52739034188-1/harness-corrected-files/gui/windows_measure.py",
+      "bytes": 19589,
+      "sha256": "eaef46536ed16c6a54a749b9dca75c4b9d3f646065b5eb30c0553a6467dc6a24"
+    },
+    {
+      "path": "results/v2739/wan100-52739034188-1/harness-correction-source.txt",
+      "bytes": 42,
+      "sha256": "3830830792bde46dc1b03990605d81ab43ebcea5c977aa6004f3a53304589372"
+    },
+    {
+      "path": "results/v2739/wan100-52739034188-1/harness-corrections.json",
+      "bytes": 2774,
+      "sha256": "5378cefde4e7a376282dc0d6060dc3a4425c565cbc6ee7754909841d93c79cbb"
+    },
+    {
+      "path": "results/v2739/wan100-52739034188-1/harness-diff.patch",
+      "bytes": 1992,
+      "sha256": "78d94ca9005e31733590feecc39f95af6968a25646ff3c88b29ef13af3b4dc42"
+    },
+    {
+      "path": "results/v2739/wan100-52739034188-1/harness-source.txt",
+      "bytes": 42,
+      "sha256": "103f0ec0f0ebe56b9616baf800521f013dc35471372252f6eaddee6b32821f4b"
+    },
+    {
+      "path": "results/v2739/wan100-52739034188-1/independent-verification.json",
+      "bytes": 92646,
+      "sha256": "f62e92eb681c371c52331563169f189560014e45f848195ed044dfaf3b6196f6"
+    },
+    {
+      "path": "results/v2739/wan100-52739034188-1/individual-manifests.json",
+      "bytes": 23329,
+      "sha256": "ac84368c1c2cb7b0094f8ff04b6cd68f702634b12eeb8d467acb4a2ea6697357"
+    },
+    {
+      "path": "results/v2739/wan100-52739034188-1/manifest.json",
+      "bytes": 81378,
+      "sha256": "b57d892048d0586ecd7bce3d0aa8f8c11b22a6148c45654808722ce2b403d1d1"
+    },
+    {
+      "path": "results/v2739/wan100-52739034188-1/memory.json",
+      "bytes": 44,
+      "sha256": "248a0a9510175ea7692aca17fa22ef0b32bdb4b1984a923db5c0dd9e3baa2bbc"
+    },
+    {
+      "path": "results/v2739/wan100-52739034188-1/preflight-download-0-FFFTP/actual-manifest.json",
+      "bytes": 81378,
+      "sha256": "b57d892048d0586ecd7bce3d0aa8f8c11b22a6148c45654808722ce2b403d1d1"
+    },
+    {
+      "path": "results/v2739/wan100-52739034188-1/preflight-download-0-FTPDX/actual-manifest.json",
+      "bytes": 81378,
+      "sha256": "b57d892048d0586ecd7bce3d0aa8f8c11b22a6148c45654808722ce2b403d1d1"
+    },
+    {
+      "path": "results/v2739/wan100-52739034188-1/preflight-download-0-FileZilla/actual-manifest.json",
+      "bytes": 81378,
+      "sha256": "b57d892048d0586ecd7bce3d0aa8f8c11b22a6148c45654808722ce2b403d1d1"
+    },
+    {
+      "path": "results/v2739/wan100-52739034188-1/preflight-download-0-WinSCP/actual-manifest.json",
+      "bytes": 81378,
+      "sha256": "b57d892048d0586ecd7bce3d0aa8f8c11b22a6148c45654808722ce2b403d1d1"
+    },
+    {
+      "path": "results/v2739/wan100-52739034188-1/preflight-upload-0-FFFTP/actual-manifest.json",
+      "bytes": 81378,
+      "sha256": "b57d892048d0586ecd7bce3d0aa8f8c11b22a6148c45654808722ce2b403d1d1"
+    },
+    {
+      "path": "results/v2739/wan100-52739034188-1/preflight-upload-0-FTPDX/actual-manifest.json",
+      "bytes": 81378,
+      "sha256": "b57d892048d0586ecd7bce3d0aa8f8c11b22a6148c45654808722ce2b403d1d1"
+    },
+    {
+      "path": "results/v2739/wan100-52739034188-1/preflight-upload-0-FileZilla/actual-manifest.json",
+      "bytes": 81378,
+      "sha256": "b57d892048d0586ecd7bce3d0aa8f8c11b22a6148c45654808722ce2b403d1d1"
+    },
+    {
+      "path": "results/v2739/wan100-52739034188-1/preflight-upload-0-WinSCP/actual-manifest.json",
+      "bytes": 81378,
+      "sha256": "b57d892048d0586ecd7bce3d0aa8f8c11b22a6148c45654808722ce2b403d1d1"
+    },
+    {
+      "path": "results/v2739/wan100-52739034188-1/provenance.json",
+      "bytes": 882,
+      "sha256": "b1d7c6c219f4b7c87265d817ed630a4585bf6a685b2dd47ba9460d6a6c2694f3"
+    },
+    {
+      "path": "results/v2739/wan100-52739034188-1/publication.json",
+      "bytes": 3148,
+      "sha256": "e69ccebc24097bf5185983c976433f5601b4a603032ed42e3fb294fede7b4f9f"
+    },
+    {
+      "path": "results/v2739/wan100-52739034188-1/relay-config.json",
+      "bytes": 923,
+      "sha256": "d8ab8c3127fbb4c5f8cf6cd75f97cfd3799a1724c37bbb88aebcdecd6121e411"
+    },
+    {
+      "path": "results/v2739/wan100-52739034188-1/relay-ready.txt",
+      "bytes": 5,
+      "sha256": "b24d6d33736ecd5604a4b17bc9c6481039fac362bb7df044ef1c10a2bfd21db6"
+    },
+    {
+      "path": "results/v2739/wan100-52739034188-1/relay.log",
+      "bytes": 4540,
+      "sha256": "4e6c8c60b0bdfbe61010236f247d8b0906ff8b85f3149288f4a4bfe1c99215f5"
+    },
+    {
+      "path": "results/v2739/wan100-52739034188-1/results.json",
+      "bytes": 43078,
+      "sha256": "e1518ecf44cca358a805778e6e8ef8c23abade9ec34c97b6e9e5d112a7441fd2"
+    },
+    {
+      "path": "results/v2739/wan100-52739034188-1/score-download-1-FFFTP/actual-manifest.json",
+      "bytes": 81378,
+      "sha256": "b57d892048d0586ecd7bce3d0aa8f8c11b22a6148c45654808722ce2b403d1d1"
+    },
+    {
+      "path": "results/v2739/wan100-52739034188-1/score-download-1-FTPDX/actual-manifest.json",
+      "bytes": 81378,
+      "sha256": "b57d892048d0586ecd7bce3d0aa8f8c11b22a6148c45654808722ce2b403d1d1"
+    },
+    {
+      "path": "results/v2739/wan100-52739034188-1/score-download-1-FileZilla/actual-manifest.json",
+      "bytes": 81378,
+      "sha256": "b57d892048d0586ecd7bce3d0aa8f8c11b22a6148c45654808722ce2b403d1d1"
+    },
+    {
+      "path": "results/v2739/wan100-52739034188-1/score-download-1-WinSCP/actual-manifest.json",
+      "bytes": 81378,
+      "sha256": "b57d892048d0586ecd7bce3d0aa8f8c11b22a6148c45654808722ce2b403d1d1"
+    },
+    {
+      "path": "results/v2739/wan100-52739034188-1/score-download-2-FFFTP/actual-manifest.json",
+      "bytes": 81378,
+      "sha256": "b57d892048d0586ecd7bce3d0aa8f8c11b22a6148c45654808722ce2b403d1d1"
+    },
+    {
+      "path": "results/v2739/wan100-52739034188-1/score-download-2-FTPDX/actual-manifest.json",
+      "bytes": 81378,
+      "sha256": "b57d892048d0586ecd7bce3d0aa8f8c11b22a6148c45654808722ce2b403d1d1"
+    },
+    {
+      "path": "results/v2739/wan100-52739034188-1/score-download-2-FileZilla/actual-manifest.json",
+      "bytes": 81378,
+      "sha256": "b57d892048d0586ecd7bce3d0aa8f8c11b22a6148c45654808722ce2b403d1d1"
+    },
+    {
+      "path": "results/v2739/wan100-52739034188-1/score-download-2-WinSCP/actual-manifest.json",
+      "bytes": 81378,
+      "sha256": "b57d892048d0586ecd7bce3d0aa8f8c11b22a6148c45654808722ce2b403d1d1"
+    },
+    {
+      "path": "results/v2739/wan100-52739034188-1/score-download-3-FFFTP/actual-manifest.json",
+      "bytes": 81378,
+      "sha256": "b57d892048d0586ecd7bce3d0aa8f8c11b22a6148c45654808722ce2b403d1d1"
+    },
+    {
+      "path": "results/v2739/wan100-52739034188-1/score-download-3-FTPDX/actual-manifest.json",
+      "bytes": 81378,
+      "sha256": "b57d892048d0586ecd7bce3d0aa8f8c11b22a6148c45654808722ce2b403d1d1"
+    },
+    {
+      "path": "results/v2739/wan100-52739034188-1/score-download-3-FileZilla/actual-manifest.json",
+      "bytes": 81378,
+      "sha256": "b57d892048d0586ecd7bce3d0aa8f8c11b22a6148c45654808722ce2b403d1d1"
+    },
+    {
+      "path": "results/v2739/wan100-52739034188-1/score-download-3-WinSCP/actual-manifest.json",
+      "bytes": 81378,
+      "sha256": "b57d892048d0586ecd7bce3d0aa8f8c11b22a6148c45654808722ce2b403d1d1"
+    },
+    {
+      "path": "results/v2739/wan100-52739034188-1/score-download-4-FFFTP/actual-manifest.json",
+      "bytes": 81378,
+      "sha256": "b57d892048d0586ecd7bce3d0aa8f8c11b22a6148c45654808722ce2b403d1d1"
+    },
+    {
+      "path": "results/v2739/wan100-52739034188-1/score-download-4-FTPDX/actual-manifest.json",
+      "bytes": 81378,
+      "sha256": "b57d892048d0586ecd7bce3d0aa8f8c11b22a6148c45654808722ce2b403d1d1"
+    },
+    {
+      "path": "results/v2739/wan100-52739034188-1/score-download-4-FileZilla/actual-manifest.json",
+      "bytes": 81378,
+      "sha256": "b57d892048d0586ecd7bce3d0aa8f8c11b22a6148c45654808722ce2b403d1d1"
+    },
+    {
+      "path": "results/v2739/wan100-52739034188-1/score-download-4-WinSCP/actual-manifest.json",
+      "bytes": 81378,
+      "sha256": "b57d892048d0586ecd7bce3d0aa8f8c11b22a6148c45654808722ce2b403d1d1"
+    },
+    {
+      "path": "results/v2739/wan100-52739034188-1/score-download-5-FFFTP/actual-manifest.json",
+      "bytes": 81378,
+      "sha256": "b57d892048d0586ecd7bce3d0aa8f8c11b22a6148c45654808722ce2b403d1d1"
+    },
+    {
+      "path": "results/v2739/wan100-52739034188-1/score-download-5-FTPDX/actual-manifest.json",
+      "bytes": 81378,
+      "sha256": "b57d892048d0586ecd7bce3d0aa8f8c11b22a6148c45654808722ce2b403d1d1"
+    },
+    {
+      "path": "results/v2739/wan100-52739034188-1/score-download-5-FileZilla/actual-manifest.json",
+      "bytes": 81378,
+      "sha256": "b57d892048d0586ecd7bce3d0aa8f8c11b22a6148c45654808722ce2b403d1d1"
+    },
+    {
+      "path": "results/v2739/wan100-52739034188-1/score-download-5-WinSCP/actual-manifest.json",
+      "bytes": 81378,
+      "sha256": "b57d892048d0586ecd7bce3d0aa8f8c11b22a6148c45654808722ce2b403d1d1"
+    },
+    {
+      "path": "results/v2739/wan100-52739034188-1/score-upload-1-FFFTP/actual-manifest.json",
+      "bytes": 81378,
+      "sha256": "b57d892048d0586ecd7bce3d0aa8f8c11b22a6148c45654808722ce2b403d1d1"
+    },
+    {
+      "path": "results/v2739/wan100-52739034188-1/score-upload-1-FTPDX/actual-manifest.json",
+      "bytes": 81378,
+      "sha256": "b57d892048d0586ecd7bce3d0aa8f8c11b22a6148c45654808722ce2b403d1d1"
+    },
+    {
+      "path": "results/v2739/wan100-52739034188-1/score-upload-1-FileZilla/actual-manifest.json",
+      "bytes": 81378,
+      "sha256": "b57d892048d0586ecd7bce3d0aa8f8c11b22a6148c45654808722ce2b403d1d1"
+    },
+    {
+      "path": "results/v2739/wan100-52739034188-1/score-upload-1-WinSCP/actual-manifest.json",
+      "bytes": 81378,
+      "sha256": "b57d892048d0586ecd7bce3d0aa8f8c11b22a6148c45654808722ce2b403d1d1"
+    },
+    {
+      "path": "results/v2739/wan100-52739034188-1/score-upload-2-FFFTP/actual-manifest.json",
+      "bytes": 81378,
+      "sha256": "b57d892048d0586ecd7bce3d0aa8f8c11b22a6148c45654808722ce2b403d1d1"
+    },
+    {
+      "path": "results/v2739/wan100-52739034188-1/score-upload-2-FTPDX/actual-manifest.json",
+      "bytes": 81378,
+      "sha256": "b57d892048d0586ecd7bce3d0aa8f8c11b22a6148c45654808722ce2b403d1d1"
+    },
+    {
+      "path": "results/v2739/wan100-52739034188-1/score-upload-2-FileZilla/actual-manifest.json",
+      "bytes": 81378,
+      "sha256": "b57d892048d0586ecd7bce3d0aa8f8c11b22a6148c45654808722ce2b403d1d1"
+    },
+    {
+      "path": "results/v2739/wan100-52739034188-1/score-upload-2-WinSCP/actual-manifest.json",
+      "bytes": 81378,
+      "sha256": "b57d892048d0586ecd7bce3d0aa8f8c11b22a6148c45654808722ce2b403d1d1"
+    },
+    {
+      "path": "results/v2739/wan100-52739034188-1/score-upload-3-FFFTP/actual-manifest.json",
+      "bytes": 81378,
+      "sha256": "b57d892048d0586ecd7bce3d0aa8f8c11b22a6148c45654808722ce2b403d1d1"
+    },
+    {
+      "path": "results/v2739/wan100-52739034188-1/score-upload-3-FTPDX/actual-manifest.json",
+      "bytes": 81378,
+      "sha256": "b57d892048d0586ecd7bce3d0aa8f8c11b22a6148c45654808722ce2b403d1d1"
+    },
+    {
+      "path": "results/v2739/wan100-52739034188-1/score-upload-3-FileZilla/actual-manifest.json",
+      "bytes": 81378,
+      "sha256": "b57d892048d0586ecd7bce3d0aa8f8c11b22a6148c45654808722ce2b403d1d1"
+    },
+    {
+      "path": "results/v2739/wan100-52739034188-1/score-upload-3-WinSCP/actual-manifest.json",
+      "bytes": 81378,
+      "sha256": "b57d892048d0586ecd7bce3d0aa8f8c11b22a6148c45654808722ce2b403d1d1"
+    },
+    {
+      "path": "results/v2739/wan100-52739034188-1/score-upload-4-FFFTP/actual-manifest.json",
+      "bytes": 81378,
+      "sha256": "b57d892048d0586ecd7bce3d0aa8f8c11b22a6148c45654808722ce2b403d1d1"
+    },
+    {
+      "path": "results/v2739/wan100-52739034188-1/score-upload-4-FTPDX/actual-manifest.json",
+      "bytes": 81378,
+      "sha256": "b57d892048d0586ecd7bce3d0aa8f8c11b22a6148c45654808722ce2b403d1d1"
+    },
+    {
+      "path": "results/v2739/wan100-52739034188-1/score-upload-4-FileZilla/actual-manifest.json",
+      "bytes": 81378,
+      "sha256": "b57d892048d0586ecd7bce3d0aa8f8c11b22a6148c45654808722ce2b403d1d1"
+    },
+    {
+      "path": "results/v2739/wan100-52739034188-1/score-upload-4-WinSCP/actual-manifest.json",
+      "bytes": 81378,
+      "sha256": "b57d892048d0586ecd7bce3d0aa8f8c11b22a6148c45654808722ce2b403d1d1"
+    },
+    {
+      "path": "results/v2739/wan100-52739034188-1/score-upload-5-FFFTP/actual-manifest.json",
+      "bytes": 81378,
+      "sha256": "b57d892048d0586ecd7bce3d0aa8f8c11b22a6148c45654808722ce2b403d1d1"
+    },
+    {
+      "path": "results/v2739/wan100-52739034188-1/score-upload-5-FTPDX/actual-manifest.json",
+      "bytes": 81378,
+      "sha256": "b57d892048d0586ecd7bce3d0aa8f8c11b22a6148c45654808722ce2b403d1d1"
+    },
+    {
+      "path": "results/v2739/wan100-52739034188-1/score-upload-5-FileZilla/actual-manifest.json",
+      "bytes": 81378,
+      "sha256": "b57d892048d0586ecd7bce3d0aa8f8c11b22a6148c45654808722ce2b403d1d1"
+    },
+    {
+      "path": "results/v2739/wan100-52739034188-1/score-upload-5-WinSCP/actual-manifest.json",
+      "bytes": 81378,
+      "sha256": "b57d892048d0586ecd7bce3d0aa8f8c11b22a6148c45654808722ce2b403d1d1"
+    },
+    {
+      "path": "results/v2739/wan100-52739034188-1/scored.csv",
+      "bytes": 14608,
+      "sha256": "039806399cb6aecf5b09d0d42951ed8c71d2bf835c33c67c81846bb8e12011e4"
+    },
+    {
+      "path": "results/v2739/wan100-52739034188-1/summary.json",
+      "bytes": 3374,
+      "sha256": "bcc1c63712e61f090aea2e162c18125d9c62b18c2201767987e6ac8e84b3bc7a"
+    },
+    {
+      "path": "results/v2739/wan100-52739034188-1/upload.svg",
+      "bytes": 13068,
+      "sha256": "1a77066ff26c94cada0e2a1bf86384121862a26878a2df8fb1c9b384cd4be41c"
     },
     {
       "path": "results/v2739/wan30-52693087299-1/README.md",

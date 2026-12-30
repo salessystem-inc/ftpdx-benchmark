@@ -8,6 +8,7 @@ Only qualified actual-GUI measurements with targets of at least 30 ms appear her
 | --- | ---: | ---: | ---: | ---: |
 | [30 ms](wan30-52693087299-1/README.md) | 34.702 / 18.886 s | 37.902 / 25.277 s | 90.828 / 66.003 s | 111.292 / 81.590 s |
 | [50 ms](wan50-52739034188-1/README.md) | 47.714 / 27.065 s | 60.129 / 39.864 s | 145.806 / 106.535 s | 181.263 / 131.545 s |
+| [100 ms](wan100-52739034188-1/README.md) | 75.947 / 44.001 s | 114.280 / 74.601 s | 281.958 / 206.898 s | 342.436 / 255.788 s |
 
 ![FTPDX v2.7.39 upload, measured cohorts](upload.svg)
 
@@ -17,6 +18,7 @@ Only qualified actual-GUI measurements with targets of at least 30 ms appear her
 
 - [30 ms: all trials, graphs and calibration](wan30-52693087299-1/README.md) · [Actions](https://github.com/salessystem-inc/ftpdx-benchmark/actions/runs/52693087299) · artifact 18219513467
 - [50 ms: all trials, graphs and calibration](wan50-52739034188-1/README.md) · [Actions](https://github.com/salessystem-inc/ftpdx-benchmark/actions/runs/52739034188) · artifact 18241576960
+- [100 ms: all trials, graphs and calibration](wan100-52739034188-1/README.md) · [Actions](https://github.com/salessystem-inc/ftpdx-benchmark/actions/runs/52739034188) · artifact 18246167330
 
 The deterministic workload is 525 files, 18,000,000 bytes and 83 nonempty directories. Each cohort has its own Windows runner and retains its own calibration and provenance. Plain FTP, binary transfers, fresh profiles/new destinations; FTPDX Auto-Turbo ON and backup OFF. GUI polling/observation overhead is included. Earlier versions, unmeasured targets and engine diagnostics are excluded.
 

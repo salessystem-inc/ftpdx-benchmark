@@ -1,0 +1,302 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="849.6pt" height="388.8pt" viewBox="0 0 849.6 388.8" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <title>Upload · FTPDX v2.7.39 · target 100 ms</title>
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:title>Upload · FTPDX v2.7.39 · target 100 ms</dc:title>
+    <dc:description>Added TCP stream latency · calibrated 101.61 / 101.53 ms (before / after). 525 files · 18,000,000 bytes · 5 scored runs/client/direction · plain FTP, binary mode
+Bars: median; whiskers: min–max. Fresh profiles; FTPDX Auto-Turbo ON, backup OFF.
+Modelled stream delay, not measurements of user Internet connections. GUI polling adds observation overhead.</dc:description>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>publish_v2739_latency.py / matplotlib</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 388.8 
+L 849.6 388.8 
+L 849.6 0 
+L 0 0 
+z
+" style="fill: #ffffff"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 178.416 299.376 
+L 824.112 299.376 
+L 824.112 104.976 
+L 178.416 104.976 
+z
+" style="fill: #ffffff"/>
+   </g>
+   <g id="matplotlib.axis_1">
+    <g id="xtick_1">
+     <g id="line2d_1">
+      <path d="M 178.416 299.376 
+L 178.416 104.976 
+" clip-path="url(#pe0e90a5bdb)" style="fill: none; stroke: #b0b0b0; stroke-opacity: 0.17; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_2">
+      <defs>
+       <path id="ma8afbf33c2" d="M 0 0 
+L 0 3.5 
+" style="stroke: #000000; stroke-width: 0.8"/>
+      </defs>
+      <g>
+       <use xlink:href="#ma8afbf33c2" x="178.416" y="299.376" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_1">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: middle" x="178.416" y="313.974438" transform="rotate(-0 178.416 313.974438)">0</text>
+     </g>
+    </g>
+    <g id="xtick_2">
+     <g id="line2d_3">
+      <path d="M 286.799956 299.376 
+L 286.799956 104.976 
+" clip-path="url(#pe0e90a5bdb)" style="fill: none; stroke: #b0b0b0; stroke-opacity: 0.17; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_4">
+      <g>
+       <use xlink:href="#ma8afbf33c2" x="286.799956" y="299.376" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_2">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: middle" x="286.799956" y="313.974438" transform="rotate(-0 286.799956 313.974438)">80</text>
+     </g>
+    </g>
+    <g id="xtick_3">
+     <g id="line2d_5">
+      <path d="M 395.183912 299.376 
+L 395.183912 104.976 
+" clip-path="url(#pe0e90a5bdb)" style="fill: none; stroke: #b0b0b0; stroke-opacity: 0.17; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_6">
+      <g>
+       <use xlink:href="#ma8afbf33c2" x="395.183912" y="299.376" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_3">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: middle" x="395.183912" y="313.974438" transform="rotate(-0 395.183912 313.974438)">160</text>
+     </g>
+    </g>
+    <g id="xtick_4">
+     <g id="line2d_7">
+      <path d="M 503.567868 299.376 
+L 503.567868 104.976 
+" clip-path="url(#pe0e90a5bdb)" style="fill: none; stroke: #b0b0b0; stroke-opacity: 0.17; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_8">
+      <g>
+       <use xlink:href="#ma8afbf33c2" x="503.567868" y="299.376" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_4">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: middle" x="503.567868" y="313.974438" transform="rotate(-0 503.567868 313.974438)">240</text>
+     </g>
+    </g>
+    <g id="xtick_5">
+     <g id="line2d_9">
+      <path d="M 611.951825 299.376 
+L 611.951825 104.976 
+" clip-path="url(#pe0e90a5bdb)" style="fill: none; stroke: #b0b0b0; stroke-opacity: 0.17; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_10">
+      <g>
+       <use xlink:href="#ma8afbf33c2" x="611.951825" y="299.376" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_5">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: middle" x="611.951825" y="313.974438" transform="rotate(-0 611.951825 313.974438)">320</text>
+     </g>
+    </g>
+    <g id="xtick_6">
+     <g id="line2d_11">
+      <path d="M 720.335781 299.376 
+L 720.335781 104.976 
+" clip-path="url(#pe0e90a5bdb)" style="fill: none; stroke: #b0b0b0; stroke-opacity: 0.17; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_12">
+      <g>
+       <use xlink:href="#ma8afbf33c2" x="720.335781" y="299.376" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_6">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: middle" x="720.335781" y="313.974438" transform="rotate(-0 720.335781 313.974438)">400</text>
+     </g>
+    </g>
+    <g id="text_7">
+     <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: middle" x="501.264" y="335.652563" transform="rotate(-0 501.264 335.652563)">GUI completion time (seconds) · lower is faster</text>
+    </g>
+   </g>
+   <g id="matplotlib.axis_2">
+    <g id="ytick_1">
+     <g id="line2d_13">
+      <defs>
+       <path id="m39ed0345f1" d="M 0 0 
+L -3.5 0 
+" style="stroke: #000000; stroke-width: 0.8"/>
+      </defs>
+      <g>
+       <use xlink:href="#m39ed0345f1" x="178.416" y="127.712261" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_8">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: end" x="171.416" y="131.51148" transform="rotate(-0 171.416 131.51148)">FTPDX v2.7.39</text>
+     </g>
+    </g>
+    <g id="ytick_2">
+     <g id="line2d_14">
+      <g>
+       <use xlink:href="#m39ed0345f1" x="178.416" y="177.354754" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_9">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: end" x="171.416" y="181.153973" transform="rotate(-0 171.416 181.153973)">FileZilla 3.72.1</text>
+     </g>
+    </g>
+    <g id="ytick_3">
+     <g id="line2d_15">
+      <g>
+       <use xlink:href="#m39ed0345f1" x="178.416" y="226.997246" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_10">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: end" x="171.416" y="230.796465" transform="rotate(-0 171.416 230.796465)">FFFTP (c0347d1)</text>
+     </g>
+    </g>
+    <g id="ytick_4">
+     <g id="line2d_16">
+      <g>
+       <use xlink:href="#m39ed0345f1" x="178.416" y="276.639739" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_11">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: end" x="171.416" y="280.438957" transform="rotate(-0 171.416 280.438957)">WinSCP 6.7.2</text>
+     </g>
+    </g>
+   </g>
+   <g id="patch_3">
+    <path d="M 178.416 113.812364 
+L 281.30852 113.812364 
+L 281.30852 141.612159 
+L 178.416 141.612159 
+z
+" clip-path="url(#pe0e90a5bdb)" style="fill: #0875b8"/>
+   </g>
+   <g id="patch_4">
+    <path d="M 178.416 163.454856 
+L 333.24264 163.454856 
+L 333.24264 191.254652 
+L 178.416 191.254652 
+z
+" clip-path="url(#pe0e90a5bdb)" style="fill: #62758b"/>
+   </g>
+   <g id="patch_5">
+    <path d="M 178.416 213.097348 
+L 560.412143 213.097348 
+L 560.412143 240.897144 
+L 178.416 240.897144 
+z
+" clip-path="url(#pe0e90a5bdb)" style="fill: #7d8fa1"/>
+   </g>
+   <g id="patch_6">
+    <path d="M 178.416 262.739841 
+L 642.347609 262.739841 
+L 642.347609 290.539636 
+L 178.416 290.539636 
+z
+" clip-path="url(#pe0e90a5bdb)" style="fill: #9aa9b9"/>
+   </g>
+   <g id="LineCollection_1">
+    <path d="M 280.721624 127.712261 
+L 281.721136 127.712261 
+" clip-path="url(#pe0e90a5bdb)" style="fill: none; stroke: #182939; stroke-width: 1.6"/>
+    <path d="M 333.213292 177.354754 
+L 333.452312 177.354754 
+" clip-path="url(#pe0e90a5bdb)" style="fill: none; stroke: #182939; stroke-width: 1.6"/>
+    <path d="M 560.254182 226.997246 
+L 560.74567 226.997246 
+" clip-path="url(#pe0e90a5bdb)" style="fill: none; stroke: #182939; stroke-width: 1.6"/>
+    <path d="M 641.789787 276.639739 
+L 642.945496 276.639739 
+" clip-path="url(#pe0e90a5bdb)" style="fill: none; stroke: #182939; stroke-width: 1.6"/>
+   </g>
+   <g id="line2d_17">
+    <defs>
+     <path id="mcd37e3e7b7" d="M 0 5 
+L 0 -5 
+" style="stroke: #182939"/>
+    </defs>
+    <g clip-path="url(#pe0e90a5bdb)">
+     <use xlink:href="#mcd37e3e7b7" x="280.721624" y="127.712261" style="fill: #1f77b4; stroke: #182939"/>
+     <use xlink:href="#mcd37e3e7b7" x="333.213292" y="177.354754" style="fill: #1f77b4; stroke: #182939"/>
+     <use xlink:href="#mcd37e3e7b7" x="560.254182" y="226.997246" style="fill: #1f77b4; stroke: #182939"/>
+     <use xlink:href="#mcd37e3e7b7" x="641.789787" y="276.639739" style="fill: #1f77b4; stroke: #182939"/>
+    </g>
+   </g>
+   <g id="line2d_18">
+    <g clip-path="url(#pe0e90a5bdb)">
+     <use xlink:href="#mcd37e3e7b7" x="281.721136" y="127.712261" style="fill: #1f77b4; stroke: #182939"/>
+     <use xlink:href="#mcd37e3e7b7" x="333.452312" y="177.354754" style="fill: #1f77b4; stroke: #182939"/>
+     <use xlink:href="#mcd37e3e7b7" x="560.74567" y="226.997246" style="fill: #1f77b4; stroke: #182939"/>
+     <use xlink:href="#mcd37e3e7b7" x="642.945496" y="276.639739" style="fill: #1f77b4; stroke: #182939"/>
+    </g>
+   </g>
+   <g id="patch_7">
+    <path d="M 178.416 299.376 
+L 178.416 104.976 
+" style="fill: none; stroke: #c3ccd4; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="patch_8">
+    <path d="M 178.416 299.376 
+L 824.112 299.376 
+" style="fill: none; stroke: #c3ccd4; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="text_12">
+    <text style="font-size: 10px; font-family: 'DejaVu Sans'; fill: #172a3a" transform="translate(293.334373 124.87273)">75.947 s</text>
+    <text style="font-size: 10px; font-family: 'DejaVu Sans'; fill: #172a3a" transform="translate(293.334373 136.070543)">[75.513–76.251]</text>
+   </g>
+   <g id="text_13">
+    <text style="font-size: 10px; font-family: 'DejaVu Sans'; fill: #172a3a" transform="translate(345.065549 174.515223)">114.280 s</text>
+    <text style="font-size: 10px; font-family: 'DejaVu Sans'; fill: #172a3a" transform="translate(345.065549 185.713035)">[114.258–114.435]</text>
+   </g>
+   <g id="text_14">
+    <text style="font-size: 10px; font-family: 'DejaVu Sans'; fill: #172a3a" transform="translate(572.358908 224.157715)">281.958 s</text>
+    <text style="font-size: 10px; font-family: 'DejaVu Sans'; fill: #172a3a" transform="translate(572.358908 235.355527)">[281.841–282.204]</text>
+   </g>
+   <g id="text_15">
+    <text style="font-size: 10px; font-family: 'DejaVu Sans'; fill: #172a3a" transform="translate(654.558734 273.800207)">342.436 s</text>
+    <text style="font-size: 10px; font-family: 'DejaVu Sans'; fill: #172a3a" transform="translate(654.558734 284.99802)">[342.024–342.877]</text>
+   </g>
+  </g>
+  <g id="text_16">
+   <text style="font-weight: 700; font-size: 18px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #102d43" x="33.984" y="37.005188" transform="rotate(-0 33.984 37.005188)">Upload · FTPDX v2.7.39 · target 100 ms</text>
+  </g>
+  <g id="text_17">
+   <text style="font-size: 10.5px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #425669" x="33.984" y="58.522359" transform="rotate(-0 33.984 58.522359)">Added TCP stream latency · calibrated 101.61 / 101.53 ms (before / after)</text>
+  </g>
+  <g id="text_18">
+   <text style="font-size: 8.5px; font-family: 'DejaVu Sans'; fill: #516476" transform="translate(33.984 350.512781)">525 files · 18,000,000 bytes · 5 scored runs/client/direction · plain FTP, binary mode</text>
+   <text style="font-size: 8.5px; font-family: 'DejaVu Sans'; fill: #516476" transform="translate(33.984 361.968523)">Bars: median; whiskers: min–max. Fresh profiles; FTPDX Auto-Turbo ON, backup OFF.</text>
+   <text style="font-size: 8.5px; font-family: 'DejaVu Sans'; fill: #516476" transform="translate(33.984 373.424266)">Modelled stream delay, not measurements of user Internet connections. GUI polling adds observation overhead.</text>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="pe0e90a5bdb">
+   <rect x="178.416" y="104.976" width="645.696" height="194.4"/>
+  </clipPath>
+ </defs>
+</svg>

@@ -14,6 +14,7 @@ Within each cohort: one Windows runner, 525 files / 18,000,000 bytes (18 MB deci
 | --- | ---: | ---: | ---: | ---: |
 | [30 ms](results/v2739/wan30-52693087299-1/README.md) | 34.702 / 18.886 s | 37.902 / 25.277 s | 90.828 / 66.003 s | 111.292 / 81.590 s |
 | [50 ms](results/v2739/wan50-52739034188-1/README.md) | 47.714 / 27.065 s | 60.129 / 39.864 s | 145.806 / 106.535 s | 181.263 / 131.545 s |
+| [100 ms](results/v2739/wan100-52739034188-1/README.md) | 75.947 / 44.001 s | 114.280 / 74.601 s | 281.958 / 206.898 s | 342.436 / 255.788 s |
 
 ![FTPDX v2.7.39 measured upload cohorts](results/v2739/upload.svg)
 
@@ -34,6 +35,14 @@ Within each cohort: one Windows runner, 525 files / 18,000,000 bytes (18 MB deci
 ![FTPDX v2.7.39 download, target 50 ms](results/v2739/wan50-52739034188-1/download.svg)
 
 [All trials, calibration and provenance](results/v2739/wan50-52739034188-1/README.md)
+
+### 100 ms
+
+![FTPDX v2.7.39 upload, target 100 ms](results/v2739/wan100-52739034188-1/upload.svg)
+
+![FTPDX v2.7.39 download, target 100 ms](results/v2739/wan100-52739034188-1/download.svg)
+
+[All trials, calibration and provenance](results/v2739/wan100-52739034188-1/README.md)
 
 ## Conditions and interpretation
 

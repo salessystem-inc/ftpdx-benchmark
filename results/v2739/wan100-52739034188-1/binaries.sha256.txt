@@ -1,0 +1,9 @@
+
+Algorithm : SHA256
+Hash      : 47C975B2680F4CCB05842E1C9240FF7739030F5649B08172A5D7A3959F6B096D
+Path      : D:\a\ftpdx-benchmark\ftpdx-benchmark\upstream\bin\Release\net10.0-windows\FTPDX.exe
+
+Algorithm : SHA256
+Hash      : 66B00BC1205B5834EE91A2205E6DC0D3D205C1D87A3E0C20B2E3FB4CE2A44E96
+Path      : D:\a\ftpdx-benchmark\ftpdx-benchmark\upstream-ffftp\Release\x64\ffftp.exe
+
