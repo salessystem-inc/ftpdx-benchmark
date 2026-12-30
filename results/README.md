@@ -1,3 +1,15 @@
+<!-- v2739-history-entry:start -->
+# Latest results / 最新結果 — FTPDX v2.7.39
+
+[Qualified v2.7.39 WAN GUI results / 最新の検証済み結果](../results/v2739/README.md) · [English overview](../README.md) · [日本語](../README.ja.md)
+
+**The material below is older measurement and technical history.** References to “latest”, “qualified” or “unqualified” describe those historical releases and dates, not the current v2.7.39 publication. [Original document at the preserved historical commit](https://github.com/salessystem-inc/ftpdx-benchmark/blob/a9eda2a8c6f6d3e1916c65beafc66ab9645c89c7/results/README.md).
+
+**以下は旧版の測定履歴・技術履歴です。** 本文中の「最新」「成立」「未成立」等は過去時点の記録であり、現在のv2.7.39の公開状況を示すものではありません。旧数値・原本リンクは履歴として保持しています。
+
+---
+<!-- v2739-history-entry:end -->
+
 # Results / 測定結果
 
 ## Official GUI benchmark / 正式GUI比較

@@ -1,0 +1,47 @@
+MSBuild version 17.14.60+43b635718 for .NET Framework
+Build started 12/30/2026 6:16:19 AM.
+
+     1>Project "D:\a\ftpdx-benchmark\ftpdx-benchmark\upstream-ffftp\ffftp.vcxproj" on node 1 (default targets).
+     1>PrepareForBuild:
+         Creating directory "Release\x64\".
+         Structured output is enabled. The formatting of compiler diagnostics will reflect the error hierarchy. See https://aka.ms/cpp/structured-output for more details.
+         Creating directory "Release\x64\ffftp.tlog\".
+       InitializeBuildStatus:
+         Creating "Release\x64\ffftp.tlog\unsuccessfulbuild" because "AlwaysCreate" was specified.
+         Touching "Release\x64\ffftp.tlog\unsuccessfulbuild".
+       ComputeStdModulesCompileInputs:
+         Reading library manifest file 'C:\Program Files\Microsoft Visual Studio\2022\Enterprise\VC\Tools\MSVC\14.44.35207\modules\modules.json' which provides data for library 'microsoft/STL'.
+         Adding module source 'C:\Program Files\Microsoft Visual Studio\2022\Enterprise\VC\Tools\MSVC\14.44.35207\modules\std.ixx' from library 'microsoft/STL' to be built with this project.
+         Adding module source 'C:\Program Files\Microsoft Visual Studio\2022\Enterprise\VC\Tools\MSVC\14.44.35207\modules\std.compat.ixx' from library 'microsoft/STL' to be built with this project.
+       MakeDirsForCl:
+         Creating directory "D:\a\ftpdx-benchmark\ftpdx-benchmark\upstream-ffftp\Release\x64\microsoft\STL".
+       SetModuleDependencies:
+         Creating directory "Release\x64\ffftp_MD.tlog\".
+       ClCompile:
+         C:\Program Files\Microsoft Visual Studio\2022\Enterprise\VC\Tools\MSVC\14.44.35207\bin\HostX86\x64\CL.exe /c /Zi /nologo /W3 /WX /diagnostics:column /sdl /MP /O2 /GL /D CODE_ANALYSIS /D _WINDOWS /D WIN32 /D _WIN32_WINNT=_WIN32_WINNT_WIN10 /D NDEBUG /D _UNICODE /D UNICODE /Gm- /EHsc /MT /GS /fp:precise /Zc:wchar_t /Zc:forScope /Zc:inline /std:c++latest /Yc"common.h" /Fp"Release\x64\ffftp.pch" /Fo"Release\x64\\" /Fd"Release\x64\vc143.pdb" /external:anglebrackets /external:W3 /analyze:external- /Gd /TP /analyze /analyze:projectdirectory"D:\a\ftpdx-benchmark\ftpdx-benchmark\upstream-ffftp" /analyze:rulesetdirectory";C:\Program Files\Microsoft Visual Studio\2022\Enterprise\Team Tools\Static Analysis Tools\\Rule Sets;" /analyze:ruleset"C:\Program Files\Microsoft Visual Studio\2022\Enterprise\Team Tools\Static Analysis Tools\Rule Sets\AllRules.ruleset" /analyze:quiet /analyze:plugin"C:\Program Files\Microsoft Visual Studio\2022\Enterprise\VC\Tools\MSVC\14.44.35207\bin\HostX86\x64\EspXEngine.dll" /FC /errorReport:queue main.cpp
+         main.cpp
+     1>D:\a\ftpdx-benchmark\ftpdx-benchmark\upstream-ffftp\common.h(1295,37): error C2760: syntax error: 'MSGBOXPARAMSW' was unexpected here; expected '(' [D:\a\ftpdx-benchmark\ftpdx-benchmark\upstream-ffftp\ffftp.vcxproj]
+         (compiling source file 'main.cpp')
+             D:\a\ftpdx-benchmark\ftpdx-benchmark\upstream-ffftp\common.h(1295,37):
+             a type operand of 'sizeof' must be enclosed in parentheses '()'
+         
+     1>D:\a\ftpdx-benchmark\ftpdx-benchmark\upstream-ffftp\common.h(1295,50): error C3878: syntax error: unexpected token ',' following 'simple-declaration' [D:\a\ftpdx-benchmark\ftpdx-benchmark\upstream-ffftp\ffftp.vcxproj]
+         (compiling source file 'main.cpp')
+         
+     1>D:\a\ftpdx-benchmark\ftpdx-benchmark\upstream-ffftp\common.h(1295,169): error C2760: syntax error: '}' was unexpected here; expected ';' [D:\a\ftpdx-benchmark\ftpdx-benchmark\upstream-ffftp\ffftp.vcxproj]
+         (compiling source file 'main.cpp')
+         
+     1>Done Building Project "D:\a\ftpdx-benchmark\ftpdx-benchmark\upstream-ffftp\ffftp.vcxproj" (default targets) -- FAILED.
+
+Build FAILED.
+
+       "D:\a\ftpdx-benchmark\ftpdx-benchmark\upstream-ffftp\ffftp.vcxproj" (default target) (1) ->
+       (ClCompile target) -> 
+         D:\a\ftpdx-benchmark\ftpdx-benchmark\upstream-ffftp\common.h(1295,37): error C2760: syntax error: 'MSGBOXPARAMSW' was unexpected here; expected '(' [D:\a\ftpdx-benchmark\ftpdx-benchmark\upstream-ffftp\ffftp.vcxproj]
+         D:\a\ftpdx-benchmark\ftpdx-benchmark\upstream-ffftp\common.h(1295,50): error C3878: syntax error: unexpected token ',' following 'simple-declaration' [D:\a\ftpdx-benchmark\ftpdx-benchmark\upstream-ffftp\ffftp.vcxproj]
+         D:\a\ftpdx-benchmark\ftpdx-benchmark\upstream-ffftp\common.h(1295,169): error C2760: syntax error: '}' was unexpected here; expected ';' [D:\a\ftpdx-benchmark\ftpdx-benchmark\upstream-ffftp\ffftp.vcxproj]
+
+    0 Warning(s)
+    3 Error(s)
+
+Time Elapsed 00:00:11.79

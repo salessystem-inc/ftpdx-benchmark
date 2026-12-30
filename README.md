@@ -1,119 +1,46 @@
 # FTPDX Benchmark
 
-[日本語](README.ja.md) | English
+[日本語](README.ja.md)
 
-An open, reproducible comparison project commissioned by the FTPDX developer and designed with AI assistance. Not independent certification or an endorsement by OpenAI.
+A public comparison project commissioned by the FTPDX developer and designed/executed with AI assistance. It is not an independent certification or an endorsement by OpenAI.
 
-<!-- four-client-latest:start -->
-## Latest four-client WAN comparison — FTPDX v2.4.10 · 30 ms
+## Latest measured results — FTPDX v2.7.39
 
-Same Windows runner, 525 files / 18 MB, 30 ms calibrated added TCP stream delay. FTPDX v2.4.10, WinSCP 6.7.2, FFFTP pinned source, FileZilla Client 3.72.1. Median GUI completion of five per direction, all 48 trials verified and 65 ports calibrated before/after. Default settings; not a complete Internet or packet RTT emulation.
+Actual desktop GUI comparisons with **target added TCP stream delays of at least 30 ms**. This is a model of network latency, not a measurement of real user connection distributions, Internet performance or packet RTT. Only completed, calibrated and fully qualified cohorts for this product version appear below.
 
-![Upload 30ms](results/v2410/wan30-51563509037-1/upload.svg)
+Within each cohort: one Windows runner, 525 files / 18,000,000 bytes (18 MB decimal), 83 directories, five scored trials per client/direction. Values are median seconds to GUI completion; lower is faster. Chart whiskers show all five observations' minimum–maximum, not confidence intervals.
 
-![Download 30ms](results/v2410/wan30-51563509037-1/download.svg)
+| Target added delay | FTPDX upload / download | FileZilla upload / download | FFFTP upload / download | WinSCP upload / download |
+| --- | ---: | ---: | ---: | ---: |
+| [30 ms](results/v2739/wan30-52693087299-1/README.md) | 34.702 / 18.886 s | 37.902 / 25.277 s | 90.828 / 66.003 s | 111.292 / 81.590 s |
 
-[詳細 / Full report](results/v2410/wan30-51563509037-1/README.md) · [Actions](https://github.com/salessystem-inc/ftpdx-benchmark/actions/runs/51563509037)
+### 30 ms
 
-[直接ループバック比較 / Direct loopback](results/v2410/direct-51563509037-1/README.md)
+![FTPDX v2.7.39 upload, target 30 ms](results/v2739/wan30-52693087299-1/upload.svg)
 
-[全 v2.4.10 結果 / All v2.4.10 results](results/v2410/README.md)
-<!-- four-client-latest:end -->
+![FTPDX v2.7.39 download, target 30 ms](results/v2739/wan30-52693087299-1/download.svg)
 
-## Four-client WAN comparison — 50 and 100 ms
+[All trials, calibration and provenance](results/v2739/wan30-52693087299-1/README.md)
 
-In addition to the fixed 30 ms headline cohort, all 48 trials passed at both 50 and 100 ms. FTPDX v1.9.0 has the shortest observed upload and download medians in both additional cohorts.
+## Conditions and interpretation
 
-| Added delay | FTPDX upload / download | FileZilla Client | FFFTP | WinSCP |
-|---:|---:|---:|---:|---:|
-| 30 ms | 37.997 / 18.951 s | 37.922 / 25.326 s | 90.830 / 66.085 s | 111.407 / 81.824 s |
-| 50 ms | **49.183 / 26.553 s** | 59.822 / 39.578 s | 145.605 / 106.427 s | 181.233 / 130.720 s |
-| 100 ms | **79.102 / 43.099 s** | 113.414 / 74.055 s | 280.713 / 205.591 s | 339.940 / 251.918 s |
+Plain FTP, passive/binary transfer, fresh profiles and a new destination per trial. FTPDX uses Auto-Turbo ON and pre-upload backup OFF. FTPDX/FFFTP are built from pinned source; WinSCP 6.7.2/FileZilla 3.72.1 use fixed distributions. This compares complete GUI products with their measured settings, not engines forced to a common worker count.
 
-### 50 ms
-![Upload 50 ms](results/four-client-wan/windows-49867555328-1-50ms/upload.svg)
-![Download 50 ms](results/four-client-wan/windows-49867555328-1-50ms/download.svg)
+The target 30 ms cohort calibrated to approximately 32 ms; exact before/after calibration appears in each chart and cohort report. Different latency cohorts use different runners. GUI/automation observation overhead and 0.1-second polling are included without subtracting estimated overhead. All 48 attempts (8 preflight + 40 scored), manifest/GUI/selection/calibration gates and original Actions links are disclosed.
 
-### 100 ms
-![Upload 100 ms](results/four-client-wan/windows-49867555328-1-100ms/upload.svg)
-![Download 100 ms](results/four-client-wan/windows-49867555328-1-100ms/download.svg)
+Rankings and ratios apply to these measured settings, directions and workload. They do not establish FTPS/SFTP, overwrite/backup, large-file or all-server performance, nor resolution of device-specific transfer failures or long-running UI log stalls.
 
-At 100 ms, FTPDX relative upload/download speed: 1.43x/1.72x vs FileZilla, 3.55x/4.77x vs FFFTP, 4.30x/5.85x vs WinSCP.
+## Evidence and regeneration
 
-Each condition is an independent same-runner cohort: 525 files / 18 MB, five trials per direction. Runners differ across conditions. Added TCP stream delay is not actual Internet speed or a universal ranking. FileZilla has the slightly shorter 30 ms upload median.
+- [All accepted v2.7.39 cohorts and evidence](results/v2739/README.md)
+- [Pinned product commit](https://github.com/salessystem-inc/ftpdx/commit/43c182fe44fffebac7fc58a02e90d1da929a6b45) · [GitHub Actions](https://github.com/salessystem-inc/ftpdx-benchmark/actions)
+- [Independent publication generator](tools/publish_v2739_latency.py) — recomputes only explicitly listed qualified GUI cohorts. Python 3.10+ and matplotlib.
+- [Evidence revalidation guide and scripts](tools/v2739/README.md) — recheck the original evidence with Python's standard library.
 
-[50 ms evidence](results/four-client-wan/windows-49867555328-1-50ms/README.md) · [100 ms evidence](results/four-client-wan/windows-49867555328-1-100ms/README.md) · [All profiles](results/four-client-wan/README.md) · [Remaining 10/200 ms validation](https://github.com/salessystem-inc/ftpdx-benchmark/actions/runs/49968062593)
+## Historical measurements
 
-## Fixed competitor coverage
+[Original pre-update English README](https://github.com/salessystem-inc/ftpdx-benchmark/blob/a9eda2a8c6f6d3e1916c65beafc66ab9645c89c7/README.md) · [Original Japanese README](https://github.com/salessystem-inc/ftpdx-benchmark/blob/a9eda2a8c6f6d3e1916c65beafc66ab9645c89c7/README.ja.md) · [English snapshot](README.pre-v2739.md) · [Japanese snapshot](README.ja.pre-v2739.md)
 
-Every FTPDX release-performance review accounts for [WinSCP](https://winscp.net/eng/index.php), [FFFTP](https://github.com/ffftp/ffftp), and [FileZilla Client](https://filezilla-project.org/). Missing or unqualified results remain explicit; historical measurements from other runners are not substitutes. [Comparison policy and qualification status](docs/competitor-comparison.md).
+[Earlier v2.4.10](https://github.com/salessystem-inc/ftpdx-benchmark/tree/a9eda2a8c6f6d3e1916c65beafc66ab9645c89c7/results/v2410) · [Earlier WAN cohorts](https://github.com/salessystem-inc/ftpdx-benchmark/tree/a9eda2a8c6f6d3e1916c65beafc66ab9645c89c7/results/four-client-wan) · [All historical results](https://github.com/salessystem-inc/ftpdx-benchmark/tree/a9eda2a8c6f6d3e1916c65beafc66ab9645c89c7/results)
 
-### Latest qualification checkpoint
-
-- [Qualified four-client WAN results](results/four-client-wan/README.md): 30, 50 and 100 ms cohorts automatically published. [10/50/100/200 ms additional matrix](https://github.com/salessystem-inc/ftpdx-benchmark/actions/runs/49867555328). [Direct-loopback engineering archive](results/four-client/README.md) retained separately.
-- [WAN results and calibration evidence](results/wan/matrix-windows-49742457320-1/README.md): six qualified v1.8.1 conditions through 200 ms (30 ms is a [separate cohort](results/wan/windows-49720386854-1/README.md)). At 200 ms, upload 3.77x and download 5.52x vs FFFTP within the same runner.
-
-
-## FTPDX v1.9.0 — verified 30 ms WAN comparison
-
-![Upload](results/wan/windows-49744823044-1/upload.svg)
-![Download](results/wan/windows-49744823044-1/download.svg)
-
-Same Windows runner, 525 files / 18 MB, 30 ms added TCP stream delay: FTPDX vs FFFTP upload 36.002 vs 85.898 s (2.39x); download 17.652 vs 63.268 s (3.58x). All 20 scored trials verified. WinSCP and FileZilla were not included in this earlier cohort. [Trials, calibration and evidence](results/wan/windows-49744823044-1/README.md). Earlier version WAN results use a different runner.
-
-## WAN v0.5 — verified Windows 30 ms added TCP stream delay
-
-[Verified graphs and report](results/wan/windows-49720386854-1/README.md) · [Actions evidence](https://github.com/salessystem-inc/ftpdx-benchmark/actions/runs/49720386854)
-
-![WAN upload](results/wan/windows-49720386854-1/upload.svg)
-
-![WAN download](results/wan/windows-49720386854-1/download.svg)
-
-FTPDX v1.8.1 versus FFFTP, same Windows runner, 525 files / 18 MB, five repetitions per client and direction, 20/20 verified scored trials. Upload 36.937 vs 87.038 s (2.36x); download 18.869 vs 64.408 s (3.41x). Calibrated Toxiproxy TCP stream delay, not packet RTT, actual Internet performance or a universal ranking. Retain direct-loopback results favoring FFFTP on upload. [Additional direct-loopback repeat](results/gui/windows-49720386808-1/README.md) · [Upload optimization research](docs/upload-performance-next.md)
-
-## Local engineering diagnostics (not headline comparisons)
-
-[v2.0.0 performance verification (525/5,000 files)](docs/v200-performance-review.md): local version comparison, ranges, original evidence, and the qualified v1.9.0 10 ms checkpoint. v2.0.0 WAN results remain a separate release cohort.
-
-[Four clients, direct loopback](results/four-client/windows-49759601032-1/README.md) · [525/5,000/10,000 files](results/scaled/windows-49747063784-1/README.md) · [Version comparison](results/version-ab/README.md) · [Earlier GUI comparisons](results/gui/README.md). All original results, including unfavorable ones, are retained.
-
-## Resources
-
-- [FileZilla low-latency performance research](docs/filezilla-performance-research.md)
-
-- [WAN v0.5 method and calibration](docs/wan-v0.5.md)
-- [WAN GUI results](results/wan/README.md)
-- [v0.6 reliability calibration](docs/reliability-v0.6.md)
-
-- [GUI validation status / GUI検証結果](results/gui-validation/README.md)
-
-- [Benchmark methodology](docs/methodology.md)
-- [Reproduction guide](docs/reproduction.md)
-- [Synthetic datasets](datasets/cases.json)
-- [Engineering pilot](docs/engineering-pilot.md)
-- [Automation status and scope](docs/automation-status.md)
-- [Results and evidence requirements](results/README.md)
-- [GitHub Actions](https://github.com/salessystem-inc/ftpdx-benchmark/actions)
-- [Published evidence releases](https://github.com/salessystem-inc/ftpdx-benchmark/releases)
-
-## Official comparison policy
-
-Actual desktop GUI vs actual desktop GUI, source-built, same OS and same GitHub-hosted runner. CLI vs CLI is deferred until the public FTPDX CLI exists. Core adapter vs CLI measurements are historical engineering diagnostics and excluded from product comparisons and marketing.
-
-- [Strict GUI benchmark method](docs/gui-benchmark.md)
-- [Windows source-built GUI transfer benchmark workflow](https://github.com/salessystem-inc/ftpdx-benchmark/actions/workflows/gui-source-windows.yml): first validate GUI upload/download and full SHA-256 equality, then perform five scored repetitions per product/direction only if GUI terminal markers are confirmed. Release publishing is gated on eligible scored results.
-- [Linux GUI source build workflow](https://github.com/salessystem-inc/ftpdx-benchmark/actions/workflows/gui-source-linux.yml): builds FTPDX and FileZilla from public source, then verifies application launch. GUI transfer validation remains separate.
-- [Results](results/README.md): the first Windows GUI comparison is published. Other cohorts remain pending. Failed setup/automation is not product failure.
-
-## Local tools
-
-Python 3.10+ (standard library only).
-
-```sh
-python -m unittest discover -s tests -v
-python tools/dataset.py generate A work/source
-python tools/dataset.py manifest work/source work/source.json
-python tools/summarize.py results/runs.csv
-```
-
-All scored attempts must be disclosed, including unsuccessful and unfavorable results. A client must never be declared faster on the basis of simulated or missing measurements.
+Earlier versions, direct/0 ms and core-engine diagnostics remain historical evidence and do not enter the latest GUI graphs. Unfavorable results and unsuccessful setup attempts remain preserved.

@@ -1,0 +1,62 @@
+{
+  "schema": 1,
+  "kind": "v2739_wan_evidence_validator_source_package",
+  "product_version": "2.7.39",
+  "product_sha": "43c182fe44fffebac7fc58a02e90d1da929a6b45",
+  "harness_sha": "1de0e576747ac3cb4274bd4f6b82baaf51bd136b",
+  "historical_correction_profile_key": "wan30",
+  "files": [
+    {
+      "path": "README.md",
+      "bytes": 7224,
+      "sha256": "6685289ba1153c9c1ffeb76fc4e8af8ad02031438a907c525ceffb43df8753cf"
+    },
+    {
+      "path": "correction_manifest.json",
+      "bytes": 2774,
+      "sha256": "5378cefde4e7a376282dc0d6060dc3a4425c565cbc6ee7754909841d93c79cbb"
+    },
+    {
+      "path": "pinned/1de0e576747ac3cb4274bd4f6b82baaf51bd136b/tools/gui_report.py",
+      "bytes": 11911,
+      "sha256": "690c88e936ddee42d7e8a65c025bf3eaf4da1b13761e2f34dd76fef9f31c9895"
+    },
+    {
+      "path": "pinned/1de0e576747ac3cb4274bd4f6b82baaf51bd136b/tools/publish_four_client.py",
+      "bytes": 9509,
+      "sha256": "fbd3686ff07033371c6c720055295cbb52fc2a4b76f00ed6f550a3e543e4ed36"
+    },
+    {
+      "path": "pinned/1de0e576747ac3cb4274bd4f6b82baaf51bd136b/tools/publish_four_client_wan.py",
+      "bytes": 6441,
+      "sha256": "7cf1621dd3e07e81b453a139be162c1e3f5eb11297a8ac9ec14ad8d28db9e616"
+    },
+    {
+      "path": "pinned/1de0e576747ac3cb4274bd4f6b82baaf51bd136b/wan/report_four_client_v2.py",
+      "bytes": 2811,
+      "sha256": "e9aaec59f2666182c67dc49ddd40046822c2b270f444b6cb90d6a923d37a2e77"
+    },
+    {
+      "path": "pinned/1de0e576747ac3cb4274bd4f6b82baaf51bd136b/wan/run_windows.py",
+      "bytes": 7637,
+      "sha256": "9a3c1dbc95a891a085d800f3361d011d99d7eb46f6a9e3dedf8a8ec1434d6198"
+    },
+    {
+      "path": "verify_wan_evidence.py",
+      "bytes": 30503,
+      "sha256": "c8f16b082d8fb1e1e35dbbdb714f72e64501e47395a1f4e5d2fb6c41c8f6d335"
+    }
+  ],
+  "source_scope": "Validator and separately fetched pinned report inspection copies; no artifact code is executed. Dependency hashes are explicit; this is not a whole Git checkout.",
+  "validated_reference": {
+    "run_id": 52693087299,
+    "workflow_sha": "54971096d495d34f278a246e80641acbb4cda4dc",
+    "artifact_id": 18219513467,
+    "target_ms": 30,
+    "artifact_sha256": "1984df13e1271ab9183dc2875466cae828c7d869fcd84cdbc9c3c8fb383f7584",
+    "checks": 607,
+    "failed_checks": 0,
+    "verified_trials": 48,
+    "repeated_gui_execution": false
+  }
+}

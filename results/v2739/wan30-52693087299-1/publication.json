@@ -1,0 +1,111 @@
+{
+  "schema": 1,
+  "qualified": true,
+  "product_version": "2.7.39",
+  "product_commit": "43c182fe44fffebac7fc58a02e90d1da929a6b45",
+  "target_added_stream_latency_ms": 30,
+  "workflow_run_id": "52693087299",
+  "workflow_sha": "54971096d495d34f278a246e80641acbb4cda4dc",
+  "artifact_id": 18219513467,
+  "artifact_name": "v2739-gui-corrected-wan30-evidence",
+  "artifact_sha256": "1984df13e1271ab9183dc2875466cae828c7d869fcd84cdbc9c3c8fb383f7584",
+  "independent_verification_sha256": "adf297c74e49804a5f0a182fd30bd0f8f6a9b1b79fe04520f2ba8de504201949",
+  "all_attempts": 48,
+  "preflights": 8,
+  "scored": 40,
+  "groups": [
+    {
+      "client": "FTPDX",
+      "direction": "upload",
+      "attempts": 5,
+      "verified": 5,
+      "median_seconds": 34.702104699999836,
+      "min_seconds": 34.46775889999981,
+      "max_seconds": 34.96509480000009
+    },
+    {
+      "client": "FTPDX",
+      "direction": "download",
+      "attempts": 5,
+      "verified": 5,
+      "median_seconds": 18.88634970000021,
+      "min_seconds": 18.815328800000316,
+      "max_seconds": 18.92133160000003
+    },
+    {
+      "client": "FileZilla",
+      "direction": "upload",
+      "attempts": 5,
+      "verified": 5,
+      "median_seconds": 37.90181819999998,
+      "min_seconds": 37.809811699999955,
+      "max_seconds": 37.955570199999784
+    },
+    {
+      "client": "FileZilla",
+      "direction": "download",
+      "attempts": 5,
+      "verified": 5,
+      "median_seconds": 25.27697309999985,
+      "min_seconds": 25.26289309999993,
+      "max_seconds": 25.391220900000008
+    },
+    {
+      "client": "FFFTP",
+      "direction": "upload",
+      "attempts": 5,
+      "verified": 5,
+      "median_seconds": 90.82814240000016,
+      "min_seconds": 90.74544149999974,
+      "max_seconds": 90.95890880000002
+    },
+    {
+      "client": "FFFTP",
+      "direction": "download",
+      "attempts": 5,
+      "verified": 5,
+      "median_seconds": 66.00283529999979,
+      "min_seconds": 65.92486539999982,
+      "max_seconds": 66.17210350000005
+    },
+    {
+      "client": "WinSCP",
+      "direction": "upload",
+      "attempts": 5,
+      "verified": 5,
+      "median_seconds": 111.29183650000004,
+      "min_seconds": 111.13111860000004,
+      "max_seconds": 111.40637350000043
+    },
+    {
+      "client": "WinSCP",
+      "direction": "download",
+      "attempts": 5,
+      "verified": 5,
+      "median_seconds": 81.59016389999988,
+      "min_seconds": 81.50421290000031,
+      "max_seconds": 81.91174409999985
+    }
+  ],
+  "calibration": [
+    {
+      "stage": "before",
+      "ports": 65,
+      "median_ms": 31.9748,
+      "min_ms": 31.1755,
+      "max_ms": 33.019800000000004,
+      "tolerance_ms": 6.0
+    },
+    {
+      "stage": "after",
+      "ports": 65,
+      "median_ms": 31.945,
+      "min_ms": 31.179,
+      "max_ms": 32.9567,
+      "tolerance_ms": 6.0
+    }
+  ],
+  "scope": "Recorded actual-GUI evidence; no transfer rerun",
+  "original_actions": "https://github.com/salessystem-inc/ftpdx-benchmark/actions/runs/52693087299",
+  "original_artifact": "https://github.com/salessystem-inc/ftpdx-benchmark/actions/runs/52693087299/artifacts/18219513467"
+}

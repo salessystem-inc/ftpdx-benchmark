@@ -1,0 +1,92 @@
+[I 2026-12-30 06:18:14] concurrency model: async
+[I 2026-12-30 06:18:14] masquerade (NAT) address: 127.0.0.1
+[I 2026-12-30 06:18:14] passive ports: 41000->41063
+[I 2026-12-30 06:18:14] >>> starting FTP server on 127.0.0.2:40121, pid=2584 <<<
+[I 2026-12-30 06:18:15] 127.0.0.1:58623-[] FTP session opened (connect)
+[I 2026-12-30 06:18:15] 127.0.0.1:58623-[] FTP session closed (disconnect).
+[I 2026-12-30 06:18:15] 127.0.0.1:58626-[] FTP session opened (connect)
+[I 2026-12-30 06:18:15] 127.0.0.1:58627-[] FTP session opened (connect)
+[I 2026-12-30 06:18:15] 127.0.0.1:58626-[bench] USER 'bench' logged in.
+[I 2026-12-30 06:18:15] 127.0.0.1:58627-[bench] USER 'bench' logged in.
+[I 2026-12-30 06:18:15] 127.0.0.1:58627-[bench] STOR C:\Users\runneradmin\AppData\Local\Temp\tmpqlf8jqbr\worker-0-0.bin completed=1 bytes=34285 seconds=0.047
+[I 2026-12-30 06:18:15] 127.0.0.1:58626-[bench] STOR C:\Users\runneradmin\AppData\Local\Temp\tmpqlf8jqbr\worker-1-0.bin completed=1 bytes=34285 seconds=0.047
+[I 2026-12-30 06:18:15] 127.0.0.1:58626-[bench] STOR C:\Users\runneradmin\AppData\Local\Temp\tmpqlf8jqbr\worker-1-1.bin completed=1 bytes=34286 seconds=0.047
+[I 2026-12-30 06:18:15] 127.0.0.1:58627-[bench] STOR C:\Users\runneradmin\AppData\Local\Temp\tmpqlf8jqbr\worker-0-1.bin completed=1 bytes=34286 seconds=0.047
+[I 2026-12-30 06:18:15] 127.0.0.1:58626-[bench] STOR C:\Users\runneradmin\AppData\Local\Temp\tmpqlf8jqbr\worker-1-2.bin completed=1 bytes=34285 seconds=0.047
+[I 2026-12-30 06:18:15] 127.0.0.1:58627-[bench] STOR C:\Users\runneradmin\AppData\Local\Temp\tmpqlf8jqbr\worker-0-2.bin completed=1 bytes=34285 seconds=0.047
+[I 2026-12-30 06:18:15] 127.0.0.1:58626-[bench] STOR C:\Users\runneradmin\AppData\Local\Temp\tmpqlf8jqbr\worker-1-3.bin completed=1 bytes=34286 seconds=0.047
+[I 2026-12-30 06:18:15] 127.0.0.1:58627-[bench] STOR C:\Users\runneradmin\AppData\Local\Temp\tmpqlf8jqbr\worker-0-3.bin completed=1 bytes=34286 seconds=0.047
+[I 2026-12-30 06:18:16] 127.0.0.1:58627-[bench] STOR C:\Users\runneradmin\AppData\Local\Temp\tmpqlf8jqbr\worker-0-4.bin completed=1 bytes=34285 seconds=0.062
+[I 2026-12-30 06:18:16] 127.0.0.1:58626-[bench] STOR C:\Users\runneradmin\AppData\Local\Temp\tmpqlf8jqbr\worker-1-4.bin completed=1 bytes=34285 seconds=0.062
+[I 2026-12-30 06:18:16] 127.0.0.1:58627-[bench] STOR C:\Users\runneradmin\AppData\Local\Temp\tmpqlf8jqbr\worker-0-5.bin completed=1 bytes=34286 seconds=0.047
+[I 2026-12-30 06:18:16] 127.0.0.1:58626-[bench] STOR C:\Users\runneradmin\AppData\Local\Temp\tmpqlf8jqbr\worker-1-5.bin completed=1 bytes=34286 seconds=0.047
+[I 2026-12-30 06:18:16] 127.0.0.1:58627-[bench] STOR C:\Users\runneradmin\AppData\Local\Temp\tmpqlf8jqbr\worker-0-6.bin completed=1 bytes=34285 seconds=0.062
+[I 2026-12-30 06:18:16] 127.0.0.1:58626-[bench] STOR C:\Users\runneradmin\AppData\Local\Temp\tmpqlf8jqbr\worker-1-6.bin completed=1 bytes=34285 seconds=0.062
+[I 2026-12-30 06:18:16] 127.0.0.1:58627-[bench] STOR C:\Users\runneradmin\AppData\Local\Temp\tmpqlf8jqbr\worker-0-7.bin completed=1 bytes=34286 seconds=0.047
+[I 2026-12-30 06:18:16] 127.0.0.1:58626-[bench] STOR C:\Users\runneradmin\AppData\Local\Temp\tmpqlf8jqbr\worker-1-7.bin completed=1 bytes=34286 seconds=0.063
+[I 2026-12-30 06:18:16] 127.0.0.1:58627-[bench] STOR C:\Users\runneradmin\AppData\Local\Temp\tmpqlf8jqbr\worker-0-8.bin completed=1 bytes=34285 seconds=0.047
+[I 2026-12-30 06:18:16] 127.0.0.1:58626-[bench] STOR C:\Users\runneradmin\AppData\Local\Temp\tmpqlf8jqbr\worker-1-8.bin completed=1 bytes=34285 seconds=0.047
+[I 2026-12-30 06:18:16] 127.0.0.1:58627-[bench] STOR C:\Users\runneradmin\AppData\Local\Temp\tmpqlf8jqbr\worker-0-9.bin completed=1 bytes=34286 seconds=0.062
+[I 2026-12-30 06:18:16] 127.0.0.1:58626-[bench] STOR C:\Users\runneradmin\AppData\Local\Temp\tmpqlf8jqbr\worker-1-9.bin completed=1 bytes=34286 seconds=0.047
+[I 2026-12-30 06:18:16] 127.0.0.1:58627-[bench] STOR C:\Users\runneradmin\AppData\Local\Temp\tmpqlf8jqbr\worker-0-10.bin completed=1 bytes=34285 seconds=0.047
+[I 2026-12-30 06:18:16] 127.0.0.1:58626-[bench] STOR C:\Users\runneradmin\AppData\Local\Temp\tmpqlf8jqbr\worker-1-10.bin completed=1 bytes=34285 seconds=0.047
+[I 2026-12-30 06:18:16] 127.0.0.1:58626-[bench] STOR C:\Users\runneradmin\AppData\Local\Temp\tmpqlf8jqbr\worker-1-11.bin completed=1 bytes=34286 seconds=0.046
+[I 2026-12-30 06:18:16] 127.0.0.1:58627-[bench] STOR C:\Users\runneradmin\AppData\Local\Temp\tmpqlf8jqbr\worker-0-11.bin completed=1 bytes=34286 seconds=0.062
+[I 2026-12-30 06:18:16] 127.0.0.1:58626-[bench] STOR C:\Users\runneradmin\AppData\Local\Temp\tmpqlf8jqbr\worker-1-12.bin completed=1 bytes=34285 seconds=0.047
+[I 2026-12-30 06:18:16] 127.0.0.1:58627-[bench] STOR C:\Users\runneradmin\AppData\Local\Temp\tmpqlf8jqbr\worker-0-12.bin completed=1 bytes=34285 seconds=0.047
+[I 2026-12-30 06:18:16] 127.0.0.1:58626-[bench] STOR C:\Users\runneradmin\AppData\Local\Temp\tmpqlf8jqbr\worker-1-13.bin completed=1 bytes=34286 seconds=0.047
+[I 2026-12-30 06:18:16] 127.0.0.1:58627-[bench] STOR C:\Users\runneradmin\AppData\Local\Temp\tmpqlf8jqbr\worker-0-13.bin completed=1 bytes=34286 seconds=0.063
+[I 2026-12-30 06:18:17] 127.0.0.1:58626-[bench] STOR C:\Users\runneradmin\AppData\Local\Temp\tmpqlf8jqbr\worker-1-14.bin completed=1 bytes=34285 seconds=0.047
+[I 2026-12-30 06:18:17] 127.0.0.1:58627-[bench] STOR C:\Users\runneradmin\AppData\Local\Temp\tmpqlf8jqbr\worker-0-14.bin completed=1 bytes=34285 seconds=0.047
+[I 2026-12-30 06:18:17] 127.0.0.1:58626-[bench] STOR C:\Users\runneradmin\AppData\Local\Temp\tmpqlf8jqbr\worker-1-15.bin completed=1 bytes=34286 seconds=0.047
+[I 2026-12-30 06:18:17] 127.0.0.1:58627-[bench] STOR C:\Users\runneradmin\AppData\Local\Temp\tmpqlf8jqbr\worker-0-15.bin completed=1 bytes=34286 seconds=0.063
+[I 2026-12-30 06:18:17] 127.0.0.1:58626-[bench] STOR C:\Users\runneradmin\AppData\Local\Temp\tmpqlf8jqbr\worker-1-16.bin completed=1 bytes=34285 seconds=0.047
+[I 2026-12-30 06:18:17] 127.0.0.1:58627-[bench] STOR C:\Users\runneradmin\AppData\Local\Temp\tmpqlf8jqbr\worker-0-16.bin completed=1 bytes=34285 seconds=0.046
+[I 2026-12-30 06:18:17] 127.0.0.1:58626-[bench] STOR C:\Users\runneradmin\AppData\Local\Temp\tmpqlf8jqbr\worker-1-17.bin completed=1 bytes=34286 seconds=0.062
+[I 2026-12-30 06:18:17] 127.0.0.1:58627-[bench] STOR C:\Users\runneradmin\AppData\Local\Temp\tmpqlf8jqbr\worker-0-17.bin completed=1 bytes=34286 seconds=0.063
+[I 2026-12-30 06:18:17] 127.0.0.1:58626-[bench] STOR C:\Users\runneradmin\AppData\Local\Temp\tmpqlf8jqbr\worker-1-18.bin completed=1 bytes=34285 seconds=0.047
+[I 2026-12-30 06:18:17] 127.0.0.1:58627-[bench] STOR C:\Users\runneradmin\AppData\Local\Temp\tmpqlf8jqbr\worker-0-18.bin completed=1 bytes=34285 seconds=0.047
+[I 2026-12-30 06:18:17] 127.0.0.1:58626-[bench] STOR C:\Users\runneradmin\AppData\Local\Temp\tmpqlf8jqbr\worker-1-19.bin completed=1 bytes=34286 seconds=0.047
+[I 2026-12-30 06:18:17] 127.0.0.1:58627-[bench] STOR C:\Users\runneradmin\AppData\Local\Temp\tmpqlf8jqbr\worker-0-19.bin completed=1 bytes=34286 seconds=0.047
+[I 2026-12-30 06:18:17] 127.0.0.1:58626-[bench] STOR C:\Users\runneradmin\AppData\Local\Temp\tmpqlf8jqbr\worker-1-20.bin completed=1 bytes=34285 seconds=0.047
+[I 2026-12-30 06:18:17] 127.0.0.1:58627-[bench] STOR C:\Users\runneradmin\AppData\Local\Temp\tmpqlf8jqbr\worker-0-20.bin completed=1 bytes=34285 seconds=0.047
+[I 2026-12-30 06:18:17] 127.0.0.1:58626-[bench] STOR C:\Users\runneradmin\AppData\Local\Temp\tmpqlf8jqbr\worker-1-21.bin completed=1 bytes=34286 seconds=0.047
+[I 2026-12-30 06:18:17] 127.0.0.1:58627-[bench] STOR C:\Users\runneradmin\AppData\Local\Temp\tmpqlf8jqbr\worker-0-21.bin completed=1 bytes=34286 seconds=0.046
+[I 2026-12-30 06:18:17] 127.0.0.1:58626-[bench] STOR C:\Users\runneradmin\AppData\Local\Temp\tmpqlf8jqbr\worker-1-22.bin completed=1 bytes=34285 seconds=0.047
+[I 2026-12-30 06:18:17] 127.0.0.1:58627-[bench] STOR C:\Users\runneradmin\AppData\Local\Temp\tmpqlf8jqbr\worker-0-22.bin completed=1 bytes=34285 seconds=0.047
+[I 2026-12-30 06:18:17] 127.0.0.1:58626-[bench] STOR C:\Users\runneradmin\AppData\Local\Temp\tmpqlf8jqbr\worker-1-23.bin completed=1 bytes=34286 seconds=0.047
+[I 2026-12-30 06:18:17] 127.0.0.1:58627-[bench] STOR C:\Users\runneradmin\AppData\Local\Temp\tmpqlf8jqbr\worker-0-23.bin completed=1 bytes=34286 seconds=0.047
+[I 2026-12-30 06:18:18] 127.0.0.1:58626-[bench] STOR C:\Users\runneradmin\AppData\Local\Temp\tmpqlf8jqbr\worker-1-24.bin completed=1 bytes=34285 seconds=0.047
+[I 2026-12-30 06:18:18] 127.0.0.1:58627-[bench] STOR C:\Users\runneradmin\AppData\Local\Temp\tmpqlf8jqbr\worker-0-24.bin completed=1 bytes=34285 seconds=0.047
+[I 2026-12-30 06:18:18] 127.0.0.1:58626-[bench] STOR C:\Users\runneradmin\AppData\Local\Temp\tmpqlf8jqbr\worker-1-25.bin completed=1 bytes=34286 seconds=0.046
+[I 2026-12-30 06:18:18] 127.0.0.1:58627-[bench] STOR C:\Users\runneradmin\AppData\Local\Temp\tmpqlf8jqbr\worker-0-25.bin completed=1 bytes=34286 seconds=0.047
+[I 2026-12-30 06:18:18] 127.0.0.1:58626-[bench] STOR C:\Users\runneradmin\AppData\Local\Temp\tmpqlf8jqbr\worker-1-26.bin completed=1 bytes=34285 seconds=0.047
+[I 2026-12-30 06:18:18] 127.0.0.1:58627-[bench] STOR C:\Users\runneradmin\AppData\Local\Temp\tmpqlf8jqbr\worker-0-26.bin completed=1 bytes=34285 seconds=0.047
+[I 2026-12-30 06:18:18] 127.0.0.1:58626-[bench] STOR C:\Users\runneradmin\AppData\Local\Temp\tmpqlf8jqbr\worker-1-27.bin completed=1 bytes=34286 seconds=0.047
+[I 2026-12-30 06:18:18] 127.0.0.1:58627-[bench] STOR C:\Users\runneradmin\AppData\Local\Temp\tmpqlf8jqbr\worker-0-27.bin completed=1 bytes=34286 seconds=0.062
+[I 2026-12-30 06:18:18] 127.0.0.1:58626-[bench] STOR C:\Users\runneradmin\AppData\Local\Temp\tmpqlf8jqbr\worker-1-28.bin completed=1 bytes=34285 seconds=0.047
+[I 2026-12-30 06:18:18] 127.0.0.1:58627-[bench] STOR C:\Users\runneradmin\AppData\Local\Temp\tmpqlf8jqbr\worker-0-28.bin completed=1 bytes=34285 seconds=0.047
+[I 2026-12-30 06:18:18] 127.0.0.1:58626-[bench] STOR C:\Users\runneradmin\AppData\Local\Temp\tmpqlf8jqbr\worker-1-29.bin completed=1 bytes=34286 seconds=0.063
+[I 2026-12-30 06:18:18] 127.0.0.1:58627-[bench] STOR C:\Users\runneradmin\AppData\Local\Temp\tmpqlf8jqbr\worker-0-29.bin completed=1 bytes=34286 seconds=0.047
+[I 2026-12-30 06:18:18] 127.0.0.1:58626-[bench] STOR C:\Users\runneradmin\AppData\Local\Temp\tmpqlf8jqbr\worker-1-30.bin completed=1 bytes=34285 seconds=0.046
+[I 2026-12-30 06:18:18] 127.0.0.1:58627-[bench] STOR C:\Users\runneradmin\AppData\Local\Temp\tmpqlf8jqbr\worker-0-30.bin completed=1 bytes=34285 seconds=0.047
+[I 2026-12-30 06:18:18] 127.0.0.1:58626-[bench] STOR C:\Users\runneradmin\AppData\Local\Temp\tmpqlf8jqbr\worker-1-31.bin completed=1 bytes=34286 seconds=0.047
+[I 2026-12-30 06:18:18] 127.0.0.1:58627-[bench] STOR C:\Users\runneradmin\AppData\Local\Temp\tmpqlf8jqbr\worker-0-31.bin completed=1 bytes=34286 seconds=0.047
+[I 2026-12-30 06:18:18] 127.0.0.1:58626-[bench] STOR C:\Users\runneradmin\AppData\Local\Temp\tmpqlf8jqbr\worker-1-32.bin completed=1 bytes=34285 seconds=0.063
+[I 2026-12-30 06:18:18] 127.0.0.1:58627-[bench] STOR C:\Users\runneradmin\AppData\Local\Temp\tmpqlf8jqbr\worker-0-32.bin completed=1 bytes=34285 seconds=0.047
+[I 2026-12-30 06:18:18] 127.0.0.1:58626-[bench] STOR C:\Users\runneradmin\AppData\Local\Temp\tmpqlf8jqbr\worker-1-33.bin completed=1 bytes=34286 seconds=0.047
+[I 2026-12-30 06:18:18] 127.0.0.1:58627-[bench] STOR C:\Users\runneradmin\AppData\Local\Temp\tmpqlf8jqbr\worker-0-33.bin completed=1 bytes=34286 seconds=0.047
+[I 2026-12-30 06:18:19] 127.0.0.1:58626-[bench] STOR C:\Users\runneradmin\AppData\Local\Temp\tmpqlf8jqbr\worker-1-34.bin completed=1 bytes=34285 seconds=0.047
+[I 2026-12-30 06:18:19] 127.0.0.1:58627-[bench] STOR C:\Users\runneradmin\AppData\Local\Temp\tmpqlf8jqbr\worker-0-34.bin completed=1 bytes=34285 seconds=0.063
+[I 2026-12-30 06:18:19] 127.0.0.1:58626-[bench] STOR C:\Users\runneradmin\AppData\Local\Temp\tmpqlf8jqbr\worker-1-35.bin completed=1 bytes=34286 seconds=0.062
+[I 2026-12-30 06:18:19] 127.0.0.1:58627-[bench] STOR C:\Users\runneradmin\AppData\Local\Temp\tmpqlf8jqbr\worker-0-35.bin completed=1 bytes=34286 seconds=0.062
+[I 2026-12-30 06:18:19] 127.0.0.1:58626-[bench] STOR C:\Users\runneradmin\AppData\Local\Temp\tmpqlf8jqbr\worker-1-36.bin completed=1 bytes=34285 seconds=0.047
+[I 2026-12-30 06:18:19] 127.0.0.1:58627-[bench] STOR C:\Users\runneradmin\AppData\Local\Temp\tmpqlf8jqbr\worker-0-36.bin completed=1 bytes=34285 seconds=0.047
+[I 2026-12-30 06:18:19] 127.0.0.1:58627-[bench] STOR C:\Users\runneradmin\AppData\Local\Temp\tmpqlf8jqbr\worker-0-37.bin completed=1 bytes=34286 seconds=0.047
+[I 2026-12-30 06:18:19] 127.0.0.1:58626-[bench] STOR C:\Users\runneradmin\AppData\Local\Temp\tmpqlf8jqbr\worker-1-37.bin completed=1 bytes=34286 seconds=0.047
+[I 2026-12-30 06:18:19] 127.0.0.1:58627-[bench] STOR C:\Users\runneradmin\AppData\Local\Temp\tmpqlf8jqbr\worker-0-38.bin completed=1 bytes=34285 seconds=0.047
+[I 2026-12-30 06:18:19] 127.0.0.1:58626-[bench] STOR C:\Users\runneradmin\AppData\Local\Temp\tmpqlf8jqbr\worker-1-38.bin completed=1 bytes=34285 seconds=0.047
+[I 2026-12-30 06:18:19] 127.0.0.1:58627-[bench] STOR C:\Users\runneradmin\AppData\Local\Temp\tmpqlf8jqbr\worker-0-39.bin completed=1 bytes=34286 seconds=0.047
+[I 2026-12-30 06:18:19] 127.0.0.1:58626-[bench] STOR C:\Users\runneradmin\AppData\Local\Temp\tmpqlf8jqbr\worker-1-39.bin completed=1 bytes=34286 seconds=0.047
+[I 2026-12-30 06:18:19] 127.0.0.1:58627-[bench] FTP session closed (disconnect).
+[I 2026-12-30 06:18:19] 127.0.0.1:58626-[bench] FTP session closed (disconnect).

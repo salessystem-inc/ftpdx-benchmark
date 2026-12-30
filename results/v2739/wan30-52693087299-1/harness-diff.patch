@@ -1,0 +1,40 @@
+diff --git a/gui/windows_measure.py b/gui/windows_measure.py
+index d287d1a..26adb8b 100644
+--- a/gui/windows_measure.py
++++ b/gui/windows_measure.py
+@@ -79,15 +79,26 @@ def logged_in(log):
+     return log.exists() and "logged in" in log.read_text(errors="replace")
+ 
+ def approve_upload(pid, main_handle, evidence):
+-    # Only this exact known application dialog, on the isolated test fixture.
+-    for w in windows(pid,"win32"):
+-        if w.handle==main_handle or w.window_text() not in ("FTPDX - アップロード確認","FTPDX - Upload Confirmation"):
+-            continue
+-        buttons=[b for b in w.descendants() if b.class_name()=="Button" and b.window_text()=="OK" and b.is_enabled()]
+-        if len(buttons)==1:
+-            buttons[0].click_input()
+-            evidence.append("Confirmed explicit upload to isolated fixture")
+-            return
++    # Only the exact process-owned confirmation on the isolated test fixture.
++    # WinForms buttons have WindowsForms10.Button.app.* native class names.
++    # Keep this acknowledgement inside the timed transfer interval.
++    dialogs=[w for w in windows(pid,"win32")
++             if w.handle!=main_handle and w.process_id()==pid
++             and w.is_visible() and w.is_enabled()
++             and w.window_text() in ("FTPDX - アップロード確認","FTPDX - Upload Confirmation")]
++    if len(dialogs)!=1:
++        return False
++    w=dialogs[0]
++    buttons=[b for b in w.descendants()
++             if (b.class_name()=="Button" or re.fullmatch(r"WindowsForms10\.Button(?:\..+)?",b.class_name()))
++             and b.process_id()==pid and b.is_visible() and b.is_enabled()
++             and b.window_text()=="OK"]
++    if len(buttons)!=1:
++        return False
++    w.set_focus()
++    buttons[0].click_input()
++    evidence.append("Confirmed explicit upload to isolated fixture")
++    return True
+ 
+ def ftpdx_prepare(proc, local, direction, password, port, log, actions):
+     w = main_window(proc.pid, r"FTPDX v")
