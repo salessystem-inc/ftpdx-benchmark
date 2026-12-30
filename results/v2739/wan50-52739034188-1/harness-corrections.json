@@ -1,0 +1,75 @@
+{
+  "schema": 1,
+  "kind": "benchmark_harness_corrections_only",
+  "product_commit_unchanged": "43c182fe44fffebac7fc58a02e90d1da929a6b45",
+  "first_attempt_run_id": 52690967097,
+  "files": [
+    {
+      "profile": "direct",
+      "path": "gui/windows_measure.py",
+      "base_commit": "b313d7819cc9ac3777c935c4d88d002867582186",
+      "base": {
+        "bytes": 19141,
+        "sha256": "3bc69d75c3ac3dd0f7a0a93be74b0f2dd00f63d01b2e8564432dac47c6966aa4",
+        "git_blob_sha": "d287d1a8faf18dd6a5a2d47a42561071e56b4773"
+      },
+      "corrected": {
+        "bytes": 19589,
+        "sha256": "eaef46536ed16c6a54a749b9dca75c4b9d3f646065b5eb30c0553a6467dc6a24",
+        "git_blob_sha": "26adb8bf45daa7eddb3502da5e313d17291278a6"
+      }
+    },
+    {
+      "profile": "wan30",
+      "path": "gui/windows_measure.py",
+      "base_commit": "1de0e576747ac3cb4274bd4f6b82baaf51bd136b",
+      "base": {
+        "bytes": 19141,
+        "sha256": "3bc69d75c3ac3dd0f7a0a93be74b0f2dd00f63d01b2e8564432dac47c6966aa4",
+        "git_blob_sha": "d287d1a8faf18dd6a5a2d47a42561071e56b4773"
+      },
+      "corrected": {
+        "bytes": 19589,
+        "sha256": "eaef46536ed16c6a54a749b9dca75c4b9d3f646065b5eb30c0553a6467dc6a24",
+        "git_blob_sha": "26adb8bf45daa7eddb3502da5e313d17291278a6"
+      }
+    },
+    {
+      "profile": "direct",
+      "path": "gui/windows_four_client.py",
+      "base_commit": "b313d7819cc9ac3777c935c4d88d002867582186",
+      "base": {
+        "bytes": 14429,
+        "sha256": "968e79abfcdf388c346cb5639ed5380f4064b01386f72dc162138d87d42aca5e",
+        "git_blob_sha": "b8e4b353897537aa92e4469681ba85db56a08ad9"
+      },
+      "corrected": {
+        "bytes": 17987,
+        "sha256": "e4f730e471c173097034c8fd9d9f8a117343664c357047261326a0b6bc2b9ccc",
+        "git_blob_sha": "575aa875b9e7d2ca14046c5d3247a4840db3369e"
+      }
+    }
+  ],
+  "copied_helper_source": {
+    "commit": "1de0e576747ac3cb4274bd4f6b82baaf51bd136b",
+    "path": "gui/windows_four_client_wan.py",
+    "git_blob_sha": "3a9e43673333e742873c4144c22300ccf295d422",
+    "helper_sha256": "d8a837615968bcc5f99036e68df1a448d8b8f65714f8dad401a431def21189ff"
+  },
+  "checks": {
+    "python_ast_all_files": true,
+    "FTPDX_change_limited_to_approve_upload": true,
+    "direct_FileZilla_helpers_copied_verbatim_from_pinned_WAN": true,
+    "timing_start_end_unchanged": true,
+    "repetition_count_unchanged": true,
+    "destination_manifest_gate_unchanged": true,
+    "GUI_terminal_gate_unchanged": true,
+    "transfer_timeout_unchanged": true
+  },
+  "filezilla_premeasurement_setup": {
+    "original_source_item_wait_seconds": 20,
+    "corrected_combined_dialog_and_selection_wait_seconds": 60,
+    "stable_enabled_main_window_seconds": 2,
+    "included_in_scored_transfer_time": false
+  }
+}

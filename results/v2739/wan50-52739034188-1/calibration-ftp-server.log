@@ -1,0 +1,11 @@
+[I 2026-12-30 11:22:38] concurrency model: async
+[I 2026-12-30 11:22:38] masquerade (NAT) address: 127.0.0.1
+[I 2026-12-30 11:22:38] passive ports: 41000->41063
+[I 2026-12-30 11:22:38] >>> starting FTP server on 127.0.0.2:40121, pid=3472 <<<
+[I 2026-12-30 11:22:38] 127.0.0.1:57171-[] FTP session opened (connect)
+[I 2026-12-30 11:22:38] 127.0.0.1:57171-[] FTP session closed (disconnect).
+[I 2026-12-30 11:22:38] 127.0.0.1:57173-[] FTP session opened (connect)
+[I 2026-12-30 11:22:38] 127.0.0.1:57173-[bench] USER 'bench' logged in.
+[I 2026-12-30 11:22:39] 127.0.0.1:57173-[bench] STOR C:\Users\runneradmin\AppData\Local\Temp\tmps6w729gu\calibration.bin completed=1 bytes=4096 seconds=0.078
+[I 2026-12-30 11:22:39] 127.0.0.1:57173-[bench] RETR C:\Users\runneradmin\AppData\Local\Temp\tmps6w729gu\calibration.bin completed=1 bytes=4096 seconds=0.016
+[I 2026-12-30 11:22:39] 127.0.0.1:57173-[bench] FTP session closed (disconnect).

@@ -13,6 +13,11 @@ FTPDX開発元の依頼によりAI支援で設計・実施した公開比較検�
 | 目標追加遅延 | FTPDX upload / download | FileZilla upload / download | FFFTP upload / download | WinSCP upload / download |
 | --- | ---: | ---: | ---: | ---: |
 | [30 ms](results/v2739/wan30-52693087299-1/README.md) | 34.702 / 18.886 秒 | 37.902 / 25.277 秒 | 90.828 / 66.003 秒 | 111.292 / 81.590 秒 |
+| [50 ms](results/v2739/wan50-52739034188-1/README.md) | 47.714 / 27.065 秒 | 60.129 / 39.864 秒 | 145.806 / 106.535 秒 | 181.263 / 131.545 秒 |
+
+![FTPDX v2.7.39 measured upload cohorts](results/v2739/upload.svg)
+
+![FTPDX v2.7.39 measured download cohorts](results/v2739/download.svg)
 
 ### 30 ms
 
@@ -21,6 +26,14 @@ FTPDX開発元の依頼によりAI支援で設計・実施した公開比較検�
 ![FTPDX v2.7.39 download, target 30 ms](results/v2739/wan30-52693087299-1/download.svg)
 
 [全試行・校正・来歴](results/v2739/wan30-52693087299-1/README.md)
+
+### 50 ms
+
+![FTPDX v2.7.39 upload, target 50 ms](results/v2739/wan50-52739034188-1/upload.svg)
+
+![FTPDX v2.7.39 download, target 50 ms](results/v2739/wan50-52739034188-1/download.svg)
+
+[全試行・校正・来歴](results/v2739/wan50-52739034188-1/README.md)
 
 ## 条件と読み方
 
